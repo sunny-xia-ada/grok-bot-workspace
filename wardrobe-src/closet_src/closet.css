@@ -1,0 +1,189 @@
+/* ===================== 衣柜挂衣架 (light cream + dark text + bright pink) ===================== */
+html:root{--bow:#FF5BA8;--bg:#FFF8F0;--dot:#F7D2E1;--line:#1A1418;--deep:#D81B72;--soft:#FFE0EE;--ink:#1A1418;--muted:#6B4A58;--chip:#FFFFFF;--card:#FFFDF9;--hot:#FF5BA8;--hot2:#B0125F;--blk:#1A1418}
+html,body{background:#FFF8F0;color:#1A1418;font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif}
+body{background-image:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.wdv{padding:0 14px 24px}
+.panel,.card,.ppn,.wnote,.gh{background:#fff;border-color:#1A1418}
+#q{background:#fff;color:#1A1418;border:1.5px solid #1A1418;border-radius:14px;padding:10px 12px;width:100%}
+.card .img,.img{background:#FFF0F5}
+.pill{background:#fff;color:#1A1418;border-color:#1A1418}
+.pill .cnt{background:#FFE0EE;color:#1A1418}
+.pill.on{background:#1A1418;border-color:#1A1418;color:#fff}.pill.on .cnt{background:#FF5BA8;color:#fff}
+.chip{background:#FFE0EE;color:#1A1418}
+.prow{background:#fff}
+.pov{background:rgba(26,20,24,.4)}
+.fbtn.pri{background:#FF5BA8;border-color:#1A1418;color:#fff;text-shadow:0 1px 0 #B0125F}
+.fbtn.sec{background:#fff;color:#1A1418;border-color:#1A1418}
+.dc{display:none}
+.zprev{display:inline-block;font:400 12px/1 "ZCOOL KuaiLe",cursive;color:#FFD3E6;background:#1A1418;padding:3px 7px;border-radius:6px;margin-left:6px;transform:rotate(-3deg)}
+.ft{font:500 12px/1.5 "Noto Sans SC",sans-serif;color:#6B4A58;text-align:center;padding:8px 8px 20px}
+.badge{font-size:12px;font-weight:700;color:#B0125F;background:#FFE0EE;padding:3px 10px;border-radius:999px}
+.reset{margin-left:auto;background:none;border:0;color:#B0125F;font-size:14px;font-weight:700;cursor:pointer}
+
+/* header */
+.ztop{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 6px;background:#FFF8F0}
+.ztop .zb{display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow:hidden;font:400 19px/1.1 "ZCOOL KuaiLe",cursive;color:#1A1418;white-space:nowrap}
+.ztop .zb img{width:30px;height:auto;transform:scaleX(-1)}
+.zseg{display:flex;gap:2px;flex:none}
+.zseg button{border:0;background:none;color:#6B4A58;font:700 12px/1 "Noto Sans SC",sans-serif;padding:7px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.zseg button b{display:none}
+.zseg button.on{background:#1A1418;color:#fff}
+html[data-view=events] .pfab,html[data-view=events] .pfabt{display:none}
+.pfab{background:#1A1418;border:2px solid #FF5BA8;box-shadow:0 4px 0 #1A1418;color:#fff;border-radius:18px}
+.pfabt{background:#fff;color:#B0125F;border:1.5px solid #1A1418}
+
+/* event chips */
+.sstripw{padding:2px 0 8px}
+.sstrip{display:flex;gap:7px;overflow-x:auto;padding:2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center}
+.sstrip::-webkit-scrollbar{display:none}
+.sflt{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#1A1418;box-shadow:inset 0 0 0 1.5px #1A1418;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sflt.on{background:#1A1418;color:#fff;box-shadow:none}
+.sch{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;cursor:pointer;background:#fff;color:#1A1418;box-shadow:inset 0 0 0 1.5px #1A1418;border-radius:14px;padding:6px 12px 7px;max-width:168px;text-align:left}
+.sch i{font:800 10px/1 "Noto Sans SC",sans-serif;letter-spacing:.04em;color:#6B4A58;font-style:normal}
+.sch span{font:700 12.5px/1.15 "Noto Sans SC",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:144px}
+.sch.on{background:#1A1418;color:#fff;box-shadow:none}.sch.on i{color:#FFB3D6}
+.sscn{display:none;flex-wrap:wrap;gap:7px;padding:8px 16px 2px}.sscn.show{display:flex}
+.sscn .pill{min-height:34px;font-size:13px;padding:0 6px 0 12px}
+
+/* closet cabinet */
+#zissue{padding:0 16px}
+.closet{position:relative;margin:0;height:clamp(520px,calc(100svh - 220px),640px);border:2px solid #1A1418;border-radius:26px 26px 14px 14px;background:#FFFDF9;overflow:hidden;touch-action:pan-y}
+.closet:before{content:"";position:absolute;inset:0;background:radial-gradient(#F7D2E1 1.2px,transparent 1.3px) 0 0/16px 16px;opacity:.55;pointer-events:none;z-index:0}
+.closet.drag{transition:none}
+.crown{position:relative;z-index:2;height:46px;border-bottom:2px solid #1A1418;background:#FFD3E6;display:flex;align-items:center;justify-content:center;gap:8px;font:400 18px "ZCOOL KuaiLe",cursive;color:#1A1418}
+.crown:before,.crown:after{content:"";width:9px;height:9px;border-radius:50%;background:#1A1418}
+.rail{position:absolute;left:14px;right:14px;top:70px;height:7px;border-radius:4px;background:#1A1418;z-index:1}
+.stage{position:absolute;left:0;right:0;top:66px;bottom:96px;z-index:2;overflow:hidden}
+.rack{position:absolute;inset:0;display:flex;justify-content:space-evenly;align-items:flex-start;padding:0 8px;gap:6px;transition:transform .55s cubic-bezier(.3,1.2,.5,1),opacity .4s}
+.rack.out{transform:translateX(-110%);opacity:0}
+.rack.in{transform:translateX(110%);opacity:0;transition:none}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;max-width:168px}
+.col.tagcol{flex:0 0 132px;max-width:140px;align-self:center;margin-top:86px}
+.hang{position:relative;width:100%;max-width:148px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}
+.col.side .hang{animation-delay:-1.6s}
+.hang.bottom{animation-delay:-2s;margin-top:-2px}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.hang .hg{margin-top:-2px;width:78px;height:36px;display:block;flex:none}
+.hang.bottom .clip{width:28px;height:22px;margin:2px 0 -2px;display:block}
+.hang .ph{position:relative;width:min(100%,136px);height:138px;margin-top:-8px;border-radius:12px 12px 18px 18px;overflow:visible;background:#fff;box-shadow:0 0 0 1.5px #1A1418,0 10px 16px -10px rgba(26,20,24,.4)}
+.hang .ph img,.hang .ph .zph0{border-radius:12px 12px 18px 18px}
+.hang.bottom .ph{height:146px;border-radius:14px 14px 20px 20px}
+.hang.bottom .ph img,.hang.bottom .ph .zph0{border-radius:14px 14px 20px 20px}
+.hang .ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;border-radius:inherit}
+.hang .ph.crop-top img{object-position:center 16%}
+.hang .ph.crop-outer img{object-position:center 18%}
+.hang .ph.crop-bottom img{object-position:center 78%}
+.hang .ph.crop-shoes img{object-position:center 100%}
+.hang .ph.crop-bag img{object-fit:contain;object-position:center;background:#FFF8F0}
+.hang .ph .zph0{display:flex;align-items:center;justify-content:center;height:100%;font:400 22px "ZCOOL KuaiLe",cursive;color:#B0125F;background:#FFF0F5}
+.ctag{font:400 15px/1.1 "ZCOOL KuaiLe",cursive;font-style:normal;background:#FF5BA8;color:#fff;border:1.5px solid #1A1418;border-radius:999px;padding:5px 12px;text-shadow:0 1px 0 #B0125F;letter-spacing:.02em}
+.hang .ctag{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,50%);z-index:2;margin:0;white-space:nowrap;box-shadow:0 2px 0 #1A1418}
+.hn{margin-top:16px;font:700 11px/1.25 "Noto Sans SC",sans-serif;color:#1A1418;text-align:center;max-width:130px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:1.25em}
+
+/* hanging event tag (in-flow, right of the hangers, never covers 下装) */
+.etag{position:relative;z-index:3;transform-origin:50% -36px;animation:sway 4s ease-in-out infinite;max-width:140px;margin:0 auto}
+.etag:before{content:"";position:absolute;left:50%;top:-40px;height:40px;border-left:1.5px dashed #1A1418}
+.etag .eb{position:relative;background:#FF5BA8;color:#fff;border:2px solid #1A1418;border-radius:10px 10px 14px 14px;padding:11px 11px 9px;text-align:center;box-shadow:0 8px 14px -8px rgba(26,20,24,.4)}
+.etag .eb:before{content:"";position:absolute;left:50%;top:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#FFF8F0;border:1.5px solid #1A1418}
+.etag b{display:block;font:400 17px/1.2 "ZCOOL KuaiLe",cursive;margin-top:6px;text-shadow:0 1px 0 #B0125F;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.etag small{display:block;font:700 11px/1.3 "Noto Sans SC",sans-serif;color:#fff}
+.crown{position:relative}
+.slike{position:absolute;right:10px;top:5px;z-index:4;width:34px;height:34px;border-radius:50%;border:1.5px solid #1A1418;background:#fff;color:#FF5BA8;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.slike svg{width:18px;height:18px}.slike.on{background:#FF5BA8;color:#fff}.slike.on svg path{fill:#fff;stroke:#1A1418}
+
+/* shelf: shoes, bags, bunny */
+.shelf{position:absolute;left:0;right:0;bottom:0;height:96px;border-top:2px solid #1A1418;background:#FFE7F0;z-index:3;display:flex;align-items:flex-end;padding:0 10px 6px;gap:8px}
+.shelf .bun{width:72px;height:auto;flex:none;margin-bottom:0}
+.shelf .say{flex:1;min-width:0;background:#fff;border:1.5px solid #1A1418;border-radius:14px 14px 14px 4px;padding:5px 9px;font:400 13px/1.25 "ZCOOL KuaiLe",cursive;color:#1A1418;margin-bottom:18px}
+.shelf .evsay{margin-bottom:14px}.shelf .evsay small{display:block;font:700 10px/1.2 "Noto Sans SC",sans-serif;color:#6B4A58}.shelf .evsay b{display:block;font:400 14px/1.2 "ZCOOL KuaiLe",cursive;color:#1A1418;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shelf .num{position:absolute;right:12px;bottom:8px;font:700 12px "Noto Sans SC",sans-serif;color:#6B4A58}
+.shelf .sitem{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:2px}
+.shelf .sph{width:52px;height:52px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px #1A1418}
+.shelf .sph img{width:100%;height:100%;object-fit:cover;display:block}
+.shelf .sph.crop-shoes img{object-position:center 100%}
+.shelf .sph.crop-bag img{object-fit:contain;object-position:center;background:#FFF8F0}
+.shelf .sph .zph0{display:flex;align-items:center;justify-content:center;height:100%;color:#B0125F;font-weight:800}
+.shelf .ctag{margin-top:0;font-size:12px;padding:2px 8px}
+
+/* when event tag is on the right and shelf is crowded, shrink bunny */
+.closet.has-acc .shelf .bun{width:58px}
+.closet.has-side .shelf .say{margin-right:4px}
+
+/* buttons under closet */
+.sbtns{display:grid;grid-template-columns:56px 1fr 1.4fr;gap:10px;padding:14px 0 0}
+.sbtn{height:56px;border-radius:18px;border:2px solid #1A1418;cursor:pointer;font:400 18px/1 "ZCOOL KuaiLe",cursive;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s;position:relative;background:#fff;color:#1A1418}
+.sbtn:active{transform:translateY(2px)}
+.scam{font-size:22px;background:#fff}
+.scamtag{position:absolute;top:-8px;right:-8px;font:800 9.5px/1 "Noto Sans SC",sans-serif;font-style:normal;background:#1A1418;color:#FFD3E6;padding:3px 5px;border-radius:999px;white-space:nowrap}
+.sadopt.done{background:#FFD3E6}
+.sswap{background:#FF5BA8;color:#fff;box-shadow:0 4px 0 #1A1418;text-shadow:0 1px 0 #B0125F}
+.sswap span{display:inline-block;transition:transform .5s}.sswap:active span{transform:rotate(180deg)}
+.fbn{text-align:center;min-height:0;font:600 12px "Noto Sans SC",sans-serif;color:#B0125F;margin-top:6px}
+.sline{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0 0;font:600 11.5px/1 "Noto Sans SC",sans-serif;color:#6B4A58}
+.sline b{color:#1A1418}
+.sline button{border:0;background:none;color:#B0125F;font:700 11.5px/1 "Noto Sans SC",sans-serif;padding:4px 2px;cursor:pointer}
+.smorebox{display:none;margin:10px 0 0;padding:14px 16px;background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1.5px #1A1418;font:500 13px/1.6 "Noto Sans SC",sans-serif;color:#1A1418}
+.smorebox.show{display:block}
+.smorebox b{color:#B0125F;font-weight:800;margin-right:6px}.smorebox div+div{margin-top:5px}
+.smt{font:400 18px/1.3 "ZCOOL KuaiLe",cursive;color:#1A1418;margin-bottom:6px}
+.sextra{margin:18px 16px 0}
+.sextra summary{list-style:none;cursor:pointer;text-align:center;font:600 12px "Noto Sans SC",sans-serif;color:#6B4A58;padding:8px}
+.sextra summary::-webkit-details-marker{display:none}
+.ztail{padding:8px 0 0}
+.ztail .wnote,.ztail .panel{background:#fff;border:1.5px solid #1A1418;border-radius:22px}
+.ztail .sd{color:#6B4A58;font:500 12px/1.55 "Noto Sans SC",sans-serif;padding:6px 2px}
+.ztail h2{color:#1A1418}
+.zsec{font:400 18px "ZCOOL KuaiLe",cursive;color:#B0125F;margin:6px 2px 12px}
+.zempty{padding:60px 20px;text-align:center;color:#6B4A58;font:800 15px "Noto Sans SC",sans-serif}
+.zempty img{width:110px;display:block;margin:0 auto 12px}
+
+/* wardrobe: closet tiles, not shop cards */
+.wdv .card,.wdv a.card{background:#fff;border:1.5px solid #1A1418;border-radius:18px;overflow:hidden;text-decoration:none;color:#1A1418;box-shadow:none}
+.wdv .card .img{border-radius:0;background:#FFF8F0}
+.wdv .card .body{padding:8px 10px 10px}
+.wdv .card .name{font:700 13px/1.3 "Noto Sans SC",sans-serif}
+.wdv .card .chip.st{display:none} /* hide Musinsa/Lewkin store chip */
+.wdv .panel{border-radius:22px;border:1.5px solid #1A1418;background:#fff}
+.wh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+
+/* photo sheet: closet-like, plus swap toggles */
+.ppn{background:#FFFDF9;border:2px solid #1A1418;border-bottom:0;border-radius:26px 26px 0 0;max-height:92vh}
+.pth h2{font:400 22px "ZCOOL KuaiLe",cursive;color:#1A1418}
+.pcl{background:#FFE0EE;color:#1A1418;border:1.5px solid #1A1418}
+.phint,.pfl,.pcnt,.ppriv{color:#6B4A58}
+.pfix{color:#1A1418;font:400 16px "ZCOOL KuaiLe",cursive}
+.pnote{border:1.5px solid #1A1418;border-radius:16px;background:#fff;color:#1A1418}
+.padd{border:2px dashed #1A1418;background:#FFE0EE;color:#1A1418;border-radius:16px}
+.pth1{border-radius:16px;background:#FFF0F5;box-shadow:inset 0 0 0 1.5px #1A1418}
+.prm{background:#1A1418;color:#fff}
+.pdone{font:400 22px "ZCOOL KuaiLe",cursive;color:#B0125F}
+.prow{background:#FFFDF9}
+.swbox{margin:8px 0 4px}
+.swbox .sh{font:400 16px "ZCOOL KuaiLe",cursive;color:#1A1418;margin:0 0 8px}
+.swrow{display:flex;flex-direction:column;gap:6px;padding:10px 10px;border:1.5px solid #1A1418;border-radius:16px;background:#fff;margin-bottom:8px}
+.swrow .swtop{display:flex;align-items:center;gap:10px}
+.swrow .swth{width:44px;height:44px;border-radius:10px;overflow:hidden;background:#FFF0F5;flex:none;box-shadow:inset 0 0 0 1px #1A1418}
+.swrow .swth img{width:100%;height:100%;object-fit:cover;display:block}
+.swrow .swmeta{flex:1;min-width:0}
+.swrow .swmeta em{display:inline-block;font:400 13px "ZCOOL KuaiLe",cursive;font-style:normal;background:#FF5BA8;color:#fff;border:1.5px solid #1A1418;border-radius:999px;padding:2px 8px;margin-right:6px;text-shadow:0 1px 0 #B0125F}
+.swrow .swmeta b{font:700 13px/1.3 "Noto Sans SC",sans-serif}
+.swtog{flex:none;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid #1A1418;background:#fff;font:700 13px "Noto Sans SC",sans-serif;cursor:pointer;color:#1A1418}
+.swtog.on{background:#FF5BA8;color:#fff;text-shadow:0 1px 0 #B0125F}
+.swpick{display:none;margin-top:4px}
+.swrow.open .swpick{display:block}
+.swpick input{width:100%;border:1.5px solid #1A1418;border-radius:12px;padding:8px 10px;font:500 14px "Noto Sans SC",sans-serif;margin-bottom:6px}
+.swlist{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
+.swopt{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid transparent;border-radius:12px;padding:6px 8px;background:#FFF8F0;cursor:pointer;font:700 13px "Noto Sans SC",sans-serif;color:#1A1418}
+.swopt img,.swopt .sw0{width:36px;height:36px;border-radius:8px;object-fit:cover;background:#fff;flex:none}
+.swopt .sw0{display:flex;align-items:center;justify-content:center;font-size:16px}
+.swopt.on{border-color:#1A1418;background:#FFE0EE}
+.swmiss{font:700 13px "Noto Sans SC",sans-serif}
+.zph0{display:flex;align-items:center;justify-content:center}
+
+@media(max-height:700px){
+  .hang .ph{height:118px}
+  .hang.bottom .ph{height:124px}
+  .closet{height:clamp(460px,calc(100svh - 200px),560px)}
+}
+@media(prefers-reduced-motion:reduce){.hang,.etag{animation:none!important}.rack{transition:none}}

@@ -1,0 +1,5 @@
+.secret
+install_link.txt
+.keytmp/
+node_modules/
+.vercel/

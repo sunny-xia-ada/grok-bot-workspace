@@ -1,0 +1,58 @@
+name: push-new-events
+on:
+  push:
+    branches: [main]
+    paths: [index.html]            # the Wednesday digest commit touches index.html
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = send new events, seed = mark current events as already sent (no push), test = send one test push"
+        default: test
+        type: choice
+        options: [test, seed, normal]
+
+concurrency: { group: push-events, cancel-in-progress: false }
+permissions: { contents: write }     # needed only to update the push-state branch (not main)
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MODE: ${{ github.event.inputs.mode || 'normal' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --prefix scripts --no-audit --no-fund
+
+      - name: Load dedupe state (branch push-state, does not trigger a Pages rebuild)
+        run: |
+          if git fetch --depth=1 origin push-state 2>/dev/null; then git show FETCH_HEAD:sent.json > sent.json; else echo '{"sent":{}}' > sent.json; fi
+
+      - name: Wait until the new page is live on GitHub Pages (so the deep link finds the card)
+        if: env.MODE == 'normal'
+        run: |
+          sha=$(sha1sum index.html | cut -c1-8)
+          for i in $(seq 1 40); do
+            curl -fsS "https://sunny-xia-ada.github.io/seattle-events/?cb=$RANDOM$i" -o live.html || true
+            if cmp -s live.html index.html; then echo "live after $i checks"; exit 0; fi
+            sleep 15
+          done
+          echo "::warning::Pages still serving old index.html after 10 min; sending anyway (page auto-reloads on a stale cache)"
+
+      - name: Send push
+        run: node scripts/send-push.mjs
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+
+      - name: Save dedupe state
+        if: always() && env.MODE != 'test'
+        run: |
+          mkdir /tmp/st && cp sent.json /tmp/st/ && cd /tmp/st
+          git init -q -b push-state && git config user.name "push-bot" && git config user.email "push-bot@users.noreply.github.com"
+          git add sent.json && git commit -qm "state $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" push-state

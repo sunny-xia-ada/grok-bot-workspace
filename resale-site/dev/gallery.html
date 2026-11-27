@@ -1,0 +1,120 @@
+<!doctype html><meta charset=utf-8><style>:root{
+  --bg:#fff7f4; --bg2:#ffeceb; --surface:#ffffff; --tint:#fff1f1;
+  --ink:#4a3440; --muted:#8e7483; --line:#f3d6da; --stitch:#f0b8c3;
+  --accent:#e0607f; --accent-deep:#c2436a; --accent-soft:#fde2e8; --on-accent:#fff;
+  --shadow:0 10px 26px -12px rgba(224,96,127,.35);
+  --amber-bg:#ffe6a6; --amber-fg:#7a4a00; --amber-line:#f2c45a;
+  --green-bg:#d3f0da; --green-fg:#1b6a3a; --green-line:#8fd3a4;
+}
+:root[data-theme="lavender"]{
+  --bg:#f8f5ff; --bg2:#ece7fb; --tint:#f3efff; --ink:#3d3760; --muted:#847ea8; --line:#dcd6f3; --stitch:#bfb4ec;
+  --accent:#7d6ad8; --accent-deep:#5f4bc0; --accent-soft:#e8e3fb; --shadow:0 10px 26px -12px rgba(125,106,216,.4);
+}
+:root[data-theme="mint"]{
+  --bg:#f2fbf7; --bg2:#def4ea; --tint:#eaf8f1; --ink:#264a3f; --muted:#628a7c; --line:#cbe9dc; --stitch:#9fd6bf;
+  --accent:#2fa683; --accent-deep:#1e8467; --accent-soft:#d9f3e8; --shadow:0 10px 26px -12px rgba(47,166,131,.4);
+}
+:root[data-theme="cream"]{
+  --bg:#fffaf0; --bg2:#fbeed6; --tint:#fff4e2; --ink:#4d3c28; --muted:#957f62; --line:#efdfbf; --stitch:#e6c79c;
+  --accent:#c58452; --accent-deep:#a5673a; --accent-soft:#f9e5d2; --shadow:0 10px 26px -12px rgba(197,132,82,.4);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#2b1d25;--bg2:#36242e;--surface:#3a2830;--tint:#45303a;--ink:#ffeef1;--muted:#d7aebb;--line:#5d3b49;--stitch:#7d4f61;--accent:#ff8fab;--accent-deep:#ffa9bf;--accent-soft:#5a3040;--on-accent:#3b1424;--shadow:0 10px 26px -12px rgba(0,0,0,.6);
+    --amber-bg:#5c4514;--amber-fg:#ffd77a;--amber-line:#8a6a22;--green-bg:#1f4a30;--green-fg:#9be3b3;--green-line:#36704b}
+  :root[data-theme="lavender"]{--bg:#221d33;--bg2:#2c2542;--surface:#31294a;--tint:#3a3157;--ink:#f1edfd;--muted:#bfb6e0;--line:#51457a;--stitch:#6e5fa6;--accent:#b4a5ff;--accent-deep:#c8bcff;--accent-soft:#45386a;--on-accent:#251c4a}
+  :root[data-theme="mint"]{--bg:#16281f;--bg2:#1e362a;--surface:#233a2e;--tint:#2a4637;--ink:#eaf8f1;--muted:#a3c7b6;--line:#3b5a49;--stitch:#547d68;--accent:#74dbb4;--accent-deep:#92e6c6;--accent-soft:#2f4f3f;--on-accent:#0f3324}
+  :root[data-theme="cream"]{--bg:#2a2218;--bg2:#352b1d;--surface:#3a2f20;--tint:#473a27;--ink:#fff3de;--muted:#d0b994;--line:#5e4b30;--stitch:#7f6643;--accent:#f0b27e;--accent-deep:#f6c79e;--accent-soft:#554028;--on-accent:#3d2209}
+}
+ .bear{--fur:#f8dcc6;--bl:#8d5f58;--muz:#fff6ec;--ear:color-mix(in srgb,var(--accent) 38%,#fff);display:block;overflow:visible}
+@media (prefers-color-scheme:dark){.bear{--fur:#f1d3bd;--ear:color-mix(in srgb,var(--accent) 55%,#f1d3bd)}}
+.bear .b-f{fill:var(--fur)}.bear .b-st{stroke:var(--bl);stroke-width:3.5;stroke-linejoin:round}
+.bear .b-ln{stroke:var(--bl);stroke-linecap:round;stroke-linejoin:round}
+.bear .b-pupil{fill:#43302f}.bear .b-ear{fill:var(--ear)}.bear .b-muz{fill:var(--muz)}.bear .b-cheek{fill:var(--accent);opacity:.4}
+.bear .b-bow path,.bear .b-bow circle{fill:var(--accent);stroke:var(--accent-deep);stroke-width:2;stroke-linejoin:round}
+.bear .b-tee{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.bear .b-hk{fill:none;stroke:var(--bl);stroke-width:3.4;stroke-linecap:round}
+.bear .b-hb{fill:var(--surface);stroke:var(--bl);stroke-width:3.4;stroke-linejoin:round}
+.bear .b-s1,.bear .b-heart{fill:var(--accent)}.bear .b-s2{fill:#ffc857}
+.bear .z1,.bear .z2,.bear .z3{font:800 20px ui-rounded,"PingFang SC",sans-serif;fill:var(--accent);opacity:.85}.bear .z2{font-size:24px}.bear .z3{font-size:15px}
+.bear .b-eye{transform-box:fill-box;transform-origin:center;animation:bblink 5.2s infinite}
+@keyframes bblink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.bear .b-wave{transform-box:fill-box;transform-origin:30% 100%;animation:bwave 2.2s ease-in-out infinite}
+@keyframes bwave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.bear .b-hop{animation:bhop 1.5s ease-in-out infinite}
+@keyframes bhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bear .b-conf{animation:bpop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bpop{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.bear .b-heart{transform-box:fill-box;transform-origin:center;animation:bfloat 2.6s ease-in infinite}
+.bear .b-heart.h2{animation-delay:1.2s}
+@keyframes bfloat{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-16px) scale(1.1);opacity:0}}
+.bear .b-z text{animation:bz 3.2s ease-in-out infinite}.bear .z2{animation-delay:.6s!important}.bear .z3{animation-delay:1.2s!important}
+@keyframes bz{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:.9;transform:translateY(-3px)}}
+.bear.sleep .b-head{transform-box:fill-box;transform-origin:50% 100%;animation:bnod 4s ease-in-out infinite}
+@keyframes bnod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.bear *{animation:none!important}}
+
+body{margin:0;background:var(--bg);font-family:sans-serif}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px;width:900px}
+.g div{background:var(--surface);border-radius:16px;padding:10px;text-align:center;border:2px solid var(--line)}
+.g svg{height:200px;width:auto;margin:auto}
+</style><body><div class=g id=g></div><script>/* ===== Yidan's own little bear (original art) ===== */
+var Bear = (function () {
+  function head(eyes, o) {
+    o = o || {};
+    var e;
+    if (eyes === "happy") e = '<path class="b-ln" d="M37 56q6-8 12 0M71 56q6-8 12 0" fill="none" stroke-width="3.4"/>';
+    else if (eyes === "sleep") e = '<path class="b-ln" d="M37 55q6 6 12 0M71 55q6 6 12 0" fill="none" stroke-width="3.4"/>';
+    else e = '<g class="b-eye"><circle cx="43" cy="56" r="4.8" class="b-pupil"/><circle cx="44.7" cy="54.2" r="1.7" fill="#fff"/></g><g class="b-eye"><circle cx="77" cy="56" r="4.8" class="b-pupil"/><circle cx="78.7" cy="54.2" r="1.7" fill="#fff"/></g>';
+    var mouth = eyes === "happy"
+      ? '<path class="b-ln" d="M60 68.5v2.5" fill="none" stroke-width="2.8"/><path d="M50.5 71.5q9.5 1 19 0q-1 10-9.500 10t-9.500-10Z" fill="#c75b6e" stroke="#8a5d57" stroke-width="2.8" stroke-linejoin="round"/><path d="M55 77.500q5 3.500 10 0" fill="none" stroke="#ff9fb0" stroke-width="2.4" stroke-linecap="round"/>'
+      : '<path class="b-ln" d="M60 68.5v3.5M60 72q-5 5-9.500 1M60 72q5 5 9.500 1" fill="none" stroke-width="2.8"/>';
+    var bow = o.nobow ? "" : '<g class="b-bow"><path d="M98 14 85 6.500q-3 8 0 15Z" /><path d="M98 14l13-7.500q3 8 0 15Z"/><circle cx="98" cy="14" r="4.200"/></g>';
+    return '<g class="b-head">' +
+      '<circle cx="26" cy="26" r="15.500" class="b-f b-st"/><circle cx="26" cy="26" r="8" class="b-ear"/>' +
+      '<circle cx="94" cy="26" r="15.500" class="b-f b-st"/><circle cx="94" cy="26" r="8" class="b-ear"/>' +
+      '<ellipse cx="60" cy="58" rx="44" ry="36" class="b-f b-st"/>' +
+      '<path d="M54 25q6 -7 12 0" class="b-ln" fill="none" stroke-width="3" opacity=".55"/>' +
+      '<ellipse cx="60" cy="70" rx="17" ry="12.500" class="b-muz"/>' +
+      '<ellipse cx="32" cy="68" rx="8" ry="5.200" class="b-cheek"/><ellipse cx="88" cy="68" rx="8" ry="5.200" class="b-cheek"/>' +
+      e + '<ellipse cx="60" cy="64.500" rx="5.800" ry="4.200" class="b-pupil"/><ellipse cx="58.300" cy="63.200" rx="1.900" ry="1.100" fill="#fff" opacity=".8"/>' + mouth + bow + '</g>';
+  }
+  function limb(cx, cy, rx, ry, rot) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + rot + ' ' + cx + ' ' + cy + ')" class="b-f b-st"/>'; }
+  function body(arms) {
+    return '<ellipse cx="46" cy="146" rx="14" ry="8.500" class="b-f b-st"/><ellipse cx="94" cy="146" rx="14" ry="8.500" class="b-f b-st"/>' +
+      '<ellipse cx="70" cy="118" rx="33" ry="29" class="b-f b-st"/><ellipse cx="70" cy="124" rx="20" ry="18" class="b-muz"/>' + (arms || "");
+  }
+  var tee = '<path d="M-14 -12l-10 6 3 10 7-3V15h28V1l7 3 3-10-10-6q-4 5-10 5t-10-5Z" class="b-tee"/>';
+  var hanger = '<path d="M0 -26v-6c0-4 6-5 6-10a6 6 0 1 0-12 0" class="b-hk"/><path d="M0 -26-26 -8q-3 2 1 3H25q4-1 1-3Z" class="b-hb"/>';
+  function wrap(vb, inner, cls) {
+    return '<svg class="bear ' + (cls || "") + '" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+  var K = {
+    head: function () { return wrap("0 4 124 90", head("open", {})); },
+    peek: function () { return wrap("0 4 124 90", head("open", {}), "peek"); },
+    paws: function () { return wrap("0 0 120 40", limb(30, 20, 14, 10, 0) + limb(90, 20, 14, 10, 0), "paws"); },
+    hold: function () {
+      /* bear waving with one paw and holding a hanger+tee with the other */
+      var wave = '<g class="b-wave">' + limb(28, 100, 9, 16, -36) + '</g>';
+      var held = '<g class="b-held" transform="translate(126 122)">' + hanger + '<g transform="translate(0 8)">' + tee + '</g></g>';
+      var paw = limb(121, 98, 9, 15, 24);
+      return wrap("0 0 172 158", body("") + '<g transform="translate(10 0)">' + head("open", {}) + '</g>' + wave + held + paw, "hold");
+    },
+    happy: function () {
+      var arms = limb(36, 96, 9, 17, -32) + limb(104, 96, 9, 17, 32);
+      var fx = '<g class="b-conf"><path d="M12 20l3 6 6 1-5 4 2 6-6-3-6 3 2-6-5-4 6-1Z" class="b-s1"/><path d="M128 10l2.500 5 5 .8-4 3.500 1.200 5-4.700-2.700-4.700 2.700 1.200-5-4-3.500 5-.8Z" class="b-s2"/><circle cx="6" cy="64" r="3.500" class="b-s2"/><circle cx="134" cy="56" r="3.500" class="b-s1"/><rect x="118" y="86" width="8" height="8" rx="2" transform="rotate(25 122 90)" class="b-s2"/><rect x="14" y="88" width="8" height="8" rx="2" transform="rotate(-20 18 92)" class="b-s1"/></g>' +
+        '<path class="b-heart h1" d="M20 60c-5-6-12 1-6 6l6 5 6-5c6-5-1-12-6-6Z"/><path class="b-heart h2" d="M122 36c-4-5-10 1-5 5l5 4 5-4c5-4-1-10-5-5Z"/>';
+      return wrap("-10 0 160 160", fx + '<g class="b-hop">' + body("") + arms + head("happy", {}) .replace('class="b-head"', 'class="b-head" transform="translate(10 0)"') + '</g>', "happy");
+    },
+    sleep: function () {
+      var held = '<g transform="translate(70 122) scale(.95)">' + tee + '</g>';
+      var arms = limb(46, 124, 8.500, 15, -62) + limb(94, 124, 8.500, 15, 62);
+      var z = '<g class="b-z"><text x="128" y="34" class="z1">z</text><text x="138" y="18" class="z2">Z</text><text x="116" y="48" class="z3">z</text></g>';
+      return wrap("0 0 160 160", body("") + held + arms + '<g transform="translate(10 0) rotate(-6 60 90)">' + head("sleep", {}) + '</g>' + z, "sleep");
+    }
+  };
+  return function (k) { return (K[k] || K.head)(); };
+})();
+
+["head","peek","hold","happy","sleep"].forEach(function(k){var d=document.createElement("div");d.innerHTML=Bear(k)+"<br>"+k;document.getElementById("g").appendChild(d)});
+if(location.hash)document.documentElement.setAttribute("data-theme",location.hash.slice(1));
+</script>

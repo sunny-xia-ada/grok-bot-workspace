@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "regions": ["pdx1"],
+  "rewrites": [
+    { "source": "/manifest.webmanifest", "destination": "/api/manifest?op=manifest" },
+    { "source": "/k/:token/manifest.webmanifest", "destination": "/api/manifest?op=manifest&k=:token" },
+    { "source": "/k/:token", "destination": "/" },
+    { "source": "/k/:token/", "destination": "/" }
+  ],
+  "headers": [
+    { "source": "/items.json", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
+    { "source": "/sw.js", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }, { "key": "Service-Worker-Allowed", "value": "/" } ] },
+    { "source": "/k/:token", "headers": [ { "key": "Cache-Control", "value": "no-store" }, { "key": "X-Robots-Tag", "value": "noindex" } ] }
+  ]
+}

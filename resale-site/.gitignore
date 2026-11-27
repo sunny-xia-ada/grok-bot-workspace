@@ -1,0 +1,5 @@
+.secret
+inbox/
+dist/
+node_modules/
+.vercel/

@@ -1,0 +1,9 @@
+.secret
+install_link.txt
+node_modules/
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+inventory.json.lock

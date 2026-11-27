@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yidan Radar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:STANDARD
+DTSTART:20261101T020000
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:seoulful-seattle-vol4-20261122@yidan-radar
+DTSTAMP:20261119T154600Z
+DTSTART;TZID=America/Los_Angeles:20261122T110000
+DTEND;TZID=America/Los_Angeles:20261122T180000
+SUMMARY:SEOULFUL SEATTLE Vol.4 韩式市集
+LOCATION:Marketplace at Factoria\, 4005 Factoria Square Mall SE\, Bellevue\, WA 98006
+DESCRIPTION:Seattle Bazart 韩国品牌快闪市集。11AM–6PM 开放，免费入场、免费停车，无需预约。\nhttps://seattlebazart.com/portfolio/seoulful-seattle-vol-4/
+URL:https://seattlebazart.com/portfolio/seoulful-seattle-vol-4/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,27 @@
+.bear{--fur:#f8dcc6;--bl:#8d5f58;--muz:#fff6ec;--ear:color-mix(in srgb,var(--accent) 38%,#fff);display:block;overflow:visible}
+@media (prefers-color-scheme:dark){.bear{--fur:#f1d3bd;--ear:color-mix(in srgb,var(--accent) 55%,#f1d3bd)}}
+.bear .b-f{fill:var(--fur)}.bear .b-st{stroke:var(--bl);stroke-width:3.5;stroke-linejoin:round}
+.bear .b-ln{stroke:var(--bl);stroke-linecap:round;stroke-linejoin:round}
+.bear .b-pupil{fill:#43302f}.bear .b-ear{fill:var(--ear)}.bear .b-muz{fill:var(--muz)}.bear .b-cheek{fill:var(--accent);opacity:.4}
+.bear .b-bow path,.bear .b-bow circle{fill:var(--accent);stroke:var(--accent-deep);stroke-width:2;stroke-linejoin:round}
+.bear .b-tee{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
+.bear .b-hk{fill:none;stroke:var(--bl);stroke-width:3.4;stroke-linecap:round}
+.bear .b-hb{fill:var(--surface);stroke:var(--bl);stroke-width:3.4;stroke-linejoin:round}
+.bear .b-s1,.bear .b-heart{fill:var(--accent)}.bear .b-s2{fill:#ffc857}
+.bear .z1,.bear .z2,.bear .z3{font:800 20px ui-rounded,"PingFang SC",sans-serif;fill:var(--accent);opacity:.85}.bear .z2{font-size:24px}.bear .z3{font-size:15px}
+.bear .b-eye{transform-box:fill-box;transform-origin:center;animation:bblink 5.2s infinite}
+@keyframes bblink{0%,92%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+.bear .b-wave{transform-box:fill-box;transform-origin:30% 100%;animation:bwave 2.2s ease-in-out infinite}
+@keyframes bwave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.bear .b-hop{animation:bhop 1.5s ease-in-out infinite}
+@keyframes bhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bear .b-conf{animation:bpop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bpop{0%,100%{opacity:.75;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.bear .b-heart{transform-box:fill-box;transform-origin:center;animation:bfloat 2.6s ease-in infinite}
+.bear .b-heart.h2{animation-delay:1.2s}
+@keyframes bfloat{0%{transform:translateY(8px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-16px) scale(1.1);opacity:0}}
+.bear .b-z text{animation:bz 3.2s ease-in-out infinite}.bear .z2{animation-delay:.6s!important}.bear .z3{animation-delay:1.2s!important}
+@keyframes bz{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:.9;transform:translateY(-3px)}}
+.bear.sleep .b-head{transform-box:fill-box;transform-origin:50% 100%;animation:bnod 4s ease-in-out infinite}
+@keyframes bnod{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.bear *{animation:none!important}}
