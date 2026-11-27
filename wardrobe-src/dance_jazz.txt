@@ -32,7 +32,7 @@ M-0187 | Musinsa | Lettering Hooded Slim-Fit Long Sleeve Top (lvory) | IVORY | O
 M-0200 | Musinsa | RORABBIT FRIENDS T-SHIRT CHARCOAL | Charcoal | S | top
 M-0201 | Musinsa | MAISON DE ROLA EMBROIDERY DOT T-SHIRT BLACK | Black | S | top
 M-0209 | Musinsa | OVERLAP SCRIPT SWEATPANTS_GREY | GREY | ONE SIZE | bottom
-M-0231 | Musinsa | P5011 Women's Light Leggings_9/10 [Deep Beige] | Beige | M | bottom
-M-0232 | Musinsa | P5011 Women's Light Leggings_3/4 [Black] | Black | M | bottom
+M-0231 | Musinsa | P5011 Women’s Light Leggings_9/10 [Deep Beige] | Beige | M | bottom
+M-0232 | Musinsa | P5011 Women’s Light Leggings_3/4 [Black] | Black | M | bottom
 L-0123 | Lewkin | Graphic Print Wide Leg Sweatpants IS509 | White | M/L | bottom
 L-0131 | Lewkin | Bold Wide Leg Striped Shorts IG507 | Black | M/L | bottom

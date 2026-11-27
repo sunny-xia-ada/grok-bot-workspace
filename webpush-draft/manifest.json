@@ -1,7 +1,7 @@
 {
  "id": "/seattle-events/",
- "name": "一丹的西雅图活动radar",
- "short_name": "活动radar",
+ "name": " Yidan’s Seattle events radar",
+ "short_name": " events radar",
  "start_url": "/seattle-events/",
  "display": "standalone",
  "background_color": "#fffafb",

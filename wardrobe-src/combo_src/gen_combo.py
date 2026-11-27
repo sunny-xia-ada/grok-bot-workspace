@@ -13,7 +13,7 @@ iPWA=ln(lambda s:s.startswith('# ---- PWA / home-screen assets'),iHTML)
 HDR="""# build_page_combo.py — black-pink SIMPLE skin (one outfit per screen: big photo, round item thumbs + name sheet, 3 buttons) of build_page.py.
 # Same data, rec_ids, feedback API, shuffle, camera, version.json + auto-update as build_page.py.
 #   COMBO_PREVIEW=1  -> writes ONLY <COMBO_OUT or /tmp/wardrobe-site/preview>/index.html + version.json (noindex, PV suffixed -combo).
-#   default          -> drop-in for build_page.py: writes 一丹的粉粉衣橱.html, version.json, manifest (what deploy_site.sh ships).
+#   default          -> drop-in for build_page.py: writes yidans-pink-wardrobe.html, version.json, manifest (what deploy_site.sh ships).
 # Generated from build_page.py + combo_src/ by combo_src/gen_combo.py."""
 head='\n'.join(L[:iCSS]).replace("# -*- coding: utf-8 -*-","# -*- coding: utf-8 -*-\n"+HDR,1)
 css='\n'.join(L[iCSS+1:iCSSe]).replace('background:#fff','background:var(--card)')

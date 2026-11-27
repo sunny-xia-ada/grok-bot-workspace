@@ -1,12 +1,12 @@
 {
- "name": "一丹的粉粉衣橱",
- "short_name": "一丹的衣橱",
+ "name": " Yidan’s Pink Wardrobe",
+ "short_name": " Yidan’s Wardrobe",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#F7B7C5",
  "theme_color": "#FFF1F6",
- "lang": "zh-CN",
+ "lang": "en",
  "icons": [
   {
    "src": "icon-192.png",

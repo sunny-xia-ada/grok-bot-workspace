@@ -9,8 +9,8 @@ allrecs=json.load(open(F+'outfit_recs.json'))
 recs=[r for r in allrecs if r.get('role','primary')=='primary' and r['event_id'] in cal]
 ALTS=[r for r in allrecs if r.get('role')=='alternative' and r['event_id'] in cal]
 I={x['id']:x for x in json.load(open(W+'inventory.json'))}
-SL={'top':'上衣','bottom':'下装','outerwear':'外套','shoes':'鞋','bag':'包','bodysuit':'连体衣','accessory':'配件'}
-WK='一二三四五六日'
+SL={'top':' top','bottom':' bottoms','outerwear':' outerwear','shoes':'shoes','bag':'bag','bodysuit':' romper','accessory':' accessories'}
+WK=' one  two  three  four  five  six  '
 def it(i):
     x=I[i]; assert x['status']=='shipped',i
     assert not str(i).startswith('P-'),i
@@ -22,14 +22,14 @@ def tm(s,e):
     return ''
 META={e['id']:(e.get('group') or 'online', e.get('place_short') or e.get('place') or '', e.get('note') or '') for e in PE['events']}
 DEFAULT_GROUPS=[
-    ('hiphop','Hip-hop 课','bunny_sleep',0,'Hip-hop：宽松上衣 + 裤子'),
-    ('jazzfunk','Jazz Funk 课','bunny_peek',0,'韩系 Jazz Funk：贴身短上衣 + 宽松牛仔裤'),
-    ('kpop','K-pop 课','bunny_dance',0,'宽松、酷、好活动'),
-    ('choreo','编舞课','bunny_dance',0,'编舞：单独一组，好活动'),
-    ('powerjazz','Power Jazz 课','bunny_peek',0,'Power Jazz 课'),
-    ('heels','Heels 课','bunny_peek',0,'Heels：贴身 / 连体衣感上衣 + 短裙或短裤'),
-    ('concert','演唱会','bunny_umbrella',1,'室内站票：好站一晚，来回路上注意防雨'),
-    ('online','其他活动','bear_laptop',0,'舒适、场合合适'),
+    ('hiphop',' Hip-hop class','bunny_sleep',0,' Hip-hop: loose top + pants'),
+    ('jazzfunk',' Jazz Funk class','bunny_peek',0,' Korean Jazz Funk: fitted short top + loose jeans'),
+    ('kpop',' K-pop class','bunny_dance',0,' loose, cool, and easy to move in'),
+    ('choreo',' Choreography class','bunny_dance',0,' choreography: its own group,  good events'),
+    ('powerjazz',' Power Jazz class','bunny_peek',0,' Power Jazz class'),
+    ('heels',' Heels class','bunny_peek',0,'Heels: fitted / romper  feel top + mini skirt or shorts'),
+    ('concert',' concert','bunny_umbrella',1,' indoor standing-room ticket: comfortable enough to stand in all night, watch for rain on the way there and back'),
+    ('online',' other events','bear_laptop',0,' comfortable, occasion suitable'),
 ]
 groups_src=PE.get('groups') or [dict(k=k,label=l,ill=ill,flip=f,desc=d) for k,l,ill,f,d in DEFAULT_GROUPS]
 G=[dict(k=g['k'],label=g['label'],ill=g['ill'],flip=g.get('flip',0),desc=g.get('desc',''),note='',opts=[]) for g in groups_src]
@@ -43,15 +43,15 @@ for r in sorted(recs, key=lambda r: (r['date'], r.get('start') or '', r['event_i
     if w.get('temp_f_min') is None:
         wx=''
     elif w.get('temp_f_min')==w.get('temp_f_max'):
-        wx='约 %s · 降雨 %d%%'%('%d°F'%w['temp_f_min'], w.get('rain_chance_pct') or 0)
+        wx=' about  %s  ·  rainfall %d%%'%('%d°F'%w['temp_f_min'], w.get('rain_chance_pct') or 0)
     else:
-        wx='约 %d–%d°F · 降雨 %d%%'%(w['temp_f_min'], w['temp_f_max'], w.get('rain_chance_pct') or 0)
-    sess=[dict(d='%d/%d'%(d.month,d.day),w='周'+WK[d.weekday()],t=tm(e.get('start'),e.get('end')),p=place,n=e['name'])]
+        wx=' about  %d–%d°F  ·  rainfall %d%%'%(w['temp_f_min'], w['temp_f_max'], w.get('rain_chance_pct') or 0)
+    sess=[dict(d='%d/%d'%(d.month,d.day),w='week'+WK[d.weekday()],t=tm(e.get('start'),e.get('end')),p=place,n=e['name'])]
     o=dict(id='',title=r['title'],pal=r['palette'],items=[it(x['id']) for x in r['items']],miss=[],reason=r['reason'],fit=e['name'],sess=sess,wx=wx,note=note,rec=r['rec_id'],ev=r['event_id'],evn=e['name'],ed=e['date'],alts=[])
     assert [x['n'] for x in o['items']]==[x['product_name'] for x in r['items']]
     assert g in GI, g
     GI[g]['opts'].append(o)
-# ---- alternatives (2 per event, rec_id suffix -A#) for 换一套 ----
+# ---- alternatives (2 per event, rec_id suffix -A#) for Try another look ----
 byrec={r['rec_id']:r for r in recs}
 byopt={o['rec']:o for g in G for o in g['opts']}
 assert len(ALTS)==2*len(recs) and all(a['alt_of'] in byrec and a['event_id']==byrec[a['alt_of']]['event_id'] for a in ALTS)
@@ -85,7 +85,7 @@ else:
             for x in [y for y in o['items']+[z for a in o['alts'] for z in a['items']] if y['i']]:
                 r=subprocess.run(['curl','-sIL','-m','20','-A','Mozilla/5.0','-o','/dev/null','-w','%{http_code}',x['i']],capture_output=True,text=True).stdout
                 if r!='200': bad.append((x['id'],r))
-# ---- shuffle pools (for 换一套 after A2): per-event candidate pools, rules in pools.py ----
+# ---- shuffle pools (for Try another look after A2): per-event candidate pools, rules in pools.py ----
 sys.path.insert(0,W); import pools as PL
 event_rules={e['id']:e['rule'] for e in PE['events'] if e.get('rule')}
 PP,PI=PL.build(recs, event_rules=event_rules); PAGEPOOL,_=PL.export(PP,PI)

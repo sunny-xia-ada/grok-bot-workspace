@@ -28,6 +28,6 @@ d=ImageDraw.Draw(bgm)
 fnt=None
 for p in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc','/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc','/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc','/usr/share/fonts/truetype/wqy/wqy-microhei.ttc','/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf']:
     if os.path.exists(p): fnt=ImageFont.truetype(p,46);break
-txt='一丹的衣橱';w=d.textlength(txt,font=fnt);d.text(((W-w)/2+2,y0+S+34),txt,font=fnt,fill=(90,50,70));d.text(((W-w)/2,y0+S+32),txt,font=fnt,fill='white')
+txt=' Yidan’s Wardrobe';w=d.textlength(txt,font=fnt);d.text(((W-w)/2+2,y0+S+34),txt,font=fnt,fill=(90,50,70));d.text(((W-w)/2,y0+S+32),txt,font=fnt,fill='white')
 bgm.save(D+'icon_preview.png')
 print(fnt)

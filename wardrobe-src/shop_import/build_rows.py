@@ -7,7 +7,7 @@ D=json.load(open('dedup.json')); IM=json.load(open('imgmap.json'))
 PREFIX={'Nordstrom':'N','Nike':'K','SKIMS':'S','Shein':'H','Secret Land':'T','CHUUI_Collection':'C','Dolls Kill':'D','LaceMade':'A','Deer Doll':'E','Snowears':'W','LEWKIN':'L'}
 STORE={'LEWKIN':'Lewkin','CHUUI_Collection':'CHUUI Collection'}
 SKIP={'BLISSY Bow Mulberry Silk Bonnet':'silk sleep bonnet (borderline, skipped per instructions)','Tolasmik Roller Snowboard Bag':'snowboard gear bag (non-wearable equipment)'}
-PARTY='PARTY DRESS 小礼服 · concert/club (演唱会/蹦迪)'
+PARTY='PARTY DRESS mini dress · concert/club (concert/club)'
 # manual overrides: name -> dict(category,color,brand,dance_tag,season,notes,size)
 O={
 'AllSaints Izzy Denim Tote':dict(category='bag',color='Light blue',brand='AllSaints'),
@@ -28,8 +28,8 @@ O={
 'NikeSKIMS VINTAGE SEAMLESS CAMI BRA | PHOENIX':dict(category='top',color='Dark brown',size='S',brand='NikeSKIMS',dance_tag='both',notes='Fitted sports bra top (activewear)'),
 'NikeSKIMS VINTAGE SEAMLESS CAMI BRA | OBSIDIAN':dict(category='top',color='Black',size='S',brand='NikeSKIMS',dance_tag='both',notes='Fitted sports bra top (activewear)'),
 'NikeSKIMS MATTE SCOOP NECK BRA | OBSIDIAN':dict(category='top',color='Black',size='S',brand='NikeSKIMS',dance_tag='both',notes='Fitted sports bra top (activewear)'),
-"Aloruh Women's Elegant Lace Patchwork Underwire Corset Top, Cream":dict(category='top',color='Cream',brand='Aloruh',dance_tag='heels',notes='Fitted/corset-style lace top'),
-"Aloruh Women's Elegant Sexy Lace Patchwork Butterfly Underwire Bra, Black":dict(category='intimates',color='Black',brand='Aloruh'),
+"Aloruh Women’s Elegant Lace Patchwork Underwire Corset Top, Cream":dict(category='top',color='Cream',brand='Aloruh',dance_tag='heels',notes='Fitted/corset-style lace top'),
+"Aloruh Women’s Elegant Sexy Lace Patchwork Butterfly Underwire Bra, Black":dict(category='intimates',color='Black',brand='Aloruh'),
 'Black Deep V Soft & Comfortable Wireless Bra (Small Bust, Minimizer)':dict(category='intimates',color='Black',brand='SHEIN'),
 'Khaki Soft & Comfortable Wireless Bra for Women':dict(category='intimates',color='Khaki',brand='SHEIN'),
 'DAZY White Elegant Summer Satin Lace Patchwork Camisole':dict(category='top',color='White',brand='DAZY',dance_tag='heels',notes='Satin/lace cami - shows lines'),
@@ -72,7 +72,7 @@ O={
 }
 for k in O:
     if k.startswith('LaceMade') : pass
-LACEMADE_DRESS=['Sailor Moon Corset Dress','Floral Flowlove Corset Dress','Butterfly Dollhouse Corset Dress','Écoute Les Fleurs Tomber Dress',"Swan's Dream Corset Mini Dress",'Kate the Schemer Corset Dress','Highness of The Melody Palace Corset Dress']
+LACEMADE_DRESS=['Sailor Moon Corset Dress','Floral Flowlove Corset Dress','Butterfly Dollhouse Corset Dress','Écoute Les Fleurs Tomber Dress',"Swan’s Dream Corset Mini Dress",'Kate the Schemer Corset Dress','Highness of The Melody Palace Corset Dress']
 for n in LACEMADE_DRESS: O[n]=dict(category='dress',color='',size='M',dance_tag='street/not for class',notes='LaceMade corset/princess dress (pre-order at purchase)')
 # extra images found by hand (exact listing / renamed listing)
 EXTRA_IMG={'Fortune Teller Off-the-shoulders Coquette Top':('deerdoll.com',None,'Fortune Teller Dark Coquette Top'),

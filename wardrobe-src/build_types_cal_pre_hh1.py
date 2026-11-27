@@ -10,8 +10,8 @@ allrecs=json.load(open(F+'outfit_recs.json'))
 recs=[r for r in allrecs if r.get('role','primary')=='primary']   # one primary per upcoming event
 ALTS=[r for r in allrecs if r.get('role')=='alternative']
 I={x['id']:x for x in json.load(open(W+'inventory.json'))}
-SL={'top':'上衣','bottom':'下装','outerwear':'外套','shoes':'鞋','bag':'包','bodysuit':'连体衣','accessory':'配件'}
-WK='一二三四五六日'
+SL={'top':' top','bottom':' bottoms','outerwear':' outerwear','shoes':'shoes','bag':'bag','bodysuit':' romper','accessory':' accessories'}
+WK=' one  two  three  four  five  six  '
 def it(i):
     x=I[i]; assert x['status']=='shipped',i
     assert not str(i).startswith('P-'),i
@@ -19,22 +19,22 @@ def it(i):
 def tm(s,e):
     f=lambda z:datetime.datetime.fromisoformat(z).strftime('%H:%M')
     return f(s)+'–'+f(e)
-TINA="Tina's Dance Studios · 655 156th Ave SE, Bellevue"
-COFFEE="Coffee Dance · 12021 Northup Way suite 202, Bellevue"
-SHOWBOX="Showbox SoDo · 1700 1st Ave S, Seattle"
+TINA="Tina’s Dance Studios  ·  655 156th Ave SE, Bellevue"
+COFFEE="Coffee Dance  ·  12021 Northup Way suite 202, Bellevue"
+SHOWBOX="Showbox SoDo  ·  1700 1st Ave S, Seattle"
 # event_id: (group, place, note)
 META={
-'cal-20261111-old-school-hiphop':('hiphop',TINA,'下课要赶去 Coffee Dance 的 Jazz Funk（约 10–15 分钟车程），Jazz Funk 那套可以先放车上或带去教室换。'),
-'cal-20261111-jazzfunk-mulan':('jazzfunk',COFFEE,'Jazz Funk 规矩：贴身短上衣 + 宽松牛仔裤。从 Tina’s Hip-hop 过来只有约 15 分钟，衔接很紧。'),
-'cal-20261113-old-school-hiphop-plus':('hiphop',TINA,'下课 7:30 同一间教室紧接 KPOP《xg depends》，换上衣和裤子即可。今晚可能下雨，请自带伞或雨衣。'),
-'cal-20261113-kpop-xg':('kpop',TINA,'紧接 6:00–7:30 的 Hip-hop，同一间教室，课间快速换上衣和裤子。今晚可能下雨，散场请自带伞或雨衣。'),
-'cal-20261115-ive-looks-can-kill':('kpop',TINA,'课 6:00 结束，Showbox SoDo 6:30 开门、7:30 开场，Bellevue 到 SoDo 大约 25–40 分钟，请下课马上出发；演唱会那套可放车上换。当天雨很大，请自带伞或雨衣。'),
-'cal-20261115-boynextdoor':('concert',SHOWBOX,'日历按 7:00 前到（门 6:30，开场 7:30）。衣橱里没有防雨外套，Rusk 靴子不防水，下雨请自带伞或雨衣。'),
+'cal-20261111-old-school-hiphop':('hiphop',TINA,' below class  need  rush  go  Coffee Dance   Jazz Funk( about  10–15  minutes car  process), Jazz Funk that look can wait in the car for now or  bring  go teach room  swap. '),
+'cal-20261111-jazzfunk-mulan':('jazzfunk',COFFEE,'Jazz Funk polished: fitted short top + loose jeans.  from Tina’s Hip-hop   come only  about  15  minutes, tightly scheduled. '),
+'cal-20261113-old-school-hiphop-plus':('hiphop',TINA,' below class 7:30 the same classroom right after KPOP"xg depends",  swap top  and  pants and you’re done. Tonight may below rain, please bring an umbrella or raincoat. '),
+'cal-20261113-kpop-xg':('kpop',TINA,' right after 6:00–7:30   Hip-hop, the same classroom, a quick change between classes top  and  pants. Tonight may below rain, after the show please bring an umbrella or raincoat. '),
+'cal-20261115-ive-looks-can-kill':('kpop',TINA,' class 6:00 end, Showbox SoDo 6:30 doors, 7:30 opening, Bellevue  to SoDo  large about  25–40  minutes,  please below leave right after class; concert that look can be left in the car to change. that day heavy rain, please bring an umbrella or raincoat. '),
+'cal-20261115-boynextdoor':('concert',SHOWBOX,' calendar  press 7:00 until(door 6:30, opening 7:30). in the wardrobe no rain protection outerwear, Rusk the boots are not waterproof, below please bring an umbrella if it rains or raincoat. '),
 }
-GROUPS=[('hiphop','Hip-hop 课','bunny_sleep',0,'oversize 上衣 + 宽松裤'),
-('jazzfunk','Jazz Funk 课','bunny_peek',0,'韩系 Jazz Funk：贴身短上衣 + 宽松牛仔裤'),
-('kpop','K-pop 课','bunny_dance',0,'宽松、酷、好活动'),
-('concert','演唱会','bunny_umbrella',1,'室内站票：好站一晚，来回路上注意防雨')]
+GROUPS=[('hiphop',' Hip-hop class','bunny_sleep',0,'oversize top + loose pants'),
+('jazzfunk',' Jazz Funk class','bunny_peek',0,' Korean Jazz Funk: fitted short top + loose jeans'),
+('kpop',' K-pop class','bunny_dance',0,' loose, cool, and easy to move in'),
+('concert',' concert','bunny_umbrella',1,' indoor standing-room ticket: comfortable enough to stand in all night, watch for rain on the way there and back')]
 G=[dict(k=k,label=l,ill=ill,flip=f,desc=d,note='',opts=[]) for k,l,ill,f,d in GROUPS]
 GI={g['k']:g for g in G}
 assert {r['event_id'] for r in recs}==set(cal) and len(recs)==len(cal)==6
@@ -43,12 +43,12 @@ assert all(r['event_id'] not in cal_all or r.get('role')=='archived' or r['event
 for r in sorted(recs, key=lambda r: (r['date'], r['event_id'])):
     e=cal[r['event_id']]; g,place,note=META[r['event_id']]
     d=datetime.date.fromisoformat(e['date'])
-    w=r['weather']; wx='约 %s · 降雨 %d%%'%(('%d°F'%w['temp_f_min']) if w['temp_f_min']==w['temp_f_max'] else '%d–%d°F'%(w['temp_f_min'],w['temp_f_max']),w['rain_chance_pct'])
-    sess=[dict(d='%d/%d'%(d.month,d.day),w='周'+WK[d.weekday()],t=tm(e['start'],e['end']),p=place,n=e['name'])]
+    w=r['weather']; wx=' about  %s  ·  rainfall %d%%'%(('%d°F'%w['temp_f_min']) if w['temp_f_min']==w['temp_f_max'] else '%d–%d°F'%(w['temp_f_min'],w['temp_f_max']),w['rain_chance_pct'])
+    sess=[dict(d='%d/%d'%(d.month,d.day),w='week'+WK[d.weekday()],t=tm(e['start'],e['end']),p=place,n=e['name'])]
     o=dict(id='',title=r['title'],pal=r['palette'],items=[it(x['id']) for x in r['items']],miss=[],reason=r['reason'],fit=e['name'],sess=sess,wx=wx,note=note,rec=r['rec_id'],ev=r['event_id'],evn=e['name'],ed=e['date'],alts=[])
     assert [x['n'] for x in o['items']]==[x['product_name'] for x in r['items']]
     GI[g]['opts'].append(o)
-# ---- alternatives (2 per event, rec_id suffix -A1/-A2) for 换一套 ----
+# ---- alternatives (2 per event, rec_id suffix -A1/-A2) for Try another look ----
 byrec={r['rec_id']:r for r in recs}
 byopt={o['rec']:o for g in G for o in g['opts']}
 ALTNOTE={'cal-20261115-boynextdoor':META['cal-20261115-boynextdoor'][2],
@@ -69,10 +69,10 @@ pc={x['id'] for g in G for o in g['opts'] for x in o['items']}
 assert all(v==1 for v in ac.values()),{k:v for k,v in ac.items() if v>1}   # alternatives unique too
 assert not (set(ac)&pc),set(ac)&pc                                          # ...and disjoint from the primaries
 print('ALTERNATIVES OK:',len(ac),'items, unique, none shared with primaries')
-GI['hiphop']['note']='11/11 下课要赶去 Coffee Dance 的 Jazz Funk；11/13 下课紧接同一教室的 KPOP。'
-GI['jazzfunk']['note']='Jazz Funk 规矩：贴身短上衣 + 宽松牛仔裤。11/11 从 Tina’s Hip-hop 过来衔接很紧。'
-GI['kpop']['note']='11/13 紧接前面的 Hip-hop，同一间教室；11/15 下课要赶到 Showbox SoDo 看演唱会。'
-GI['concert']['note']='没有防雨外套，下雨请自带伞或雨衣。'
+GI['hiphop']['note']='11/11 below class  need  rush  go  Coffee Dance   Jazz Funk; 11/13 below class right after  same  one teach room   KPOP. '
+GI['jazzfunk']['note']='Jazz Funk polished: fitted short top + loose jeans. 11/11  from Tina’s Hip-hop   come tightly scheduled. '
+GI['kpop']['note']='11/13 right after the previous Hip-hop, the same classroom; 11/15 below class need to rush to Showbox SoDo see concert. '
+GI['concert']['note']=' no rain protection outerwear, below please bring an umbrella if it rains or raincoat. '
 G=[g for g in G if g['opts']]   # drop empty groups
 for g in G:
     for i,o in enumerate(g['opts'],1): o['id']=f"{g['k']}_{i}"; o['n']=i
@@ -85,7 +85,7 @@ for g in G:
         for x in [y for y in o['items']+[z for a in o['alts'] for z in a['items']] if y['i']]:
             r=subprocess.run(['curl','-sIL','-m','20','-A','Mozilla/5.0','-o','/dev/null','-w','%{http_code}',x['i']],capture_output=True,text=True).stdout
             if r!='200': bad.append((x['id'],r))
-# ---- shuffle pools (for 换一套 after A2): per-event candidate pools, rules in pools.py ----
+# ---- shuffle pools (for Try another look after A2): per-event candidate pools, rules in pools.py ----
 sys.path.insert(0,W); import pools as PL
 PP,PI=PL.build(recs); PAGEPOOL,_=PL.export(PP,PI)
 primary_by_ev={r['event_id']:{x['id'] for x in r['items']} for r in recs}

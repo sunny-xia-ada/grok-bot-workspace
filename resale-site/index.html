@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#fde2e8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="转卖">
+<meta name="apple-mobile-web-app-title" content=" resale">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
-<title>一丹的转卖</title>
+<title> Yidan’s resale </title>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="icon" href="/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
@@ -20,7 +20,7 @@
 <script>
 /* Access key: from the install URL /k/<key>/ (also ?k=), else localStorage, else cookie.
    Saved to localStorage + cookie. If found but the URL lacks it, the URL is rewritten to /k/<key>/ so
-   "添加到主屏幕" always captures the keyed URL/manifest (iOS home-screen apps have their own storage). */
+   " Add to Home Screen" always captures the keyed URL/manifest (iOS home-screen apps have their own storage). */
 var KEY_RE = /^[A-Za-z0-9_-]{8,80}$/;
 function keyFromText(t) {
   t = String(t || "").trim();
@@ -174,9 +174,9 @@ a.chip::after{content:" ↗";font-size:11px}
   td.c-size{grid-column:2/4;grid-row:2;color:var(--muted);font-weight:600}
   td.price{grid-column:2/4;grid-row:3}
   table.inv td.c-plat{grid-column:1/4;margin-top:8px;padding-top:10px;border-top:2px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-  td.c-plat::before{content:"上架平台";font-size:12.5px;font-weight:800;color:var(--muted)}
+  td.c-plat::before{content:" listed flat stage";font-size:12.5px;font-weight:800;color:var(--muted)}
   table.inv td.c-upd{grid-column:1/4;font-size:12.5px}
-  td.c-upd::before{content:"更新 "}
+  td.c-upd::before{content:" update "}
 }
 
 /* ---- sections ---- */
@@ -351,103 +351,103 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
 </svg>
 <div class="wrap">
 
-  <!-- ===== 拍照 ===== -->
+  <!-- ===== photos ===== -->
   <section id="view-cam" class="view">
-    <div class="cam-head"><div class="logo" aria-hidden="true" data-bear="head"></div><b>一丹的转卖</b><span id="camCount"></span></div>
+    <div class="cam-head"><div class="logo" aria-hidden="true" data-bear="head"></div><b> Yidan’s resale </b><span id="camCount"></span></div>
     <div class="warn" id="warn" role="alert" hidden>
-      <b class="big" id="warnTitle">🔑 这个图标/链接少了“钥匙”，照片发不出去</b>
-      <p>把转卖助手在聊天里发你的<b>专属链接</b>（带 /k/ 的那个）粘贴到下面，点“好了”就能用。<br>或者：删掉主屏幕上的旧图标，在 Safari 里打开专属链接，再“添加到主屏幕”。</p>
-      <div class="keyrow"><input id="keyIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="粘贴专属链接"><button type="button" id="keyBtn">好了</button></div>
+      <b class="big" id="warnTitle">🔑 this icon/chain connect few  "key", photos  send  not  out  go </b>
+      <p>  resale help hand at chat days  in  send your <b> private link </b>( bring /k/   that  ) paste stick  to below  side,  tap"done" then  can  use. <br> or  person: delete the old icon from the home screen, at Safari  in open private link,  then"Add to Home Screen". </p>
+      <div class="keyrow"><input id="keyIn" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=" paste stick private link"><button type="button" id="keyBtn"> done </button></div>
     </div>
 
     <div id="stage" class="stage">
-      <p class="kicker" id="kicker">第 1 张</p>
-      <h2 class="step-title" id="stepTitle">整体</h2>
-      <p class="step-hint" id="stepHint">整件拍全，光线亮一点</p>
-      <div class="shutter-wrap"><span class="peekbear" aria-hidden="true" data-bear="peek"></span><label class="shutter" id="shutter" for="camInput" role="button" aria-label="拍照"><svg><use href="#i-cam"/></svg><b id="shutterLabel">拍整体</b></label><span class="pawsbear" aria-hidden="true" data-bear="paws"></span></div>
+      <p class="kicker" id="kicker"> No. 1  photos </p>
+      <h2 class="step-title" id="stepTitle"> overall </h2>
+      <p class="step-hint" id="stepHint"> whole items  shoot  full, in a bit more light </p>
+      <div class="shutter-wrap"><span class="peekbear" aria-hidden="true" data-bear="peek"></span><label class="shutter" id="shutter" for="camInput" role="button" aria-label=" photos"><svg><use href="#i-cam"/></svg><b id="shutterLabel"> photograph the full look </b></label><span class="pawsbear" aria-hidden="true" data-bear="paws"></span></div>
       <input class="file" id="camInput" type="file" accept="image/*" capture="environment">
       <input class="file" id="albumInput" type="file" accept="image/*" multiple>
 
       <div class="slots" id="slots"></div>
       <div class="extras" id="extras"></div>
-      <button type="button" class="linkbtn" id="albumBtn"><svg><use href="#i-img"/></svg>从相册选</button>
+      <button type="button" class="linkbtn" id="albumBtn"><svg><use href="#i-img"/></svg> from photo album choose </button>
 
       <div class="form" id="form" hidden>
-        <div class="field"><span class="lbl">尺码</span>
+        <div class="field"><span class="lbl"> size </span>
           <div class="chips fit" id="sizeChips"></div>
-          <input class="txt" id="sizeOther" type="text" maxlength="20" placeholder="写一下尺码，比如 EU38 / 29码" hidden>
+          <input class="txt" id="sizeOther" type="text" maxlength="20" placeholder=" write  one below size, for example EU38 / 29 code" hidden>
         </div>
-        <div class="field"><span class="lbl">成色</span><div class="chips two" id="condChips"></div></div>
-        <div class="field"><span class="lbl">想卖多少 <span class="opt">（可不填）</span></span>
+        <div class="field"><span class="lbl"> condition </span><div class="chips two" id="condChips"></div></div>
+        <div class="field"><span class="lbl"> want  sell  many  few <span class="opt">( can  not  fill)</span></span>
           <div class="chips fit" id="priceChips"></div>
-          <div class="pricebox"><span>$</span><input class="txt" id="price" type="text" inputmode="decimal" maxlength="8" placeholder="自己填"></div>
+          <div class="pricebox"><span>$</span><input class="txt" id="price" type="text" inputmode="decimal" maxlength="8" placeholder=" yourself fill"></div>
         </div>
-        <div class="field"><label for="note">备注 <span class="opt">（可不填）</span></label><input class="txt" id="note" type="text" maxlength="200" placeholder="比如：品牌、哪里有小瑕疵"></div>
+        <div class="field"><label for="note"> notes <span class="opt">( can  not  fill)</span></label><input class="txt" id="note" type="text" maxlength="200" placeholder=" for example: brand,  which  in  has  small flaws"></div>
       </div>
       <div class="err" id="err" hidden></div>
     </div>
 
     <div id="done" class="done" hidden>
       <div class="art" aria-hidden="true" data-bear="happy"></div>
-      <h2>收到啦！</h2>
-      <p>我处理完会在聊天里告诉你</p>
-      <button type="button" class="submit next" id="nextBtn">拍下一件</button>
+      <h2> collect  to !! </h2>
+      <p> I  place manage done  will at chat days  in tell you </p>
+      <button type="button" class="submit next" id="nextBtn"> shoot below  one  items </button>
     </div>
   </section>
 
-  <!-- ===== 存货 ===== -->
+  <!-- ===== inventory ===== -->
   <section id="view-inv" class="view" hidden>
     <header class="hero">
       <div class="hero-grid">
         <div>
           <p class="eyebrow"><i></i>RESALE CLOSET</p>
-          <h1>一丹的转卖存货</h1>
-          <p class="sum">每件要卖的衣服从拍照到售出的状态都记在这里，由转卖助手在每次处理后更新。</p>
+          <h1> Yidan’s resale inventory </h1>
+          <p class="sum"> for each item to sell, from photographing it to the sale status  all  note at here, from resale help hand at  each  times  place manage after update. </p>
         </div>
         <div class="hero-art" aria-hidden="true" data-bear="hold"></div>
       </div>
       <div class="meta">
-        <span class="count-chip" id="meta">共 0 件 · 最后更新 …</span>
-        <div class="swatches" role="group" aria-label="换个颜色">
-          <span>换个颜色</span>
-          <button type="button" class="sw t-sakura" data-theme-btn="sakura" aria-pressed="true"><b></b>樱花</button>
-          <button type="button" class="sw t-lavender" data-theme-btn="lavender" aria-pressed="false"><b></b>薰衣草</button>
-          <button type="button" class="sw t-mint" data-theme-btn="mint" aria-pressed="false"><b></b>薄荷</button>
-          <button type="button" class="sw t-cream" data-theme-btn="cream" aria-pressed="false"><b></b>奶油</button>
+        <span class="count-chip" id="meta"> total 0  items  ·  last updated ...</span>
+        <div class="swatches" role="group" aria-label=" try another color">
+          <span> try another color </span>
+          <button type="button" class="sw t-sakura" data-theme-btn="sakura" aria-pressed="true"><b></b> cherry floral </button>
+          <button type="button" class="sw t-lavender" data-theme-btn="lavender" aria-pressed="false"><b></b> scent top grass </button>
+          <button type="button" class="sw t-mint" data-theme-btn="mint" aria-pressed="false"><b></b> mint </button>
+          <button type="button" class="sw t-cream" data-theme-btn="cream" aria-pressed="false"><b></b> cream </button>
         </div>
       </div>
     </header>
 
-    <nav class="tabs" aria-label="按状态筛选"><div class="tray" role="tablist" id="tabs"></div></nav>
+    <nav class="tabs" aria-label=" press status filter"><div class="tray" role="tablist" id="tabs"></div></nav>
     <main id="list" aria-live="polite"></main>
 
-    <h2>怎么用</h2>
+    <h2> how   use </h2>
     <ol class="steps">
-      <li><b>点「拍照」</b><span>拍整体、吊牌或洗标、瑕疵特写（光线亮一点）</span></li>
-      <li><b>选尺码、成色、想卖多少</b><span>点选就行，然后提交给转卖助手</span></li>
-      <li><b>我查价、写 listing</b><span>我查同款成交价、写 listing，在聊天里发你确认后再上架</span></li>
-      <li><b>这里自动更新</b><span>上架、有人问、成交时更新，并在聊天里提醒回复或发货</span></li>
+      <li><b> tap"photos"</b><span> photograph the full look, tag or care label, flaws extra  write (in a bit more light)</span></li>
+      <li><b> choose size, condition,  want  sell  many  few </b><span> tap  choose is enough, then submit it to the resale assistant </span></li>
+      <li><b> I  check price,  write listing</b><span> I  check  same  style sale price,  write listing, at I’ll send it in chat after you confirm, then listed </span></li>
+      <li><b> here automatic update </b><span> listed, people have asked,  become exchange time update,  and at chat days  in reminder  back again or shipped </span></li>
     </ol>
 
-    <h2>状态说明</h2>
+    <h2> status notes </h2>
     <div class="legend">
-      <div class="leg"><span class="pill st-pending">待处理</span><p>你已提交，我正在查同款成交价、写 listing；发你确认前还没上架。</p></div>
-      <div class="leg"><span class="pill st-listed">已上架</span><p>已经发布到至少一个平台，等着买家来。</p></div>
-      <div class="leg"><span class="pill st-inquiry">有人问</span><p>有买家私信或出价，需要你回复；聊天里会提醒你。</p></div>
-      <div class="leg"><span class="pill st-sold">已售出</span><p>已经成交，需要发货或交接；处理完这件就算结束。</p></div>
+      <div class="leg"><span class="pill st-pending"> Pending </span><p> you  already submit, I  proper at  check  same  style sale price,  write listing;  send  you  confirm  confirm  before not yet listed. </p></div>
+      <div class="leg"><span class="pill st-listed"> already listed </span><p> already released on at least one platform,  wait   buy  home  come. </p></div>
+      <div class="leg"><span class="pill st-inquiry"> people have asked </span><p> has  buy  home direct message or  out price, need you  back again; chat days  in  will reminder you. </p></div>
+      <div class="leg"><span class="pill st-sold"> Sold  out </span><p> already already become exchange, need shipped or handoff;  place manage done this item  then  calculate end. </p></div>
     </div>
-    <footer>只有一丹和转卖助手能看到你提交的照片。</footer>
+    <footer> only Yidan and the resale assistant can see  to  you submit   photos. </footer>
   </section>
 </div>
 
-<div class="submitbar" id="submitbar" hidden><button type="button" class="submit" id="submitBtn" disabled>提交给转卖助手</button></div>
+<div class="submitbar" id="submitbar" hidden><button type="button" class="submit" id="submitBtn" disabled> submit give resale help hand </button></div>
 
-<div class="bottom"><nav class="bnav" role="tablist" aria-label="主导航">
-  <button type="button" role="tab" id="nav-cam" aria-selected="true"><svg><use href="#i-cam"/></svg>拍照</button>
-  <button type="button" role="tab" id="nav-inv" aria-selected="false"><svg><use href="#tee-mini"/></svg>存货<span class="dotn" id="navN" hidden></span></button>
+<div class="bottom"><nav class="bnav" role="tablist" aria-label=" main navigation">
+  <button type="button" role="tab" id="nav-cam" aria-selected="true"><svg><use href="#i-cam"/></svg> photos </button>
+  <button type="button" role="tab" id="nav-inv" aria-selected="false"><svg><use href="#tee-mini"/></svg> inventory <span class="dotn" id="navN" hidden></span></button>
 </nav></div>
 
-<div class="busy" id="busy" hidden><div class="card"><div id="busyTxt">上传中…</div><div class="bar"><i id="busyBar"></i></div></div></div>
+<div class="busy" id="busy" hidden><div class="card"><div id="busyTxt"> on  send  mid...</div><div class="bar"><i id="busyBar"></i></div></div></div>
 <script>
 (function () {
   "use strict";
@@ -457,7 +457,7 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
   function svgUse(id) { var s = document.createElementNS(NS, "svg"), u = document.createElementNS(NS, "use"); u.setAttribute("href", "#" + id); s.appendChild(u); return s; }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") || /^\/api\/img\?p=/.test(u || "") ? u : null; }
 
-/* ===== Yidan's own little bear (original art) ===== */
+/* ===== Yidan’s own little bear (original art) ===== */
   var Bear = (function () {
     function head(eyes, o) {
       o = o || {};
@@ -543,9 +543,9 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
 
   /* ======================= CAPTURE ======================= */
   var STEPS = [
-    { title: "整体", hint: "整件拍全，光线亮一点", btn: "拍整体", lab: "整体" },
-    { title: "吊牌或洗标", hint: "拍清品牌、尺码", btn: "拍吊牌/洗标", lab: "吊牌/洗标" },
-    { title: "瑕疵特写", hint: "有瑕疵就近拍一张（可不拍）", btn: "拍瑕疵", lab: "瑕疵·选填" }
+    { title: " overall", hint: " whole items  shoot  full, in a bit more light", btn: " photograph the full look", lab: " overall" },
+    { title: " tag or care label", hint: " shoot clear brand, size", btn: " shoot tag/care label", lab: " tag/care label" },
+    { title: " flaws extra  write", hint: " has flaws then  near Take a photo( can  not  shoot)", btn: " shoot flaws", lab: " flaws · optional" }
   ];
   var shots = [null, null, null], extras = [], forced = null, target = null, sid = null, sending = false;
   var camInput = $("camInput"), albumInput = $("albumInput");
@@ -553,14 +553,14 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
 
   function needKey(msg) { $("warn").hidden = false; if (msg) $("warnTitle").textContent = msg; }
   if (!KEY) needKey();
-  else fetch("/api/mine", { headers: { "x-key": KEY }, cache: "no-store" }).then(function (r) { if (r.status === 401) { KEY = ""; try { localStorage.removeItem("yidan-resale-key"); } catch (e) {} needKey("🔑 这个“钥匙”已经失效了，照片发不出去"); updateSubmitBar("cam"); } }).catch(function () {});
+  else fetch("/api/mine", { headers: { "x-key": KEY }, cache: "no-store" }).then(function (r) { if (r.status === 401) { KEY = ""; try { localStorage.removeItem("yidan-resale-key"); } catch (e) {} needKey("🔑 this"key" already already expired , photos  send  not  out  go "); updateSubmitBar("cam"); } }).catch(function () {});
   $("keyBtn").addEventListener("click", function () {
     var k = keyFromText($("keyIn").value);
-    if (!k) { alert("没认出钥匙，请粘贴完整的专属链接（里面有 /k/ ）"); return; }
+    if (!k) { alert(" no  confirm  out key,  please paste stick complete   private link( in  side  has  /k/ )"); return; }
     fetch("/api/mine", { headers: { "x-key": k }, cache: "no-store" }).then(function (r) {
-      if (r.status === 401) { alert("这个链接的钥匙不对，请用转卖助手最新发的专属链接"); return; }
+      if (r.status === 401) { alert(" the key on this link is wrong, please use the latest one sent by the resale assistant private link"); return; }
       saveKey(k); location.replace("/k/" + k + "/");
-    }).catch(function () { alert("网络不太好，等一下再点一次“好了”"); });
+    }).catch(function () { alert(" web network not  too  good,  wait  one below  then  tap  one  times"done""); });
   });
 
   function total() { return shots.filter(Boolean).length + extras.length; }
@@ -598,7 +598,7 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     $("err").hidden = true;
     for (var n = 0; n < files.length; n++) {
       var f = files[n], blob;
-      try { blob = await compress(f); } catch (e) { showErr("这张照片读不出来，换一张试试"); continue; }
+      try { blob = await compress(f); } catch (e) { showErr(" this photo could not be read,  swap  one  photos try"); continue; }
       var shot = { blob: blob, url: URL.createObjectURL(blob) };
       if (mode === "retake" && target !== null) {
         if (target === "extra") extras.push(shot);
@@ -627,12 +627,12 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     var s = el("div", "slot" + (shot ? " filled" : "") + (!shot && curStep() === idx ? " active" : ""));
     var box = el(shot ? "div" : "button", "box"); if (!shot) box.type = "button";
     if (shot) { var im = el("img"); im.src = shot.url; im.alt = label; box.appendChild(im); }
-    else { box.appendChild(el("span", "num", String(idx + 1))); box.setAttribute("aria-label", "拍" + label); box.addEventListener("click", function () { forced = idx; target = idx; camInput.click(); }); }
+    else { box.appendChild(el("span", "num", String(idx + 1))); box.setAttribute("aria-label", " shoot" + label); box.addEventListener("click", function () { forced = idx; target = idx; camInput.click(); }); }
     s.appendChild(box);
     if (shot) {
-      var re = el("button", "re"); re.type = "button"; re.setAttribute("aria-label", "重拍"); re.appendChild(svgUse("i-redo"));
+      var re = el("button", "re"); re.type = "button"; re.setAttribute("aria-label", " again shoot"); re.appendChild(svgUse("i-redo"));
       re.addEventListener("click", function () { target = isExtra ? idx + 100 : idx; camInput.click(); });
-      var x = el("button", "x"); x.type = "button"; x.setAttribute("aria-label", "删除"); x.appendChild(svgUse("i-x"));
+      var x = el("button", "x"); x.type = "button"; x.setAttribute("aria-label", " delete except"); x.appendChild(svgUse("i-x"));
       x.addEventListener("click", function () { if (isExtra) { revoke(extras[idx]); extras.splice(idx, 1); } else { revoke(shots[idx]); shots[idx] = null; } forced = null; renderCapture(); });
       s.appendChild(re); s.appendChild(x);
     }
@@ -650,8 +650,8 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     });
   }
   function renderForm() {
-    chips($("sizeChips"), ["XS", "S", "M", "L", "XL", "其他"], "size", function () { $("sizeOther").hidden = fields.size !== "其他"; if (!$("sizeOther").hidden) $("sizeOther").focus(); });
-    chips($("condChips"), ["全新带吊牌", "几乎全新", "轻微使用痕迹", "有明显瑕疵"], "condition");
+    chips($("sizeChips"), ["XS", "S", "M", "L", "XL", " other"], "size", function () { $("sizeOther").hidden = fields.size !== " other"; if (!$("sizeOther").hidden) $("sizeOther").focus(); });
+    chips($("condChips"), [" brand new with tags", " several at full  new", " light micro use traces", " has bright show flaws"], "condition");
     chips($("priceChips"), [10, 20, 30, 50, 80].map(function (n) { return { label: "$" + n, value: String(n) }; }), "price", function () { $("price").value = fields.price; });
   }
   $("sizeOther").addEventListener("input", function (e) { fields.sizeOther = e.target.value; });
@@ -661,14 +661,14 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
   function renderCapture() {
     var s = curStep(), n = total();
     $("stage").hidden = false;
-    var st = s === "extra" ? { title: "再来一张？", hint: "想多拍就继续，拍好了就提交", btn: "再拍一张" } : STEPS[s];
-    $("kicker").textContent = s === "extra" ? "已拍 " + n + " 张" : "第 " + (s + 1) + " 张 / 共 3 张";
+    var st = s === "extra" ? { title: " then  come  one  photos? ", hint: " want  many  shoot  then continue,  shoot done  then submit", btn: " then Take a photo" } : STEPS[s];
+    $("kicker").textContent = s === "extra" ? " already  shoot " + n + "  photos" : " No. " + (s + 1) + "  photos /  total 3  photos";
     $("stepTitle").textContent = st.title; $("stepHint").textContent = st.hint; $("shutterLabel").textContent = st.btn;
-    $("camCount").textContent = n ? "已拍 " + n + " 张" : "";
+    $("camCount").textContent = n ? " already  shoot " + n + "  photos" : "";
     var slots = $("slots"); slots.innerHTML = "";
     for (var i = 0; i < 3; i++) slots.appendChild(slotEl(i, shots[i], STEPS[i].lab, false));
     var ex = $("extras"); ex.innerHTML = "";
-    extras.forEach(function (sh, j) { ex.appendChild(slotEl(j, sh, "更多 " + (j + 1), true)); });
+    extras.forEach(function (sh, j) { ex.appendChild(slotEl(j, sh, " More " + (j + 1), true)); });
     $("form").hidden = n === 0;
     updateSubmitBar("cam");
   }
@@ -682,36 +682,36 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
   async function api(path, opts) {
     opts = opts || {}; opts.headers = Object.assign({ "x-key": KEY }, opts.headers || {});
     var r = await fetch(path, opts), j = null; try { j = await r.json(); } catch (e) {}
-    if (r.status === 401) throw new Error("链接里的“钥匙”不对，请用转卖助手在聊天里发你的专属链接重新打开");
-    if (r.status === 413) throw new Error("照片太大了，传不上去（" + r.status + "）。换一张或从相册选试试");
-    if (!r.ok || !j || j.ok === false) throw new Error("没发出去：" + ((j && j.error) || ("服务器出错 " + r.status)) + "。点“提交”再试一次");
+    if (r.status === 401) throw new Error(" chain connect in  "key" not  for,  please  use resale help hand at chat days  in  send your private link again new open");
+    if (r.status === 413) throw new Error(" photos  too  large  ,  send  not  on  go (" + r.status + ").  swap  one  photos or  from photo album choose try");
+    if (!r.ok || !j || j.ok === false) throw new Error(" wasn’t sent: " + ((j && j.error) || (" outfit server out  wrong " + r.status)) + ".  tap"submit"try again");
     return j;
   }
   function uuid() { var a = new Uint8Array(16); (self.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
-  async function withRetry(fn, tries) { var last; for (var i = 0; i < tries; i++) { try { return await fn(); } catch (e) { last = e; if (/钥匙/.test(e.message)) throw e; await new Promise(function (r) { setTimeout(r, 700 * (i + 1)); }); } } throw last; }
+  async function withRetry(fn, tries) { var last; for (var i = 0; i < tries; i++) { try { return await fn(); } catch (e) { last = e; if (/key/.test(e.message)) throw e; await new Promise(function (r) { setTimeout(r, 700 * (i + 1)); }); } } throw last; }
 
   async function submit() {
     if (sending || !total()) return;
-    if (!KEY) { needKey(); showErr("还不能提交：这个图标/链接少了“钥匙”。看最上面的黄色提示，粘贴专属链接就好。"); try { $("warn").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (x) {} return; }
+    if (!KEY) { needKey(); showErr(" still  not  can submit: this icon/chain connect few  "key". see the yellow notice at the very top, paste stick private link is enough. "); try { $("warn").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (x) {} return; }
     sending = true; $("err").hidden = true; updateSubmitBar("cam");
     sid = sid || uuid();
     var list = []; shots.forEach(function (s, i) { if (s) list.push({ idx: i + 1, blob: s.blob }); }); extras.forEach(function (s, j) { list.push({ idx: 4 + j, blob: s.blob }); });
     $("busy").hidden = false; $("busyBar").style.width = "4%";
     try {
       for (var i = 0; i < list.length; i++) {
-        $("busyTxt").textContent = "上传中 " + (i + 1) + " / " + list.length;
+        $("busyTxt").textContent = " on  send  mid " + (i + 1) + " / " + list.length;
         var it = list[i];
         await withRetry(function () { return api("/api/photo", { method: "POST", headers: { "x-sid": sid, "x-idx": String(it.idx), "content-type": "image/jpeg" }, body: it.blob }); }, 3);
         $("busyBar").style.width = Math.round(((i + 1) / (list.length + 1)) * 100) + "%";
       }
-      $("busyTxt").textContent = "马上好…";
-      var size = fields.size === "其他" ? (fields.sizeOther || "其他") : fields.size;
+      $("busyTxt").textContent = " horse  on  good...";
+      var size = fields.size === " other" ? (fields.sizeOther || " other") : fields.size;
       await withRetry(function () { return api("/api/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: sid, fields: { size: size, condition: fields.condition, price: fields.price, note: fields.note } }) }); }, 3);
       $("busyBar").style.width = "100%";
       finish();
     } catch (e) {
-      var m = (e && e.message) || "没发出去，点“提交”再试一次";
-      if (/Failed to fetch|Load failed|NetworkError|network/i.test(m)) m = "网络断了，没发出去。照片还在，点“提交”再试一次";
+      var m = (e && e.message) || " wasn’t sent,  tap"submit"try again";
+      if (/Failed to fetch|Load failed|NetworkError|network/i.test(m)) m = " web network drop , wasn’t sent. photos  still at,  tap"submit"try again";
       showErr(m);
     }
     finally { sending = false; $("busy").hidden = true; updateSubmitBar("cam"); }
@@ -729,12 +729,12 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
   $("nextBtn").addEventListener("click", reset);
 
   /* ======================= INVENTORY ======================= */
-  var STATUS_CLS = { "待处理": "st-pending", "已上架": "st-listed", "有人问": "st-inquiry", "已售出": "st-sold" };
-  var TABS = ["全部", "待处理", "已上架", "有人问", "已售出"];
-  var items = [], baseItems = [], mine = null, updated = "", cur = "全部";
+  var STATUS_CLS = { " Pending": "st-pending", " already listed": "st-listed", " people have asked": "st-inquiry", " Sold  out": "st-sold" };
+  var TABS = [" All", " Pending", " already listed", " people have asked", " Sold  out"];
+  var items = [], baseItems = [], mine = null, updated = "", cur = " All";
   var tabsEl = $("tabs"), listEl = $("list"), metaEl = $("meta");
 
-  function count(s) { return s === "全部" ? items.length : items.filter(function (i) { return i.status === s; }).length; }
+  function count(s) { return s === " All" ? items.length : items.filter(function (i) { return i.status === s; }).length; }
   function renderTabs() {
     tabsEl.innerHTML = "";
     TABS.forEach(function (t) {
@@ -752,7 +752,7 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     else ph = placeholder();
     tr.appendChild(td("c-photo", ph));
     tr.appendChild(td("name", i.name || ""));
-    tr.appendChild(td("c-size", [i.size, i.condition].filter(Boolean).join(" · ") || "—"));
+    tr.appendChild(td("c-size", [i.size, i.condition].filter(Boolean).join("  ·  ") || "—"));
     var pr = el("td", "price"); if (i.price) pr.appendChild(el("span", "price-tag", i.price)); else pr.appendChild(el("span", "dash", "—")); tr.appendChild(pr);
     var pl = el("div", "plat");
     (i.platforms || []).forEach(function (x) {
@@ -761,7 +761,7 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     });
     if (!pl.childNodes.length) pl.appendChild(el("span", "dash", "—"));
     tr.appendChild(td("c-plat", pl));
-    tr.appendChild(td("c-status", el("span", "pill " + (STATUS_CLS[i.status] || "st-pending"), i.status || "待处理")));
+    tr.appendChild(td("c-status", el("span", "pill " + (STATUS_CLS[i.status] || "st-pending"), i.status || " Pending")));
     tr.appendChild(td("c-upd", i.updated || "—"));
     return tr;
   }
@@ -773,19 +773,19 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
   function merge() {
     var pend = (mine || []).map(function (m) {
       var f = m.fields || {};
-      return { id: "sub-" + m.id, name: (f.note ? f.note.slice(0, 16) : "新拍的衣服"), size: f.size || "", condition: f.condition || "", price: f.price ? "$" + f.price : "", platforms: [], status: "待处理", photo: m.thumb ? m.thumb + "&k=" + encodeURIComponent(KEY) : "", updated: String(m.created || "").slice(0, 10) };
+      return { id: "sub-" + m.id, name: (f.note ? f.note.slice(0, 16) : " new  shoot   clothes"), size: f.size || "", condition: f.condition || "", price: f.price ? "$" + f.price : "", platforms: [], status: " Pending", photo: m.thumb ? m.thumb + "&k=" + encodeURIComponent(KEY) : "", updated: String(m.created || "").slice(0, 10) };
     });
     items = pend.concat(baseItems);
   }
   function render() {
     merge();
-    metaEl.textContent = "共 " + items.length + " 件 · 最后更新 " + updated;
+    metaEl.textContent = " total " + items.length + "  items  ·  last updated " + updated;
     renderTabs(); listEl.innerHTML = "";
-    if (!items.length) { listEl.appendChild(note("还没有在处理的衣服。点“拍照”拍下第一件，处理完它就会出现在这里。", true)); return; }
-    var shown = items.filter(function (i) { return cur === "全部" || i.status === cur; });
-    if (!shown.length) { listEl.appendChild(note("这个状态下暂时没有衣服。", false)); return; }
+    if (!items.length) { listEl.appendChild(note(" not yet at  place manage  clothes.  tap"photos" shoot below No. one  items, it will show up once processing finishes at here. ", true)); return; }
+    var shown = items.filter(function (i) { return cur === " All" || i.status === cur; });
+    if (!shown.length) { listEl.appendChild(note(" this status below for now no clothes. ", false)); return; }
     var panel = el("div", "panel"), t = el("table", "inv"), h = el("thead"), hr = el("tr");
-    ["照片", "衣服", "尺码 · 成色", "定价", "上架平台", "状态", "更新"].forEach(function (x) { var th = el("th", null, x); th.scope = "col"; hr.appendChild(th); });
+    [" photos", " clothes", " size  ·  condition", " pricing", " listed flat stage", " status", " update"].forEach(function (x) { var th = el("th", null, x); th.scope = "col"; hr.appendChild(th); });
     h.appendChild(hr); t.appendChild(h);
     var b = el("tbody");
     shown.slice().sort(function (a, c) { return String(c.updated).localeCompare(String(a.updated)); }).forEach(function (i) { b.appendChild(row(i)); });
@@ -803,7 +803,7 @@ body{touch-action:manipulation;overscroll-behavior-y:none}
     Promise.all([p1, p2]).then(function (res) {
       var d = res[0]; baseItems = Array.isArray(d) ? d : (d.items || []); updated = d.updated || ""; mine = res[1].items || [];
       var n = $("navN"); n.textContent = String(mine.length); n.hidden = !mine.length; render();
-    }).catch(function () { listEl.innerHTML = ""; listEl.appendChild(note("暂时读不到存货数据，请稍后刷新。", false)); });
+    }).catch(function () { listEl.innerHTML = ""; listEl.appendChild(note(" for now  read  not  to inventory data,  please  slightly  after refresh. ", false)); });
   }
 
   renderForm(); renderCapture(); refreshBadge();

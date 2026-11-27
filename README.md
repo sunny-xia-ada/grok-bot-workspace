@@ -1,54 +1,54 @@
-# Grok Bot 工作区（代码与设计）
+# Grok Bot Workspace (code and design)
 
-这是一丹用 Grok Bot 做的时尚生活系统里，**适合公开**的代码和设计稿。
+This is the **public** code and design from Yidan’s personal AI fashion-life system, built with Grok Bot.
 
-仓库里没有密钥、衣橱库存、订单邮件、Outlook 日历原文，也没有个人地址或穿着记录。衣橱网页、西雅图活动雷达、K-pop 追踪站已经分别发布在：
+The repository does not include secrets, wardrobe inventory, order emails, raw Outlook calendars, home addresses, or wear logs. The live wardrobe app, Seattle events radar, and K-pop tracker are already published at:
 
-- 衣橱应用：https://sunny-xia-ada.github.io/wardrobe/
-- 西雅图活动雷达：https://sunny-xia-ada.github.io/seattle-events/
-- K-pop 追踪：https://yidan-kpop-tracker.vercel.app/
+- Wardrobe app: https://sunny-xia-ada.github.io/wardrobe/
+- Seattle Events Radar: https://sunny-xia-ada.github.io/seattle-events/
+- K-pop tracker: https://yidan-kpop-tracker.vercel.app/
 
-## 目录说明
+## What’s in each folder
 
 ### `outfit-feedback/`
-穿搭反馈接口（Vercel Serverless）。衣橱网页上的「采纳 / 换一套」会把点击写到这里。密钥通过环境变量配置，不在仓库里。
+Outfit-feedback API (Vercel Serverless). "Adopt" and "Try another look" taps from the wardrobe app are written here. Keys are configured with environment variables and are not in this repo.
 
 ### `resale-site/`
-旧衣转卖小程序（PWA）的源码和界面截图。同样用环境变量存放访问密钥。
+Source and UI screenshots for the clothing-resale PWA. Access keys also live in environment variables.
 
 ### `webpush-draft/`
-活动雷达的 Web Push 草稿：前端订阅脚本、Service Worker，以及用 GitHub Actions 发送推送的示例。发送时需要的 VAPID 私钥只放在 GitHub Secrets 里。
+A Web Push draft for the events radar: the front-end subscription script, a service worker, and a sample GitHub Actions sender. The VAPID private key used for sending belongs only in GitHub Secrets.
 
-### `radar-new/` 与 `radar-ui/`
-西雅图活动雷达较新一版的生成脚本、样式和日历界面。`radar-new/` 里按周的预览导出没有放进来。
+### `radar-new/` and `radar-ui/`
+Newer generators, styles, and calendar UI for the Seattle Events Radar. Weekly preview exports from `radar-new/` are not included.
 
 ### `design-mockups/`
-衣橱应用的设计迭代（生成脚本、图标、说明）。带个人日程或朋友生日的界面截图、以及内嵌日历/库存数据的 HTML 快照都没有放进来。
+Design iterations for the wardrobe app (generators, icons, notes). Screenshots that showed a personal calendar or a friend’s birthday, and HTML snapshots that embedded calendar or inventory data, are not included.
 
 ### `wardrobe-src/`
-「粉粉衣橱」的构建脚本和前端源码（模板、样式、图标），不含库存表、订单原始邮件或单品照片。
+Build scripts and front-end source (templates, styles, icons) for "Yidan’s Pink Wardrobe." Inventory tables, raw order emails, and item photos are not included.
 
 ### `data/viewer-app/`
-加密数据仓库查看页的前端源码和打包脚本。密码和加密后的数据文件不在本仓库。
+Front-end source and the build script for the encrypted data-warehouse viewer. The password and the encrypted data file are not in this repo.
 
-### `data/flow/` 与 `data/misc/`
-日常同步、日历整理、穿搭推荐和数据目录相关的 Python / Shell 脚本。脚本会读本地数据文件，那些数据文件没有纳入本仓库。
+### `data/flow/` and `data/misc/`
+Python and shell scripts for daily sync, calendar cleanup, outfit recommendations, and the data catalog. The scripts read local data files that are not in this repository.
 
 ### `audit/`
-穿搭视觉审核用的一个静态小页面。
+A small static page for visual review of outfit references.
 
 ### `ics/`
-公开活动「SEOULFUL SEATTLE Vol.4」的日历文件。
+A calendar file for the public event SEOULFUL SEATTLE Vol.4.
 
 ### `resume/`
-项目经历整理稿，可改完用在简历里。
+A project write-up you can edit and paste into a resume.
 
 ### `share/`
-系统关系示意图。
+A diagram of how the system fits together.
 
-### 仓库根目录
-活动雷达的生成脚本（`.py` / `.js`）和界面预览图。预览图展示的是公开活动列表，不是私人日历。
+### Repository root
+Events-radar generator scripts (`.py` / `.js`) and UI preview images. The previews show the public events list, not a private calendar.
 
-## 使用说明
+## How to use this
 
-多数脚本当初是在本地工作目录里跑的，路径可能仍写着 `/workspace/...`。要复用的话，先改路径，并自己准备数据文件和环境变量（例如 `APP_KEY`、`ADMIN_KEY`、VAPID 密钥）。不要把密钥提交进 git。
+Most scripts were originally run from a local workspace, so paths may still say `/workspace/...`. To reuse them, update the paths and supply your own data files and environment variables (for example `APP_KEY`, `ADMIN_KEY`, and VAPID keys). Do not commit secrets to git.

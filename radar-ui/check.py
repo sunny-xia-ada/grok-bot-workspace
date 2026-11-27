@@ -15,7 +15,7 @@ with sync_playwright() as p:
         pg.screenshot(path='/workspace/radar-ui-top.png',clip={'x':0,'y':0,'width':430,'height':1400})
         pg.screenshot(path='/tmp/shots/full.png',full_page=True)
     # filters
-    for c in ['舞蹈课','AI 活动','当季活动','K-pop 演唱会','']:
+    for c in [' Dance class',' AI event',' Seasonal event',' K-pop concert','']:
         pg.click(f'[data-cat="{c}"]'); print(' cat',c,pg.inner_text('#cnt'))
     for i in [1,8,None]:
         pg.click(f'[data-day="{i if i is not None else ""}"]'); print(' day',i,pg.inner_text('#cnt'))

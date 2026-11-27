@@ -36,7 +36,7 @@ async def main():
     # screenshot 2: scrapbook / folder
     await pg.evaluate("scrollTo(0,document.getElementById('zbook').getBoundingClientRect().top+scrollY)"); await pg.wait_for_timeout(1300)
     if SHOTS: await pg.screenshot(path=OUT+"preview2.png")
-    # 换一套 cycle
+    # Try another look cycle
     seq=[];recs=[]
     async def cur(): return await pg.inner_text(".zissue")
     seq.append(await cur())
@@ -98,12 +98,12 @@ async def main():
     res["cover_swipe"]=[e0,e1]
     # event strip tap + scene filter + liked
     await pg.click(".zch.flt"); await pg.wait_for_timeout(300)
-    await pg.click(".zscn .pill:has-text('演唱会')"); await pg.wait_for_timeout(600)
+    await pg.click(".zscn .pill:has-text(' concert')"); await pg.wait_for_timeout(600)
     res["filter_concert"]=await pg.eval_on_selector_all(".zch:not(.flt)","els=>els.map(e=>e.innerText.replace(/\\n/g,' '))")
     await pg.click(".zch:not(.flt) >> nth=1"); await pg.wait_for_timeout(700)
     res["strip_tap"]=await pg.inner_text(".zhead h2")
     await pg.click(".zlike"); await pg.wait_for_timeout(200)
-    await pg.click(".zch.flt"); await pg.wait_for_timeout(300); await pg.click(".zscn .pill:has-text('喜欢')"); await pg.wait_for_timeout(500)
+    await pg.click(".zch.flt"); await pg.wait_for_timeout(300); await pg.click(".zscn .pill:has-text(' Like')"); await pg.wait_for_timeout(500)
     res["liked_view"]=await pg.eval_on_selector_all(".zch:not(.flt)","els=>els.map(e=>e.innerText.replace(/\\n/g,' '))")
     await pg.click(".zch.flt"); await pg.wait_for_timeout(300); await pg.click(".zscn .pill >> nth=0"); await pg.wait_for_timeout(500)
     # camera sheet
@@ -115,7 +115,7 @@ async def main():
     # wardrobe tab
     await pg.click("#tabs button >> nth=1"); await pg.wait_for_timeout(600)
     res["wardrobe"]=await pg.inner_text("#shown")
-    await pg.fill("#q","黑"); await pg.wait_for_timeout(300); res["wardrobe_search"]=await pg.inner_text("#shown")
+    await pg.fill("#q","black"); await pg.wait_for_timeout(300); res["wardrobe_search"]=await pg.inner_text("#shown")
     if SHOTS: await pg.screenshot(path=OUT+"preview_wardrobe.png")
     await pg.click("#tabs button >> nth=0"); await pg.wait_for_timeout(300)
     # auto-update: version check hits preview/version.json only

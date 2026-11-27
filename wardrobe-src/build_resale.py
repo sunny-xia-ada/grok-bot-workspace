@@ -19,11 +19,11 @@ rows=[]
 for x in elig:
     if x['id'] in used: continue
     r=[];twin=''
-    if x['qty']>1: r.append(('2','同款买了多件（qty=%d）'%x['qty']))
+    if x['qty']>1: r.append(('2',' same  style  buy   many  items (qty=%d)'%x['qty']))
     if x['id'] in TW:
-        twin=TW[x['id']][0]; r.append(('1','相似款重复（和 %s 同类、同色、款式接近%s）'%(twin,'，同款/同系列' if TW[x['id']][1]=='A' else '')))
-    if size_out(x): r.append(('3','尺码异常（常穿 S / S-M，这件是 %s）'%x['size']))
-    if x['dance_tag'].startswith('street') and x['order_date']<'2026-01-01' and x['category']!='accessory': r.append(('4','不适合上课、从未推荐过、2026 年前购买'))
+        twin=TW[x['id']][0]; r.append(('1',' similar style duplicate ( and  %s  same  category,  same  ,  style  style connect near%s)'%(twin,',  same  style/ same  system  list' if TW[x['id']][1]=='A' else '')))
+    if size_out(x): r.append(('3',' size exception (often worn S / S-M, this item  is  %s)'%x['size']))
+    if x['dance_tag'].startswith('street') and x['order_date']<'2026-01-01' and x['category']!='accessory': r.append(('4',' not good for have class,  from  not Recommended  , 2026 purchased in'))
     if r: rows.append((x,r,twin))
 def strength(item):
     x,r,t=item; codes=[c for c,_ in r]
@@ -48,23 +48,23 @@ cols=['id','product_name','brand','category','color','size','store','order_date'
 out=[]
 for x,r,t in keep:
     d={k:x.get(k,'') for k in cols}
-    d['reason']='；'.join(txt for _,txt in r); d['twin_id']=t; d['condition']='未知，需一丹确认'
+    d['reason']='; '.join(txt for _,txt in r); d['twin_id']=t; d['condition']=' unknown,  need Yidan  confirm  confirm'
     d['_codes']=[c for c,_ in r]
     out.append(d)
 with open('resale_candidates.csv','w',newline='',encoding='utf-8-sig') as f:
     w=csv.DictWriter(f,fieldnames=cols,extrasaction='ignore'); w.writeheader(); [w.writerow(d) for d in out]
 # counts
 cnt=collections.Counter(c for d in out for c in d['_codes']); prim=collections.Counter(d['_codes'][0] if '2' not in d['_codes'] else '2' for d in out)
-names={'1':'相似款重复','2':'同款多件','3':'尺码异常','4':'不适合上课+未推荐+2026 年前购买'}
-md=['# 转售候选清单（一丹衣橱）','','生成于 2026-11-02。来源：`inventory.json`（仅已发货、非美妆；已排除本期穿搭页用到的 52 件）。共 **%d** 件。'%len(out),'',
-'状态（condition）一律为「未知，需一丹确认」——没有穿着/成色数据。尺码口径：上衣常穿 S/M，下装常穿 S（S–M 视为正常），XS、M/L、L 及罩杯号（75C）算异常。','',
-'## 按原因统计（一件可有多个原因）','']
-for k in '1234': md.append('- %s：%d 件'%(names[k],cnt[k]))
-md+=['','## 清单（按原因强弱排序）','','| # | id | 商品 | 品类 / 颜色 / 尺码 | 店 / 日期 / 价格 | 原因 | 双胞胎 |','|---|---|---|---|---|---|---|']
+names={'1':' similar style duplicate','2':' same  style  many  items','3':' size exception','4':' not good for have class+ not Recommended+2026 purchased in'}
+md=['# resale candidates list(Yidan wardrobe)','',' generate at 2026-11-02. source: `inventory.json`(only shipped,  not beauty makeup;  already exclude This edition outfit page  use  to   52  items).  total **%d**  items. '%len(out),'',
+' status(condition) one rhythm for"unknown,  need Yidan  confirm  confirm"——no  wear  /condition data. size caliber: top often worn S/M, bottoms often worn S(S–M visual for  proper usually), XS, M/L, L  and cups number (75C) calculate exception. ','',
+'##  press original because  system  plan (one item can have more than one reason)','']
+for k in '1234': md.append('- %s: %d  items'%(names[k],cnt[k]))
+md+=['','## list( press original because priority ranking order)','','| # | id | item | category / color / size | shop / date / price | original because |  pairs twin |','|---|---|---|---|---|---|---|']
 for n,d in enumerate(out,1):
-    pr=('%s %s'%(d['price'],d['currency'])) if d['price'] not in ('',None) else '价格未知'
+    pr=('%s %s'%(d['price'],d['currency'])) if d['price'] not in ('',None) else ' price unknown'
     md.append('| %d | %s | [%s](%s) | %s / %s / %s | %s / %s / %s | %s | %s |'%(n,d['id'],d['product_name'].replace('|','/'),d['product_url'] or d['image_url'],d['category'],d['color'] or '—',d['size'] or '—',d['store'],d['order_date'],pr,d['reason'],d['twin_id'] or '—'))
-md+=['','未入选的「仅原因 4」备选（不适合上课 + 2026 年前购买，为控制清单长度未列入）：%s。'%'、'.join(i[0]['id'] for i in only4 if i not in keep) or '无','']
+md+=['',' not  enter  choose  " only the original because 4"alternate( not good for have class + 2026 purchased in, left out to keep the list a manageable length): %s. '%', '.join(i[0]['id'] for i in only4 if i not in keep) or ' no','']
 open('resale_candidates.md','w',encoding='utf-8').write('\n'.join(md))
 print(len(out),dict(cnt),dict(prim))
 for d in out[:10]: print(d['id'],d['product_name'][:40],'|',d['reason'],'|',d['twin_id'])

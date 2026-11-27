@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="数据仓库">
-<title>一丹的数据仓库</title>
+<meta name="apple-mobile-web-app-title" content=" data warehouse">
+<title> Yidan’s Data Vault </title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -93,24 +93,24 @@ tbody tr:nth-child(even){background:var(--tint)}
 @media(min-width:900px){table{display:table}.cards{display:none}}
 .more{display:block;margin:16px auto 0;padding:9px 22px;color:var(--accent-deep)}
 footer{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin-top:24px}
-footer:before{content:"✦ · ✦ · ✦";display:block;color:var(--stitch);letter-spacing:.3em;margin-bottom:6px}
+footer:before{content:"✦  ·  ✦  ·  ✦";display:block;color:var(--stitch);letter-spacing:.3em;margin-bottom:6px}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="lock"><form class="lockbox card stitch" id="lf" autocomplete="on">
-<span class="bow">🎀</span><img class="mascot" src="mascot.png" alt=""><h1>一丹的数据仓库</h1><p>小仓鼠帮你锁好啦 🔒 输入密码就能看～</p>
-<input type="text" name="username" value="数据仓库" autocomplete="username" hidden>
-<input type="password" id="pw" autocomplete="current-password" placeholder="密码" required>
-<label><input type="checkbox" id="rem"> 记住这台设备</label>
-<button class="btn" id="go">解锁</button><div id="err" role="alert"></div><div class="dots">● ● ●</div></form></div>
+<span class="bow">🎀</span><img class="mascot" src="mascot.png" alt=""><h1> Yidan’s Data Vault </h1><p> the little hamster locked it for you 🔒 input enter Password  then  can see~</p>
+<input type="text" name="username" value=" data warehouse" autocomplete="username" hidden>
+<input type="password" id="pw" autocomplete="current-password" placeholder=" Password" required>
+<label><input type="checkbox" id="rem">  note stay this  stage device </label>
+<button class="btn" id="go"> unlock </button><div id="err" role="alert"></div><div class="dots">● ● ●</div></form></div>
 <div id="app" class="wrap" hidden>
-<header class="card"><span class="bow">🎀</span><div class="eye">DATA VAULT</div><h1>一丹的数据仓库</h1><p class="sub">穿搭 · 日历 · 衣橱 · 活动，一处看全</p><img class="mascot" src="mascot.png" alt=""><button class="ghost" id="out">退出</button></header>
+<header class="card"><span class="bow">🎀</span><div class="eye">DATA VAULT</div><h1> Yidan’s Data Vault </h1><p class="sub"> outfit  ·  calendar  ·  wardrobe  ·  events, all in one place </p><img class="mascot" src="mascot.png" alt=""><button class="ghost" id="out"> Log out </button></header>
 <section class="metrics" id="metrics"></section>
 <nav class="tabs" id="tabs"></nav><div class="empty" id="empty"></div>
-<div class="ctl card"><input class="q" id="q" type="search" placeholder="搜索任意内容…">
-<select id="flt"></select><select id="flt2" hidden></select><div class="sortrow"><select id="sort"></select><button class="ghost" id="dir" title="升序/降序">↑</button></div></div>
+<div class="ctl card"><input class="q" id="q" type="search" placeholder=" Search anything...">
+<select id="flt"></select><select id="flt2" hidden></select><div class="sortrow"><select id="sort"></select><button class="ghost" id="dir" title=" rise order/drop order">↑</button></div></div>
 <div class="count" id="count"></div>
 <div class="cards" id="cards"></div><table id="tbl"><thead></thead><tbody></tbody></table>
-<button class="ghost more" id="more">显示更多</button>
+<button class="ghost more" id="more"> show More </button>
 <footer id="foot"></footer></div>
 <script>
 (()=>{
@@ -126,24 +126,24 @@ async function tryStored(){const raw=localStorage.getItem(K);if(!raw)return fals
  try{const o=JSON.parse(raw),e=await getEnc();if(o.salt!==e.salt){localStorage.removeItem(K);return false}
   const key=await crypto.subtle.importKey('raw',b64(o.k),{name:'AES-GCM'},false,['decrypt']);D=await dec(key,e);return true}
  catch(_){localStorage.removeItem(K);return false}}
-$('lf').addEventListener('submit',async ev=>{ev.preventDefault();const go=$('go');$('err').textContent='';go.disabled=true;go.textContent='解锁中…';
+$('lf').addEventListener('submit',async ev=>{ev.preventDefault();const go=$('go');$('err').textContent='';go.disabled=true;go.textContent=' unlock mid...';
  try{let e=await getEnc(),key=await derive($('pw').value,e);
   try{D=await dec(key,e)}catch(_){enc=null;e=await getEnc();key=await derive($('pw').value,e);try{D=await dec(key,e)}catch(_){throw new Error('bad')}}
   if($('rem').checked){const k=new Uint8Array(await crypto.subtle.exportKey('raw',key));localStorage.setItem(K,JSON.stringify({salt:e.salt,k:btoa(String.fromCharCode(...k))}))}
   $('pw').value='';show()}
- catch(x){$('err').textContent=x.message==='bad'?'密码好像不太对，再试一次吧 🙂':'暂时无法加载数据，请检查网络后重试'}
- finally{go.disabled=false;go.textContent='解锁'}});
+ catch(x){$('err').textContent=x.message==='bad'?' Password  good portrait not  too  for, try again   🙂':' for now  no  method  plus load data, please check your network and try again'}
+ finally{go.disabled=false;go.textContent=' unlock'}});
 $('out').onclick=()=>{localStorage.removeItem(K);D=null;$('app').hidden=true;$('lock').hidden=false;$('metrics').innerHTML=$('cards').innerHTML='';$('pw').focus()};
 function show(){$('lock').hidden=true;$('app').hidden=false;
- $('metrics').innerHTML=D.metrics.map((m,i)=>`<div class="m card"><div class="l">${['💡','👗','💰','🙋'][i]||''} ${esc(m.label)}</div><div class="v${m.value==null?' na':''}">${m.value==null?'—':esc(m.value)}</div><div class="n">${m.value==null?'<span class="tag">尚未记录</span>':''}${esc(m.note)}</div></div>`).join('');
- $('empty').textContent=D.empty.length?`暂无数据：${D.empty.join('、')}`:'';
- $('foot').textContent=`数据快照：${D.snapshot} · 只读`;pick(0)}
+ $('metrics').innerHTML=D.metrics.map((m,i)=>`<div class="m card"><div class="l">${['💡','👗','💰','🙋'][i]||''} ${esc(m.label)}</div><div class="v${m.value==null?' na':''}">${m.value==null?'—':esc(m.value)}</div><div class="n">${m.value==null?'<span class="tag"> Not yet recorded </span>':''}${esc(m.note)}</div></div>`).join('');
+ $('empty').textContent=D.empty.length?`No data yet: ${D.empty.join(', ')}`:'';
+ $('foot').textContent=`data snapshot: ${D.snapshot}  ·   only  read`;pick(0)}
 function pick(i){cur=i;const t=D.tabs[i];st={q:$('q').value,f:'',f2:'',s:-1,asc:true,n:PAGE};
  $('tabs').innerHTML=D.tabs.map((t,j)=>`<button class="tab${j===i?' on':''}" data-i="${j}">${esc(t.name)}<small>${t.r.length}</small></button>`).join('');
  const fi=t.h.indexOf(t.filter),vals=[...new Set(t.r.map(r=>r[fi]))].sort((a,b)=>String(a).localeCompare(String(b),'zh'));
- $('flt').innerHTML=`<option value="">${esc(t.filter)}：全部</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v===''?'（空）':v)}</option>`).join('');
+ $('flt').innerHTML=`<option value="">${esc(t.filter)}: All </option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v===''?'(empty)':v)}</option>`).join('');
  fill2();
- $('sort').innerHTML='<option value="-1">默认排序</option>'+t.h.map((h,j)=>`<option value="${j}">按 ${esc(h)}</option>`).join('');
+ $('sort').innerHTML='<option value="-1"> silent confirm schedule order </option>'+t.h.map((h,j)=>`<option value="${j}"> press ${esc(h)}</option>`).join('');
  $('dir').textContent='↑';render()}
 $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(b)pick(+b.dataset.i)};
 $('q').oninput=e=>{st.q=e.target.value;st.n=PAGE;render()};
@@ -151,7 +151,7 @@ $('flt').onchange=e=>{st.f=e.target.value;st.f2='';st.n=PAGE;fill2();render()};
 $('flt2').onchange=e=>{st.f2=e.target.value;st.n=PAGE;render()};
 function fill2(){const t=D.tabs[cur],el=$('flt2');if(!t.filter2){el.hidden=true;el.innerHTML='';return}
  const fi=t.h.indexOf(t.filter),gi=t.h.indexOf(t.filter2),vals=[...new Set(t.r.filter(x=>st.f===''||x[fi]===st.f).map(r=>r[gi]))].sort((a,b)=>String(a).localeCompare(String(b),'zh'));
- el.hidden=false;el.innerHTML=`<option value="">${esc(t.filter2)}：全部</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v===''?'（空）':v)}</option>`).join('')}
+ el.hidden=false;el.innerHTML=`<option value="">${esc(t.filter2)}: All </option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v===''?'(empty)':v)}</option>`).join('')}
 $('sort').onchange=e=>{st.s=+e.target.value;render()};
 $('dir').onclick=()=>{st.asc=!st.asc;$('dir').textContent=st.asc?'↑':'↓';render()};
 $('more').onclick=()=>{st.n+=PAGE;render()};
@@ -162,10 +162,10 @@ const cmp=(a,b)=>{const x=parseFloat(a),y=parseFloat(b);if(a!==''&&b!==''&&!isNa
 function rows(){const t=D.tabs[cur],fi=t.h.indexOf(t.filter),gi=t.filter2?t.h.indexOf(t.filter2):-1,q=st.q.trim().toLowerCase();
  let r=t.r.filter(x=>(st.f===''||x[fi]===st.f)&&(!st.f2||gi<0||x[gi]===st.f2)&&(!q||x.some(c=>String(c).toLowerCase().includes(q))));
  if(st.s>=0){const k=st.s,d=st.asc?1:-1;r=r.slice().sort((a,b)=>a[k]===''||b[k]===''?cmp(a[k],b[k]):d*cmp(a[k],b[k]))}else if(!st.asc)r=r.slice().reverse();return r}
-const cv=c=>c==='备选'?'<span class="tag">备选</span>':esc(c);
+const cv=c=>c===' alternate'?'<span class="tag"> alternate </span>':esc(c);
 function render(){const t=D.tabs[cur],r=rows(),v=r.slice(0,st.n);
- $('count').textContent=`共 ${r.length} 条${r.length!==t.r.length?`（总 ${t.r.length}）`:''}，显示 ${v.length} 条`;
- $('cards').innerHTML=v.length?v.map(x=>`<article class="rc"><div class="t">${esc(x[0])}</div><dl>${t.h.slice(1).map((h,j)=>x[j+1]===''?'':`<dt>${esc(h)}</dt><dd>${cv(x[j+1])}</dd>`).join('')}</dl></article>`).join(''):'<div class="nomatch">🐹 没有匹配的记录</div>';
+ $('count').textContent=` total ${r.length}  items${r.length!==t.r.length?`(overall ${t.r.length})`:''}, Showing ${v.length}  items`;
+ $('cards').innerHTML=v.length?v.map(x=>`<article class="rc"><div class="t">${esc(x[0])}</div><dl>${t.h.slice(1).map((h,j)=>x[j+1]===''?'':`<dt>${esc(h)}</dt><dd>${cv(x[j+1])}</dd>`).join('')}</dl></article>`).join(''):'<div class="nomatch">🐹 no match with   record </div>';
  document.querySelector('#tbl thead').innerHTML='<tr>'+t.h.map((h,j)=>`<th data-j="${j}">${esc(h)}${st.s===j?(st.asc?' ↑':' ↓'):''}</th>`).join('')+'</tr>';
  document.querySelector('#tbl tbody').innerHTML=v.map(x=>'<tr>'+x.map(c=>`<td>${cv(c)}</td>`).join('')+'</tr>').join('');
  $('more').hidden=r.length<=st.n}

@@ -117,13 +117,13 @@ HALO_CSS = """
 """
 
 LABELS = [
-    ("pink", "0 原版粉", "#FFD6E6", "#D6457F", "#4A1730"),
-    ("mint", "1 薄荷奶油", "#BFE8C8", "#2C8A5E", "#173226"),
-    ("lavender", "2 薰衣草紫", "#E0D0F4", "#7A48B8", "#2A1642"),
-    ("peach", "3 蜜桃杏色", "#FFD0B0", "#D24E2C", "#3C1A10"),
-    ("sky", "4 天空蓝白", "#C2E4FA", "#1E74C4", "#12304A"),
-    ("cherry", "5 樱桃红奶油", "#F3DFCE", "#C4142A", "#3A1014"),
-    ("blackpink", "6 黑粉酷甜", "#121014", "#FF5BA8", "#FFF6F8"),
+    ("pink", "0 original version  pink", "#FFD6E6", "#D6457F", "#4A1730"),
+    ("mint", "1 mint cream", "#BFE8C8", "#2C8A5E", "#173226"),
+    ("lavender", "2 scent top lilac", "#E0D0F4", "#7A48B8", "#2A1642"),
+    ("peach", "3 peach apricot ", "#FFD0B0", "#D24E2C", "#3C1A10"),
+    ("sky", "4  days empty blue  white", "#C2E4FA", "#1E74C4", "#12304A"),
+    ("cherry", "5 cherry red cream", "#F3DFCE", "#C4142A", "#3A1014"),
+    ("blackpink", "6 black  pink cool-sweet", "#121014", "#FF5BA8", "#FFF6F8"),
 ]
 
 
@@ -236,7 +236,7 @@ def write_html():
         (dest / "index.html").write_text(html)
         print("wrote", dest / "index.html", "bytes", len(html))
         # sanity: layout tokens still present
-        for needle in ("BUNNY", "示例活动", "换一套", "bunny_peek", "R-20261112-02"):
+        for needle in ("BUNNY", " Sample event", " Try another look", "bunny_peek", "R-20261112-02"):
             if needle not in html:
                 raise SystemExit(f"{name} missing {needle}")
 
@@ -309,9 +309,9 @@ def font(size, bold=False):
         else "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     )
     # TTC index 0 is typically JP; SC is often index 5? Pillow font index:
-    # NotoSansCJK: 0=JP, 1=KR, 2=SC? Let's try a few. Commonly:
+    # NotoSansCJK: 0=JP, 1=KR, 2=SC? Let’s try a few. Commonly:
     # 0 JP, 1 KR, 2 SC, 3 TC, 4 HK — actually it varies.
-    # We'll use index that renders SC correctly; try 2 first, fallback 0.
+    # We’ll use index that renders SC correctly; try 2 first, fallback 0.
     last = None
     for idx in (2, 0, 1, 3):
         try:
@@ -346,11 +346,11 @@ def build_collage(paths: dict):
     title_font = font(36, bold=True)
     sub_font = font(18, bold=False)
     label_font = font(28, bold=True)
-    title = "粉粉衣橱 · 配色方案"
+    title = " Pink Wardrobe  ·  color story option"
     # center title
     tw = draw.textlength(title, font=title_font)
     draw.text(((width - tw) / 2, 22), title, fill=(40, 24, 32), font=title_font)
-    sub = "0 原版粉　1–6 新配色　布局与穿搭不变"
+    sub = "0 original version  pink　1–6  new color story　layout and outfit  not change"
     sw = draw.textlength(sub, font=sub_font)
     draw.text(((width - sw) / 2, 64), sub, fill=(120, 96, 108), font=sub_font)
 

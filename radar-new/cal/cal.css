@@ -36,11 +36,11 @@
 .kc .mk.w{background:#fbe3a8;color:#85580a;box-shadow:0 0 0 1px #a96800}
 .kc .mk.g{background:#d8eddd;color:#1b6a3f}
 .kc .mk.s{padding:0;font-size:9px}
-.kc.v-首选{background:var(--c);color:#fff;border-color:var(--ink);border-left-color:var(--ink);box-shadow:1.5px 1.5px 0 var(--ink)}
-.kc.v-首选 u{color:#fff}
-.kc.v-低优先,.kc.v-可以略过{opacity:.55;border-style:dashed;border-left-style:solid}
+.kc.v-Top pick {background:var(--c);color:#fff;border-color:var(--ink);border-left-color:var(--ink);box-shadow:1.5px 1.5px 0 var(--ink)}
+.kc.v-Top pick u{color:#fff}
+.kc.v-Low priority,.kc.v-can skip {opacity:.55;border-style:dashed;border-left-style:solid}
 .kc.cf{border-color:#a96800;border-left-color:#a96800;background-image:repeating-linear-gradient(135deg,rgba(169,104,0,.16) 0 3px,transparent 3px 6px)}
-.kc.v-首选.cf{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 3px,transparent 3px 6px);border-color:#a96800}
+.kc.v-Top pick.cf{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 3px,transparent 3px 6px);border-color:#a96800}
 .kc.cx{opacity:.8;background:#e4dfd2;border-color:rgba(29,26,22,.2);border-left-color:#9a9180;color:#8a8272}
 .kc.cx b{text-decoration:line-through}.kc.cx u{color:#8a8272}
 .cwlg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:7px 8px;border-top:2px solid var(--ink);font-size:10.5px;line-height:15px;font-weight:800;color:var(--mu)}
@@ -55,7 +55,7 @@
 .lt u{flex:none;width:76px;text-decoration:none;font-size:11px;line-height:16px;font-weight:800;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lt b{flex:1;min-width:0;font-size:12.5px;line-height:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lt i{flex:none;font-style:normal;font-size:11px;font-weight:800;color:var(--mu);font-variant-numeric:tabular-nums}
-.lt.v-低优先{opacity:.6}
+.lt.v-Low priority {opacity:.6}
 /* bottom sheet */
 #shw{position:fixed;inset:0;z-index:50;display:none}
 #shw.on{display:block}

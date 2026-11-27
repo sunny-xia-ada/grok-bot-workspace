@@ -29,7 +29,7 @@ with sync_playwright() as p:
     # star in sheet
     pg.click('.kc[data-cal=aitink]');pg.click('.sh [data-star]');print('fav',pg.evaluate("[...favs]"),pg.evaluate("document.querySelector('.sh .star').classList.contains('on')"));pg.click('.sh [data-star]');pg.click('[data-sh=x]')
     # filter applies
-    pg.click('[data-cat="AI 活动"]');print('AI chips',pg.locator('.kc').count());pg.click('#rs');print('reset chips',pg.locator('.kc').count())
+    pg.click('[data-cat=" AI event"]');print('AI chips',pg.locator('.kc').count());pg.click('#rs');print('reset chips',pg.locator('.kc').count())
     # deep link w/ saved cal view
     pg2=ctx.new_page();pg2.on('pageerror',lambda e: errs.append(('pageerror2',str(e))))
     pg2.goto(base+'#ev-cd-tue10-canada');pg2.wait_for_timeout(3000)

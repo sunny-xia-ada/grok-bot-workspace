@@ -1,4 +1,4 @@
-// Service worker for 一丹活动 radar — Web Push only (no fetch handler, no caching, so it can never serve stale pages).
+// Service worker for Yidan events radar — Web Push only (no fetch handler, no caching, so it can never serve stale pages).
 // Scope = /seattle-events/ (the folder it is served from).
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
@@ -8,10 +8,10 @@ const ROOT = new URL('./', self.location).href;
 // Accept both declarative-format payloads ({web_push:8030, notification:{...}}) and a plain {title, body, url}.
 function parse(event) {
   let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch { d = { title: event.data ? event.data.text() : '新活动' }; }
+  try { d = event.data ? event.data.json() : {}; } catch { d = { title: event.data ? event.data.text() : ' new events' }; }
   const n = d.notification || d;
   return {
-    title: n.title || '新活动',
+    title: n.title || ' new events',
     body: n.body || '',
     url: n.navigate || n.url || (d.data && d.data.url) || ROOT,
     tag: n.tag || d.tag
@@ -26,7 +26,7 @@ self.addEventListener('push', event => {
     icon: 'icon-192.png',
     badge: 'icon-192.png',
     tag: n.tag,
-    lang: 'zh-CN',
+    lang: 'en',
     data: { url: n.url }
   }));
 });

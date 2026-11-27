@@ -1,6 +1,6 @@
-// push.js — client side of Web Push + deep-link highlight for 一丹活动 radar.
+// push.js — client side of Web Push + deep-link highlight for Yidan events radar.
 // Loaded with ONE line in index.html:  <script src="push.js" defer></script>
-// Relies on globals defined by index.html's inline script: DATA, S, open, render, rs.
+// Relies on globals defined by index.html’s inline script: DATA, S, open, render, rs.
 (() => {
   const VAPID_PUBLIC_KEY = 'BPL8x3rf_4k7hMzmoNXqKf0hisVp2umat2fOW_uhptvRrszKcJ_PTgscyJf211Lm7t7G6yU-SScDFwtjzh-Qz44';
   const SW_URL = 'sw.js';
@@ -16,7 +16,7 @@
     }
     sessionStorage.removeItem('evReload');
     rs.onclick();                                // clear every filter so the card is visible
-    if (d.cat === '可以略过') { S.sk = true; sk.checked = true; }
+    if (d.cat === ' can skip') { S.sk = true; sk.checked = true; }
     open.add(id); render();
     const el = [...document.querySelectorAll('.card')].find(c => c.dataset.id === id);
     if (!el) return;
@@ -45,20 +45,20 @@
   async function showSubscription(sub) {
     const json = JSON.stringify(sub.toJSON());
     localStorage.setItem('pushEndpoint', sub.endpoint);
-    bar.innerHTML = '🔔 已开启通知。<button id="pcopy">复制订阅码</button><button id="ptest">本地测试</button><textarea readonly></textarea>';
+    bar.innerHTML = '🔔  already  open open notice. <button id="pcopy"> copy book scan the code </button><button id="ptest"> local test </button><textarea readonly></textarea>';
     bar.querySelector('textarea').value = json;
-    bar.querySelector('#pcopy').onclick = async () => { try { await navigator.clipboard.writeText(json); bar.querySelector('#pcopy').textContent = '已复制 ✓'; } catch { bar.querySelector('textarea').select(); } };
-    bar.querySelector('#ptest').onclick = async () => { const r = await navigator.serviceWorker.ready; r.showNotification('测试通知', { body: '这是本机测试，说明通知权限正常', icon: 'icon-192.png', data: { url: location.pathname } }); };
+    bar.querySelector('#pcopy').onclick = async () => { try { await navigator.clipboard.writeText(json); bar.querySelector('#pcopy').textContent = ' already copy ✓'; } catch { bar.querySelector('textarea').select(); } };
+    bar.querySelector('#ptest').onclick = async () => { const r = await navigator.serviceWorker.ready; r.showNotification(' test notice', { body: ' this is  this device test, notes notice permission proper usually', icon: 'icon-192.png', data: { url: location.pathname } }); };
   }
   async function refresh() {
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-      bar.textContent = standalone ? '此设备不支持网页推送（需要 iOS 16.4 以上）。' : '🔔 要收到新活动通知：先点 Safari 分享按钮 →「添加到主屏幕」，再从主屏幕图标打开本页。'; return; }
+      bar.textContent = standalone ? ' this device does not support web push(need iOS 16.4   on). ' : '🔔  need  collect  to  new events notice:  first  tap Safari share button →"Add to Home Screen",  then  from  main screen icon open this page. '; return; }
     await navigator.serviceWorker.register(SW_URL).catch(() => {});
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
-    if (Notification.permission === 'denied') { bar.textContent = '通知被拒绝了：到 设置 → 通知 → 活动radar 里打开。'; return; }
+    if (Notification.permission === 'denied') { bar.textContent = ' notice  decline :  to design place → notice → events radar  in open. '; return; }
     if (sub && Notification.permission === 'granted') { await showSubscription(sub); return; }
-    bar.innerHTML = '🔔 <button id="pon">开启新活动通知</button>';
+    bar.innerHTML = '🔔 <button id="pon"> open open new events notice </button>';
     bar.querySelector('#pon').onclick = async () => {
       // Must run synchronously from the tap: ask permission first, then subscribe.
       const perm = await Notification.requestPermission();
@@ -66,7 +66,7 @@
       try {
         const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID_PUBLIC_KEY) });
         await showSubscription(s);
-      } catch (err) { bar.textContent = '订阅失败：' + err.message; }
+      } catch (err) { bar.textContent = ' book read failure: ' + err.message; }
     };
   }
   refresh();

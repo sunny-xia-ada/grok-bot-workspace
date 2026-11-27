@@ -4,8 +4,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 
 const ACCESS = 'private';
 const SID_RE = /^[a-f0-9]{16,40}$/;
-const CONDITIONS = ['全新带吊牌', '几乎全新', '轻微使用痕迹', '有明显瑕疵'];
-const STATUSES = ['待处理', '已处理'];
+const CONDITIONS = [' brand new with tags', ' several at full  new', ' light micro use traces', ' has bright show flaws'];
+const STATUSES = [' Pending', ' Processed'];
 const MAX_PHOTO = 4 * 1024 * 1024; // Vercel function body limit is 4.5MB
 
 const sha = (s) => createHash('sha256').update(String(s)).digest();
@@ -69,8 +69,8 @@ async function handle(request) {
     console.log('manifest', k ? 'keyed' : 'NO KEY', (request.headers.get('user-agent') || '').slice(0, 120));
     const start = k ? `/k/${k}/` : '/'; // token baked into start_url so the installed app keeps it
     return new Response(JSON.stringify({
-      id: start, name: '一丹的转卖', short_name: '转卖', description: '拍一件要卖的衣服，发给转卖助手',
-      lang: 'zh-CN', dir: 'ltr', start_url: start, scope: '/', display: 'standalone', orientation: 'portrait',
+      id: start, name: ' Yidan’s resale', short_name: ' resale', description: ' photograph an item you want to sell,  send give resale help hand',
+      lang: 'en', dir: 'ltr', start_url: start, scope: '/', display: 'standalone', orientation: 'portrait',
       background_color: '#fff7f4', theme_color: '#fde2e8', categories: ['shopping', 'lifestyle'],
       icons: [
         { src: '/icon-192.png?v=3', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -112,7 +112,7 @@ async function handle(request) {
     if (!photos.length) return bad('no photos uploaded', 422);
     const f = body.fields || {};
     const meta = {
-      id, created: new Date().toISOString(), status: '待处理', updated: new Date().toISOString(),
+      id, created: new Date().toISOString(), status: ' Pending', updated: new Date().toISOString(),
       fields: {
         size: clip(f.size, 20), condition: clip(f.condition, 20),
         price: clip(f.price, 12).replace(/[^0-9.]/g, ''), note: clip(f.note, 500),
@@ -124,9 +124,9 @@ async function handle(request) {
     return json({ ok: true, id, photos: photos.length });
   }
 
-  // ---- app: my pending submissions (for the 存货 tab) ----
+  // ---- app: my pending submissions (for the inventory tab) ----
   if (op === 'mine' && method === 'GET') {
-    const subs = (await allSubmissions()).filter((s) => s.status === '待处理').slice(0, 60);
+    const subs = (await allSubmissions()).filter((s) => s.status === ' Pending').slice(0, 60);
     return json({ ok: true, items: subs.map((s) => ({ id: s.id, created: s.created, fields: s.fields, photos: s.photos.length, thumb: s.photos[0] ? `/api/img?p=${encodeURIComponent(s.photos[0].pathname)}` : null })) });
   }
 

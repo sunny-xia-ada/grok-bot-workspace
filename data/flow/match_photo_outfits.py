@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Match Yidan's 📷 outfit photos (rows with action=photo in outfit_feedback.csv) to wardrobe items.
+"""Match Yidan’s 📷 outfit photos (rows with action=photo in outfit_feedback.csv) to wardrobe items.
   match_photo_outfits.py pending                 list photo rows with match_status=pending (click_id, date, occasion, note, photo paths)
   match_photo_outfits.py show <click_id>         one photo row in full
   match_photo_outfits.py set <click_id> --items M-0094,L-0012,P-0001 --status matched|partial|new_items [--note TEXT]
         updates outfit_feedback.csv (matched_items ';'-joined, match_status) AND the role=user_photo rec in outfit_recs.json (items + names),
-        and sets inventory last_worn = the photo's date for each item (never moves an existing later last_worn backwards).
+        and sets inventory last_worn = the photo’s date for each item (never moves an existing later last_worn backwards).
   --status: matched = every item in the photo is an existing inventory item; new_items = all are newly created P- items;
             partial = a mix, or some things in the photo still unidentified.  (pending resets to unmatched.)
 New things not in the e-wardrobe yet: create them first with /workspace/wardrobe/add_photo_item.py add ... (prints the new P-id), then `set`.
-Items you pass must exist in inventory.json. `set` replaces the row's whole item list (pass the full list).
+Items you pass must exist in inventory.json. `set` replaces the row’s whole item list (pass the full list).
 Writes are atomic, under the same lock as sync_outfit_feedback.py; inventory is backed up first (add_photo_item.write_inv).
 """
 import argparse, csv, fcntl, json, os, sys, tempfile

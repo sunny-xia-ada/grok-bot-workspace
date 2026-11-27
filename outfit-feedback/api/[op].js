@@ -18,7 +18,7 @@ const ACTIONS = ['adopt', 'swap'];
 const S_RE = /^(R-\d{8}-\d{2})-S(\d{1,3})-([0-9a-f]{6})$/;
 function fnv(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('00000000' + h.toString(16)).slice(-8); }
 // Resolve a rec_id to {event_id,event_name,date,items,...}. Known primary/alternative ids come from ALLOW (client items ignored).
-// Shuffled ids '<primary>-S<n>-<hash>' are accepted only if the base is a known PRIMARY rec, every item is in that event's pool
+// Shuffled ids '<primary>-S<n>-<hash>' are accepted only if the base is a known PRIMARY rec, every item is in that event’s pool
 // (exactly 1 top + 1 bottom, OR exactly 1 party dress (slot d) with no top/bottom; <=1 outer/bag/shoes) and the hash matches the items.
 function resolveRec(id, itemsStr) {
   if (Object.prototype.hasOwnProperty.call(ALLOW, id)) return ALLOW[id];
@@ -36,7 +36,7 @@ function resolveRec(id, itemsStr) {
   return { event_id: base.event_id, event_name: base.event_name, date: base.date, items: ids.join(';'), role: 'shuffled', alt_of: m[1] };
 }
 const SOURCES = ['wardrobe-page', 'test'];
-const OCC = ['Power Jazz', 'Jazz Funk', 'Hip-hop', '编舞', 'K-pop', 'Heels', '日常', '其他'];
+const OCC = ['Power Jazz', 'Jazz Funk', 'Hip-hop', ' choreography', 'K-pop', 'Heels', ' everyday', ' other'];
 const MAXPHOTOS = 6, MAXBYTES = 3.5e6, MINBYTES = 1024;
 const PHOTO_ID_RE = /^(?:(R-\d{8}-\d{2})-P-([0-9a-f]{6})|P-(\d{8})-([0-9a-f]{6}))$/;
 const ITEM_ID_RE = /^[A-Z]-\d{3,6}$/;

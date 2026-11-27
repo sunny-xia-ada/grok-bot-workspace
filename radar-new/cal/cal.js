@@ -9,8 +9,8 @@ const WINK=new Set(DATES);
 function tinfo(d){let h,m;if(d.start){h=+d.start.slice(0,2);m=+d.start.slice(3,5)}
  else{const t=d.time||"",x=/(\d{1,2}):(\d{2})/.exec(t),a=/(AM|PM)/.exec(t);if(!x||!a)return{m:9999,s:""};h=(+x[1])%12+(a[1]==="PM"?12:0);m=+x[2]}
  return{m:h*60+m,s:(h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+(h>=12?"PM":"AM")}}
-const tshort=t=>t.replace(/[（(][^）)]*[）)]/g,"").replace(/^K-?pop:\s*/i,"").trim()||t;
-const isCx=d=>d.cancelled||/cancel|取消/i.test(d.title);
+const tshort=t=>t.replace(/[((][^))]*[))]/g,"").replace(/^K-?pop:\s*/i,"").trim()||t;
+const isCx=d=>d.cancelled||/cancel|Cancel/i.test(d.title);
 function calMap(){const M={},later=[];
  DATA.filter(d=>ok(d,Object.assign({},S,{day:null}))).forEach(d=>{const ti=tinfo(d);
   if(d.days.length)d.days.forEach(i=>(M[DATES[i]]=M[DATES[i]]||[]).push({d,ti,di:i}));
@@ -18,17 +18,17 @@ function calMap(){const M={},later=[];
  Object.values(M).forEach(a=>a.sort((x,y)=>x.ti.m-y.ti.m));
  later.sort((a,b)=>{const f=d=>{let x=dFrom(d.dateText)||new Date(CY,11,31);if(x<G0)x=new Date(CY+1,x.getMonth(),x.getDate());return x};return f(a)-f(b)});
  return{M,later}}
-function chipH(x){const d=x.d,cl=["kc","v-"+d.verdict];if(d.clash||d.verdict==="冲突")cl.push("cf");if(isCx(d))cl.push("cx");
- const mk=(d.booked?'<i class="mk g">✓</i>':"")+((d.clash||d.verdict==="冲突")?'<i class="mk w">!</i>':"");
- return `<button type="button" class="${cl.join(" ")}" data-cal="${d.id}" data-di="${x.di}" style="--c:${colr(d)}" aria-label="${esc(d.title)} ${x.ti.s}"><b>${d.verdict==="首选"?"★ ":""}${esc(tshort(d.title))}</b><u><em>${x.ti.s||"&nbsp;"}</em>${mk}</u></button>`}
+function chipH(x){const d=x.d,cl=["kc","v-"+d.verdict];if(d.clash||d.verdict===" conflict")cl.push("cf");if(isCx(d))cl.push("cx");
+ const mk=(d.booked?'<i class="mk g">✓</i>':"")+((d.clash||d.verdict===" conflict")?'<i class="mk w">!</i>':"");
+ return `<button type="button" class="${cl.join(" ")}" data-cal="${d.id}" data-di="${x.di}" style="--c:${colr(d)}" aria-label="${esc(d.title)} ${x.ti.s}"><b>${d.verdict===" Top pick"?"★ ":""}${esc(tshort(d.title))}</b><u><em>${x.ti.s||"&nbsp;"}</em>${mk}</u></button>`}
 function calHtml(){const {M,later}=calMap(),today=ekey(new Date()),cells=[];
  for(let dt=new Date(G0);dt<=G1;dt.setDate(dt.getDate()+1)){const k=ekey(dt),w=dt.getDay(),cl=["cd"];
   if(w===0||w===6)cl.push("we");if(!WINK.has(k))cl.push("out");if(k===today&&dt.getFullYear()===new Date().getFullYear())cl.push("td");
   cells.push(`<div class="${cl.join(" ")}" data-k="${k}"><span class="dnum">${dt.getDate()}</span>${(M[k]||[]).map(chipH).join("")}</div>`)}
  const m0=G0.getMonth()+1,m1=G1.getMonth()+1;
- const lg=Object.keys(CCOL).map(c=>`<i style="--c:${CCOL[c]}">${esc(catName(c))}</i>`).join("")+'<i class="t">★ 首选</i><i class="t">✓ 已订</i><i class="t">! 冲突</i><i class="t">淡 = 低优先</i>';
- const lt=later.length?`<section class="lat"><h3>之后 <em>HEADS-UP · ${later.length}</em></h3>${later.map(d=>{const dtx=(d.dateText||"").split("（")[0];return `<button type="button" class="lt v-${d.verdict}" data-cal="${d.id}" data-di="-1" style="--c:${colr(d)}"><u>${esc(dtx)}</u><b>${esc(tshort(d.title))}</b><i>${tinfo(d).s}</i></button>`}).join("")}</section>`:"";
- return `<div class="cwrap"><div class="cw"><div class="cwt"><b><i>${G0.getFullYear()}</i>${m0===m1?m0+"月":m0+"–"+m1+"月"}</b><span>点日程看详情</span></div>
+ const lg=Object.keys(CCOL).map(c=>`<i style="--c:${CCOL[c]}">${esc(catName(c))}</i>`).join("")+'<i class="t">★ Top pick </i><i class="t">✓ Booked </i><i class="t">! conflict </i><i class="t"> pale = Low priority </i>';
+ const lt=later.length?`<section class="lat"><h3> of after <em>HEADS-UP  ·  ${later.length}</em></h3>${later.map(d=>{const dtx=(d.dateText||"").split("(")[0];return `<button type="button" class="lt v-${d.verdict}" data-cal="${d.id}" data-di="-1" style="--c:${colr(d)}"><u>${esc(dtx)}</u><b>${esc(tshort(d.title))}</b><i>${tinfo(d).s}</i></button>`}).join("")}</section>`:"";
+ return `<div class="cwrap"><div class="cw"><div class="cwt"><b><i>${G0.getFullYear()}</i>${m0===m1?m0+" ":m0+"–"+m1+" "}</b><span> tap   process see detailed </span></div>
 <div class="cwk hd">${"SMTWTFS".split("").map(c=>`<span>${c}</span>`).join("")}</div><div class="cwk">${cells.join("")}</div><div class="cwlg">${lg}</div></div>${lt}</div>`}
 /* view toggle (remembered) */
 let vw="list";try{if(localStorage.getItem("sdView")==="cal")vw="cal"}catch(e){}
@@ -44,7 +44,7 @@ let shId=null,shDi=-1;
 function openSheet(id,di){const d=DATA.find(x=>x.id===id);if(!d)return;shId=id;shDi=di;const sd=S.day;if(di>=0)S.day=di;
  const tm=timeText(d),f=favs.has(d.id),st=stubHtml(d);S.day=sd;
  shw.querySelector(".sh").style.setProperty("--c",colr(d));
- shw.querySelector(".sh").innerHTML=`<div class="shc"><button class="shx" type="button" data-sh="x" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button><i class="nt t"></i><div class="tk">${st}<div class="mn"><div class="c1"><span class="cat">${esc(catName(d.cat))}</span>${tm?`<span class="tm">${esc(tm)}</span>`:""}${flagsHtml(d)}${f?`<span class="bm">${BMF}</span>`:""}</div><h3 class="title">${esc(d.title)}</h3><div class="meta">${verdictEl(d)}</div></div></div>${detHtml(d)}</div><button class="go" type="button" data-sh="go">在列表中查看 ↓</button>`;
+ shw.querySelector(".sh").innerHTML=`<div class="shc"><button class="shx" type="button" data-sh="x" aria-label=" Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M6 6l12 12M18 6 6 18"/></svg></button><i class="nt t"></i><div class="tk">${st}<div class="mn"><div class="c1"><span class="cat">${esc(catName(d.cat))}</span>${tm?`<span class="tm">${esc(tm)}</span>`:""}${flagsHtml(d)}${f?`<span class="bm">${BMF}</span>`:""}</div><h3 class="title">${esc(d.title)}</h3><div class="meta">${verdictEl(d)}</div></div></div>${detHtml(d)}</div><button class="go" type="button" data-sh="go"> at list in the table  check see ↓</button>`;
  shw.classList.add("on");document.body.classList.add("shopen")}
 function closeSheet(){shw.classList.remove("on");document.body.classList.remove("shopen");shId=null}
 function goList(id){const d=DATA.find(x=>x.id===id);if(d&&S.day!==null&&!d.days.includes(S.day))S.day=null;

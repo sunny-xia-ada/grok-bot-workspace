@@ -43,7 +43,7 @@ export default {
  },
  "R-20261115-03": {
   "event_id": "cal-20261115-boynextdoor",
-  "event_name": "Boynextdoor 巡演",
+  "event_name": "Boynextdoor tour",
   "date": "2026-11-15",
   "items": "M-0187;L-0023;M-0197;M-0172",
   "role": "primary",
@@ -131,7 +131,7 @@ export default {
  },
  "R-20261115-03-A1": {
   "event_id": "cal-20261115-boynextdoor",
-  "event_name": "Boynextdoor 巡演",
+  "event_name": "Boynextdoor tour",
   "date": "2026-11-15",
   "items": "L-0055;M-0185;L-0078",
   "role": "alternative",
@@ -139,7 +139,7 @@ export default {
  },
  "R-20261115-03-A2": {
   "event_id": "cal-20261115-boynextdoor",
-  "event_name": "Boynextdoor 巡演",
+  "event_name": "Boynextdoor tour",
   "date": "2026-11-15",
   "items": "L-0051;L-0065;L-0070",
   "role": "alternative",

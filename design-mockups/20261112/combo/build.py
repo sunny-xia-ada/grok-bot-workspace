@@ -123,11 +123,11 @@ JS = r"""
 var E=D.events[0],vi=0;
 function V(){return E.vs[vi]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function cnt(){return "本期 "+D.count+" 件单品，"+(D.dup?"有重复":"无重复")}
+function cnt(){return " This edition "+D.count+"  items, "+(D.dup?" has duplicates":" no duplicates")}
 function swap(){vi=(vi+1)%E.vs.length;render(true)}
 function go(i){vi=i;render(true)}
 
-var COL={"蓝":"#7FA7E0","牛仔蓝":"#4F6E9C","白":"#fff","黑":"#2B2228","粉":"#F7A1C4","灰":"#8A8590"};
+var COL={"blue":"#7FA7E0"," denim blue":"#4F6E9C","white":"#fff","black":"#2B2228","pink":"#F7A1C4","gray":"#8A8590"};
 function sw3(p){var m=(p.match(/[\u4e00-\u9fa5]+/g)||[]);return m.map(function(x){return COL[x]||"#FFB3D1"})}
 
 /* sticker [left, top, w, h, rotate] and label [left, top] for 2- and 3-item looks */
@@ -142,18 +142,18 @@ function render(anim){
   }).join("");
   var inset=it[1]?'<div class="inset"><img src="'+it[1].i+'"><b>'+esc(it[1].sl)+' ♡</b></div>':'';
   var cover='<section class="cv'+(anim?" flip":"")+'">'+
-    '<header class="mast"><small><span>一丹的粉粉衣橱</span><span>VOL.26 · NO.'+E.d.replace("/","")+'</span></small>'+
+    '<header class="mast"><small><span> Yidan’s Pink Wardrobe </span><span>VOL.26  ·  NO.'+E.d.replace("/","")+'</span></small>'+
     '<h1>'+"BUNNY".split("").map(function(c,i){return '<span style="animation-delay:'+(i*70)+'ms">'+c+'</span>'}).join("")+'</h1></header>'+
     '<div class="ph"><img src="'+it[0].i+'" alt=""></div>'+
     '<div class="lines">'+lines+'</div>'+
     '<div class="badge"><span>TONIGHT</span><big>'+esc(E.t)+'</big><span>'+esc(E.d)+' '+esc(E.w)+'</span></div>'+
     inset+
-    '<div class="issue">'+esc(v.label)+' · '+(vi+1)+'/'+E.vs.length+'</div>'+
-    '<div class="head"><div class="kick">'+esc(E.d)+' '+esc(E.w)+' · '+esc(E.t)+' · '+esc(E.grp)+'</div>'+
+    '<div class="issue">'+esc(v.label)+'  ·  '+(vi+1)+'/'+E.vs.length+'</div>'+
+    '<div class="head"><div class="kick">'+esc(E.d)+' '+esc(E.w)+'  ·  '+esc(E.t)+'  ·  '+esc(E.grp)+'</div>'+
     '<h2>'+esc(E.n)+'</h2>'+
-    '<div class="pal">配色 · '+esc(v.pal)+'<br>天气 '+esc(E.wx)+'</div></div>'+
+    '<div class="pal"> color story  ·  '+esc(v.pal)+'<br> weather '+esc(E.wx)+'</div></div>'+
     '<div class="peek-halo"></div><img class="peek" src="'+ILL.bunny_peek+'" alt="">'+
-    '<div class="hint">下滑打开手账<span>↓</span></div>'+
+    '<div class="hint"> below  swipe open hand account <span>↓</span></div>'+
     '</section>';
 
   var pos=n>=3?POS3:POS2;
@@ -169,7 +169,7 @@ function render(anim){
 
   var cards=it.map(function(x,i){
     var r=(i-(n-1)/2)*14, dx=(i-(n-1)/2)*62+74;
-    return '<div class="cd'+(anim?" in":"")+'" style="transform:translate('+dx+'px,'+(18+Math.abs(i-(n-1)/2)*14)+'px) rotate('+r+'deg);z-index:'+(i+1)+'"><img src="'+x.i+'" alt=""><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+' · '+esc(x.c)+'</span></div>';
+    return '<div class="cd'+(anim?" in":"")+'" style="transform:translate('+dx+'px,'+(18+Math.abs(i-(n-1)/2)*14)+'px) rotate('+r+'deg);z-index:'+(i+1)+'"><img src="'+x.i+'" alt=""><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+'  ·  '+esc(x.c)+'</span></div>';
   }).join("");
   var dots=E.vs.map(function(w,i){
     var c=sw3(w.pal);
@@ -178,22 +178,22 @@ function render(anim){
   }).join("");
 
   var book='<section class="book" id="book">'+tapes+
-    '<div class="book-top"><div class="book-k">单品拆解<small>~ pull a sticker, open the folder ♡</small></div>'+
-    '<div class="note">'+esc(v.label)+' · '+(vi+1)+'/'+E.vs.length+'<br><i>'+esc(v.pal)+'</i><br>'+esc(E.d)+' 周'+esc(E.w.slice(-1))+' '+esc(E.t)+'<br>天气 '+esc(E.wx.replace("约 ",""))+'</div></div>'+
+    '<div class="book-top"><div class="book-k"> item breakdown <small>~ pull a sticker, open the folder ♡</small></div>'+
+    '<div class="note">'+esc(v.label)+'  ·  '+(vi+1)+'/'+E.vs.length+'<br><i>'+esc(v.pal)+'</i><br>'+esc(E.d)+'  week'+esc(E.w.slice(-1))+' '+esc(E.t)+'<br> weather '+esc(E.wx.replace(" about  ",""))+'</div></div>'+
     '<div class="board">'+stickers+'</div>'+
     '<div class="stage"><img class="ears" src="'+ILL.bunny_peek+'" alt=""><div class="cards">'+cards+'</div>'+
     '<div class="fd"><div class="back"></div>'+
     '<div class="front" id="fr"><div class="bow" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="k"></i><i class="t"></i></div>'+
     '<h3>'+esc(v.label)+'<br>'+esc(v.title)+'</h3>'+
-    '<p>配色 · '+esc(v.pal)+'</p><p>'+n+' 件单品 · 轻点文件夹打开 · 点颜色切换</p></div></div></div>'+
-    '<div class="dots">'+dots+'</div><div class="dl">主推荐 · 备选 1 · 备选 2</div>'+
+    '<p> color story  ·  '+esc(v.pal)+'</p><p>'+n+'  items  ·  light  tap file clip open  ·   tap color cut swap </p></div></div></div>'+
+    '<div class="dots">'+dots+'</div><div class="dl"> Main pick  ·  alternate 1  ·  alternate 2</div>'+
     '<img class="strip" src="'+ILL.sticker_strip+'" alt="">'+
     '<div class="dock">'+
-    '<div class="acts"><button class="act" type="button" aria-label="拍照">📷 拍一张</button>'+
-    '<button class="act" type="button" aria-label="采纳">♡ 采纳这套</button></div>'+
+    '<div class="acts"><button class="act" type="button" aria-label=" photos">📷 Take a photo </button>'+
+    '<button class="act" type="button" aria-label=" Adopt">♡ Adopt  this  looks </button></div>'+
     '<div class="cnt">'+cnt().replace(/(\d+)/,"<b>$1</b>")+' ✓</div>'+
     '<img class="bun" src="'+ILL.bunny_dance+'" alt="" style="left:112px;top:10px;width:68px">'+
-    '<button class="stamp-btn" type="button" onclick="swap()">换一套<br>↻</button>'+
+    '<button class="stamp-btn" type="button" onclick="swap()"> Try another look <br>↻</button>'+
     '</div></section>';
 
   app.innerHTML=cover+book;
@@ -213,9 +213,9 @@ function render(anim){
 render(false);
 """
 
-html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>粉粉衣橱 · 黑粉组合</title>
+<title> Pink Wardrobe  ·  black  pink  group together </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter+Tight:wght@500;800;900&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">
 <style>{CSS}</style>

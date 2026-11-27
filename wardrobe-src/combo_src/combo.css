@@ -116,7 +116,7 @@ html[data-view=events] .pfab,html[data-view=events] .pfabt{display:none}
 .sswap span{display:inline-block;transition:transform .5s}.sswap:active span{transform:rotate(180deg)}
 .scard .fbn{text-align:center;min-height:0;font:600 12px -apple-system,"PingFang SC",sans-serif;color:#FFB3D6;margin-top:6px}
 
-/* 更多 */
+/* More */
 .smorebox{display:none;margin:10px 14px 0;padding:14px 16px;background:#1C1418;border-radius:20px;box-shadow:0 0 0 1.5px #2A1A22;font:500 13px/1.6 -apple-system,"PingFang SC",sans-serif;color:#E9D3DC}
 .smorebox.show{display:block;animation:sup .3s ease both}
 .smorebox b{color:#FF8CC2;font-weight:800;margin-right:6px}.smorebox div+div{margin-top:5px}

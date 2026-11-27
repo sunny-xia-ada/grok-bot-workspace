@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Per-event candidate pools for the page's on-the-fly 「换一套」 shuffle (shared by build_types_cal.py and
+"""Per-event candidate pools for the page’s on-the-fly "Try another look" shuffle (shared by build_types_cal.py and
 /workspace/outfit-feedback/make_allowlist.py, so page and server agree).
-Pool(event) = shipped, not resale, NOT used in OTHER events' primary outfits, and passing that event type's rules.
+Pool(event) = shipped, not resale, NOT used in OTHER events' primary outfits, and passing that event type’s rules.
 Slots: t top, b bottom, o optional outer, g bag, s shoes.  Colors -> a family (see FAM) for the palette rule."""
 import json,csv,re
 W='/workspace/wardrobe/'; F='/workspace/data/flow/'
-FAM_ZH={'black':'黑','white':'白','gray':'灰','beige':'米','navy':'藏蓝','denim':'牛仔蓝','blue':'蓝','pink':'粉','green':'绿','brown':'棕','purple':'紫','red':'红'}
+FAM_ZH={'black':'black','white':'white','gray':'gray','beige':' beige','navy':' navy','denim':' denim blue','blue':'blue','pink':'pink','green':'green','brown':'brown','purple':' purple','red':' red'}
 NEUTRAL={'black','white','gray','beige','navy','denim'}
 def family(x):
     c=(x['color'] or '').strip().lower(); n=x['product_name'].lower()
@@ -72,22 +72,22 @@ def ok_bottom(rule,x):
     if rule in('choreo','kpop'): return (s in('long','shorts') and tag!='heels' and not re.search(r'lace|ruffle',n))
     if rule=='online': return s in('long','legging') and tag!='heels'
     if rule=='concert': return s in('long','shorts','skirt') and not re.search(r'micro|tutu',n)
-CZ={'black':'黑色','white':'白色','gray':'灰色','beige':'米色','navy':'藏蓝','blue':'蓝色','pink':'粉色','green':'绿色','brown':'棕色','purple':'紫色','red':'红色'}
+CZ={'black':' black','white':' white','gray':' gray','beige':' beige','navy':' navy','blue':' blue','pink':' pink','green':' green','brown':' brown','purple':' purple','red':' red'}
 def zh(x,fam):
-    n=x['product_name'].lower(); k=kind(x); crop='短款' if re.search(r'crop',n) else ''
+    n=x['product_name'].lower(); k=kind(x); crop=' short' if re.search(r'crop',n) else ''
     if k=='t':
-        t=('抹胸' if 'tube' in n else '挂脖上衣' if 'halter' in n else '背心' if re.search(r'tank|cami|sleeveless',n) else '长袖上衣' if 'long sleeve' in n else
-           '针织上衣' if re.search(r'knit|sweater',n) else 'T恤' if re.search(r'tee|t-shirt|jersey',n) else '上衣')
-        if t in('抹胸','挂脖上衣','长袖上衣'): crop=''
+        t=(' bustier' if 'tube' in n else ' halter top' if 'halter' in n else ' tank' if re.search(r'tank|cami|sleeveless',n) else ' long-sleeve top' if 'long sleeve' in n else
+           ' knit top' if re.search(r'knit|sweater',n) else 'T shirt' if re.search(r'tee|t-shirt|jersey',n) else ' top')
+        if t in(' bustier',' halter top',' long-sleeve top'): crop=''
         return CZ.get(fam,'')+crop+t
     if k=='b':
         sb=sub(x)
-        t=('牛仔裤' if 'jeans' in n else '牛仔短裤' if ('denim' in n or fam=='denim') and sb=='shorts' else '运动裤' if re.search(r'sweatpants|track|jogger|training',n) else '工装裤' if 'cargo' in n else
-           '裙裤' if 'skort' in n else '半身裙' if sb=='skirt' else '紧身裤' if sb=='legging' else '短裤' if sb=='shorts' else '长裤')
-        return t if t in('牛仔裤','牛仔短裤') else CZ.get(fam,'牛仔' if fam=='denim' else '')+t
-    if k=='o': return CZ.get(fam,'')+('开衫' if re.search(r'cardigan|bolero',n) else '外套')
-    if k=='g': return CZ.get(fam,'')+('托特包' if 'tote' in n else '包')
-    if k=='s': return CZ.get(fam,'')+('靴子' if 'boot' in n else '鞋')
+        t=(' jeans' if 'jeans' in n else ' denim shorts' if ('denim' in n or fam=='denim') and sb=='shorts' else ' sweatpants' if re.search(r'sweatpants|track|jogger|training',n) else ' cargo pants' if 'cargo' in n else
+           ' skort' if 'skort' in n else ' skirt' if sb=='skirt' else ' fitted pants' if sb=='legging' else ' shorts' if sb=='shorts' else ' trousers')
+        return t if t in(' jeans',' denim shorts') else CZ.get(fam,' denim' if fam=='denim' else '')+t
+    if k=='o': return CZ.get(fam,'')+(' cardigan' if re.search(r'cardigan|bolero',n) else ' outerwear')
+    if k=='g': return CZ.get(fam,'')+(' tote' if 'tote' in n else 'bag')
+    if k=='s': return CZ.get(fam,'')+(' boots' if 'boot' in n else 'shoes')
     return CZ.get(fam,'')
 def pal_ok(its):
     # its: [(kind,family)] - same rule as the page JS (shoes exempt): <=2 main colors (top+bottom), <=1 extra accent, <=3 total,
@@ -130,7 +130,7 @@ def build(rec_primaries=None,inv=None):
     return pools,items
 def export(pools,items):
     # -> (pool dict for the page, POOLS dict {event_id:{item_id:slot}} for the server allowlist)
-    SL={'t':'上衣','b':'下装','o':'外套','g':'包','s':'鞋'}
+    SL={'t':' top','b':' bottoms','o':' outerwear','g':'bag','s':'shoes'}
     db={}
     for i,(x,k,fam) in items.items():
         db[i]=dict(id=i,sl=SL[k],n=x['product_name'],c=x['color'],i=x['image_url'],u=x['product_url'] if x['store']=='Musinsa' else '',w=0,k=k,f=fam,z=zh(x,fam))

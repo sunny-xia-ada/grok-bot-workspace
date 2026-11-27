@@ -1,8 +1,8 @@
 #!/bin/bash
-# Admin tool for Yidan's resale submissions. Reads keys from /workspace/resale-site/.secret (never print them).
-#   ./inbox.sh list            -> pending (待处理) submissions, one line each
+# Admin tool for Yidan’s resale submissions. Reads keys from /workspace/resale-site/.secret (never print them).
+#   ./inbox.sh list            -> pending (Pending) submissions, one line each
 #   ./inbox.sh fetch           -> download every pending submission to inbox/<id>/ (meta.json + photo-N.jpg)
-#   ./inbox.sh done <id> [note]-> mark processed (它会从她手机的"存货"里消失)
+#   ./inbox.sh done <id> [note]-> mark processed (it will  from  she  hand machine " inventory" in disappear)
 #   ./inbox.sh rm <id>         -> permanently delete a submission (blobs + record)
 #   ./inbox.sh all             -> JSON of ALL submissions (any status)
 set -euo pipefail
@@ -37,7 +37,7 @@ for s in d["submissions"]:
 if not d["submissions"]: print("no pending submissions")
 PY
          rm -f "$tmp" ;;
-  done)  id="${2:?id}"; note="${3:-}"; curl -fsS "${H[@]}" -H 'content-type: application/json' -X POST "$BASE/api/admin" -d "$(python3 -c 'import json,sys;print(json.dumps({"id":sys.argv[1],"status":"已处理","note":sys.argv[2]}))' "$id" "$note")"; echo ;;
+  done)  id="${2:?id}"; note="${3:-}"; curl -fsS "${H[@]}" -H 'content-type: application/json' -X POST "$BASE/api/admin" -d "$(python3 -c 'import json,sys;print(json.dumps({"id":sys.argv[1],"status":" Processed","note":sys.argv[2]}))' "$id" "$note")"; echo ;;
   rm)    id="${2:?id}"; curl -fsS "${H[@]}" -X DELETE "$BASE/api/admin?id=$id"; echo ;;
   *) echo "usage: $0 list|fetch|done <id> [note]|rm <id>|all"; exit 1 ;;
 esac

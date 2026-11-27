@@ -2,7 +2,7 @@
 
 ## Status (2026-11-15)
 
-Production is now the **衣柜挂衣架** (closet hanger) design. Yidan said 「可以，上线吧。我先用用看」.
+Production is now the **closet hanger** (closet hanger) design. Yidan said " can  ,  on  line  . I  first  use  use see".
 
 - Live: https://sunny-xia-ada.github.io/wardrobe/?v=20261115-d2
 - Site commit: `b8ba1d4797d50e3c2f497e18dd8ecfea357aef71`
@@ -40,7 +40,7 @@ cd /tmp/wardrobe-site && git add preview && git commit -m "preview refresh" && g
 cd /workspace/wardrobe
 git -C /tmp/wardrobe-site pull -q --rebase
 cp /workspace/backups/build_page_pre_closet_golive_20261115.py build_page.py
-# pick the next version past today's highest dN (runbook rule), e.g.:
+# pick the next version past today’s highest dN (runbook rule), e.g.:
 echo <next YYYYMMDD-dN> > /workspace/data/flow/page_version.txt
 python3 build_page.py
 python3 /workspace/outfit-feedback/make_allowlist.py   # only needed if recs/pools changed; then redeploy Vercel per UPDATE.md
@@ -61,7 +61,7 @@ The original swap-in steps were: pull, `cp build_page_combo.py build_page.py`, b
 
 ## Auto-update script (home-screen app) — 2026-11-15 d4
 
-Yidan's iPhone home-screen app was still sitting on a stale page (didn't pick up d2 or d3 even though `version.json` was already d3). There is no service worker; `start_url` is `./`. The resume path was the weak point.
+Yidan’s iPhone home-screen app was still sitting on a stale page (didn’t pick up d2 or d3 even though `version.json` was already d3). There is no service worker; `start_url` is `./`. The resume path was the weak point.
 
 The poller is the `AUTOUPD=...` string that begins `/* auto-update: home-screen app resumes without reloading` and is appended at the end of the page.
 
@@ -69,7 +69,7 @@ The poller is the `AUTOUPD=...` string that begins `/* auto-update: home-screen 
 
 Changes in d4:
 1. `location.replace` now keeps existing query params (especially `k`, the feedback key) and sets `v=<new>&t=<now>` as a cache buster (`URL.searchParams` on `location.href`).
-2. Fallback banner, fixed at the top, light pink / dark text, 「有新版本 · 点我更新」. Shown when a newer `version.json` is seen but auto-reload is skipped (`blocked()`, the 2-minute same-version guard, or a reload that still has the old baked `PV0`). Tapping it runs the same reload.
+2. Fallback banner, fixed at the top, light pink / dark text, " has  new  version  this  ·   tap  I update". Shown when a newer `version.json` is seen but auto-reload is skipped (`blocked()`, the 2-minute same-version guard, or a reload that still has the old baked `PV0`). Tapping it runs the same reload.
 3. `pageshow` handles `event.persisted` (bfcache resume) and `load` also triggers a check.
 
 No service worker. Recs/allowlist unchanged, so no Vercel redeploy for this version.

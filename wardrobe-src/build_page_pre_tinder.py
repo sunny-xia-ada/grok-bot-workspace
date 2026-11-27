@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json,re,base64,os
 W='/workspace/wardrobe/'
-old=open(W+'一丹的粉粉衣橱_pre_events.html',encoding='utf-8').read()
+old=open(W+' yidans-pink-wardrobe_pre_events.html',encoding='utf-8').read()
 data=re.search(r'const PFX=\[.*?\nconst ITEMS=[^\n]*\n',old,re.S).group(0)
 TYPES=json.load(open(W+'_types.json'))
 SUM=json.load(open(W+'_wxsum.json'))
@@ -12,13 +12,13 @@ MDL={}
 for g in TYPES:
     for o in g['opts']:
         if o['m']: MDL[o['m']]=b64(W+'models/web/%s.webp'%o['m'],'image/webp')
-MISSING=[["干净的室内舞蹈鞋","只有 5 双鞋（2 双玛丽珍、1 双靴子、2 双拖鞋），都不适合进教室；11 节课目前只能光脚或穿袜上课。"],
-["高跟舞鞋 / 爵士舞鞋","11/7 Doja Cat Night 需要 heels 感，衣橱里没有任何高跟鞋。"],
-["防水靴 / 雨具","11/4–11/8、11/15 有雨，Rusk 靴子和玛丽珍都不防水，也没有雨伞。"],
-["真正保暖的外套","7 件外套是短款毛绒夹克、薄涂层夹克和开衫，没有长款羊毛或羽绒外套，5–8°C 的夜晚偏薄。"],
-["可奔跑、可站一整晚的运动鞋","11/6 鬼屋和 11/15 BOYNEXTDOOR 站席需要，目前只能用靴子或厚底玛丽珍凑合。"],
-["街舞感运动鞋","Hip-hop 课暂时没有排课，但两套街头穿搭都缺一双合适的运动鞋；现在只能用靴子或厚底玛丽珍。"],
-["手套","有帽子、围巾和腿套，但没有手套；11/15 排队和 11/20 之后的夜晚会冷。"]]
+MISSING=[[" Clean indoor dance shoes"," only 5 pairs of shoes(2  pairs Mary Janes, 1  pairs boots, 2  pairs slippers), none of them good for into the studio; 11 class you can only take barefoot or in socks for now. "],
+[" heels dance shoes / jazz dance shoes","11/7 Doja Cat Night need heels  feel, in the wardrobe does not have any heels shoes. "],
+[" waterproof boots / rain gear","11/4–11/8, 11/15 rain, Rusk boots  and  Mary Janes none of them are waterproof, also no rain umbrella. "],
+[" truly warm outerwear","7  items outerwear is a short cut fleece jacket, thin coated jacket and cardigan, no long wool or down outerwear, 5–8°C is a bit thin for the evening. "],
+[" you can run in, Sneakers comfortable enough to stand in all night","11/6 haunted house  and  11/15 BOYNEXTDOOR standing-room needs, currently can only use boots or platform Mary Janes will do in a pinch. "],
+[" street-style sneakers"," Hip-hop class for now no class scheduled, but both street looks are missing a suitable pair of sneakers; now at can only use boots or platform Mary Janes. "],
+[" gloves"," has  hat, a scarf and leg warmers, but there is no gloves; 11/15 queue  and  11/20 later evenings will be cold. "]]
 
 CSS=r'''
 :root{--bow:#F9A8C6;--bg:#FFF1F6;--dot:#F7D2E1;--line:#F6C4D8;--deep:#D6457F;--soft:#FFDCEA;--ink:#4A1730;--muted:#8E6B7E;--chip:#FFF0F6}
@@ -173,7 +173,7 @@ a.oi:hover .img{border-color:var(--deep)}
 .sw .flat{padding:8px}
 .mlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .mlist li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:21px;font-weight:500}
-.mlist li:before{content:"缺";flex:none;width:28px;height:28px;margin-top:-2px;border:2px dashed var(--deep);border-radius:9px;color:var(--deep);font-size:13px;line-height:24px;text-align:center;font-weight:900}
+.mlist li:before{content:"missing";flex:none;width:28px;height:28px;margin-top:-2px;border:2px dashed var(--deep);border-radius:9px;color:var(--deep);font-size:13px;line-height:24px;text-align:center;font-weight:900}
 .mlist b{font-weight:800}
 .mbox{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.mbox img{width:84px;height:auto;margin-top:4px}
 .sd{margin-top:14px;font-size:12px;line-height:18px;color:var(--muted);font-weight:500;padding:0 4px}
@@ -204,33 +204,33 @@ const MISSING=/*MISSING*/;
 var NOPT=0;
 const ILL=/*ILL*/;
 const MDL=/*MDL*/;
-const THEMES=[{k:"pink",c:"#F7A6C4",n:"粉粉"},{k:"lavender",c:"#B79CE8",n:"淡紫"},{k:"mint",c:"#7FD3AE",n:"薄荷"},{k:"sky",c:"#82BDF0",n:"天蓝"}];
+const THEMES=[{k:"pink",c:"#F7A6C4",n:" pink"},{k:"lavender",c:"#B79CE8",n:" lavender"},{k:"mint",c:"#7FD3AE",n:" mint"},{k:"sky",c:"#82BDF0",n:" sky"}];
 const TKEY="yidanWardrobeTheme",VKEY="yidanWardrobeView",TCOLOR={pink:"#FFF1F6",lavender:"#F7F3FF",mint:"#EFFAF4",sky:"#EEF7FF"};
-const CATS=[["t","上衣"],["b","下装"],["u","连体衣"],["d","连衣裙"],["e","套装"],["o","外套"],["a","饰品"],["l","袜子"],["s","鞋"],["g","包"],["w","泳装"],["i","内衣"]].map(function(a){return{k:a[0],label:a[1]};});
-const CLASSES=[["all","全部"],["h","Heels 课"],["j","Jazz 课"],["b","两种课都行"],["s","日常"]].map(function(a){return{k:a[0],label:a[1]};});
-const TAGS={h:{label:"Heels 课",bg:"#FFE0EC",fg:"#C2386F"},j:{label:"Jazz 课",bg:"#EBE2FF",fg:"#6A45B8"},b:{label:"两种课都行",bg:"#FFEFC7",fg:"#9A6400"},s:{label:"日常",bg:"#EEF0F2",fg:"#6B7280"}};
+const CATS=[["t"," top"],["b"," bottoms"],["u"," romper"],["d"," dress"],["e"," set"],["o"," outerwear"],["a"," accessories"],["l"," socks"],["s","shoes"],["g","bag"],["w"," swimwear"],["i"," lingerie"]].map(function(a){return{k:a[0],label:a[1]};});
+const CLASSES=[["all"," All"],["h"," Heels class"],["j"," Jazz class"],["b"," Works for either class"],["s"," everyday"]].map(function(a){return{k:a[0],label:a[1]};});
+const TAGS={h:{label:" Heels class",bg:"#FFE0EC",fg:"#C2386F"},j:{label:" Jazz class",bg:"#EBE2FF",fg:"#6A45B8"},b:{label:" Works for either class",bg:"#FFEFC7",fg:"#9A6400"},s:{label:" everyday",bg:"#EEF0F2",fg:"#6B7280"}};
 function inClass(t,f){if(f==="all")return true;if(f==="h")return t==="h"||t==="b";if(f==="j")return t==="j"||t==="b";return t===f;}
 var cls="all",cat="all",q="",theme="pink",evf="all",view=document.documentElement.getAttribute("data-view")||"events";
 try{var sv=localStorage.getItem(TKEY);if(sv&&THEMES.some(function(t){return t.k===sv;}))theme=sv;}catch(e){}
 function el(tag,cn,txt){var e=document.createElement(tag);if(cn)e.className=cn;if(txt!=null)e.textContent=txt;return e;}
 function im(src,cn,alt){var i=document.createElement("img");i.src=src;i.alt=alt||"";if(cn)i.className=cn;return i;}
 function applyTheme(){document.documentElement.setAttribute("data-theme",theme);var mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.setAttribute("content",TCOLOR[theme]);
-var box=document.getElementById("dots");box.innerHTML="";THEMES.forEach(function(x){var b=el("button",x.k===theme?"on":"");b.type="button";b.style.background=x.c;b.setAttribute("aria-label","主题 "+x.n);b.onclick=function(){theme=x.k;try{localStorage.setItem(TKEY,x.k);}catch(e){}applyTheme();};box.appendChild(b);});}
+var box=document.getElementById("dots");box.innerHTML="";THEMES.forEach(function(x){var b=el("button",x.k===theme?"on":"");b.type="button";b.style.background=x.c;b.setAttribute("aria-label"," theme "+x.n);b.onclick=function(){theme=x.k;try{localStorage.setItem(TKEY,x.k);}catch(e){}applyTheme();};box.appendChild(b);});}
 function btn(on,label,n,fn){var b=el("button","btn"+(on?" on":""));b.type="button";b.appendChild(el("span",null,label));b.appendChild(el("span","cnt",String(n)));b.onclick=fn;return b;}
 function pill(on,label,n,fn){var b=el("button","pill"+(on?" on":""));b.type="button";b.appendChild(el("span",null,label));b.appendChild(el("span","cnt",String(n)));b.onclick=fn;return b;}
 /* ---------- wardrobe ---------- */
 function card(it){var tag=TAGS[it.t];var box;if(it.u){box=el("a","card");box.href=it.u;box.target="_blank";box.rel="noopener noreferrer";}else box=el("div","card");
-var m=el("div","img");function ph(){m.textContent="无图";}
+var m=el("div","img");function ph(){m.textContent=" No image";}
 if(it.i){var g=document.createElement("img");g.src=it.i;g.alt=it.n;g.loading="lazy";g.onerror=function(){g.remove();ph();};m.appendChild(g);}else ph();
 box.appendChild(m);var bd=el("div","body");var tg=el("span","tag",tag.label);tg.style.background=tag.bg;tg.style.color=tag.fg;bd.appendChild(tg);bd.appendChild(el("div","name",it.n));
 var ch=el("div","chips");if(it.c)ch.appendChild(el("span","chip",it.c));ch.appendChild(el("span","chip st",it.s));bd.appendChild(ch);box.appendChild(bd);return box;}
 function renderWardrobe(){var cr=document.getElementById("cls");cr.innerHTML="";CLASSES.forEach(function(c){cr.appendChild(pill(cls===c.k,c.label,ITEMS.filter(function(x){return inClass(x.t,c.k);}).length,function(){cls=c.k;cat="all";renderWardrobe();}));});
 var inc=ITEMS.filter(function(x){return inClass(x.t,cls);}),cc={};inc.forEach(function(x){cc[x.k]=(cc[x.k]||0)+1;});
-var kr=document.getElementById("cats");kr.innerHTML="";kr.appendChild(pill(cat==="all","全部类别",inc.length,function(){cat="all";renderWardrobe();}));
+var kr=document.getElementById("cats");kr.innerHTML="";kr.appendChild(pill(cat==="all"," All categories",inc.length,function(){cat="all";renderWardrobe();}));
 CATS.filter(function(c){return cc[c.k];}).forEach(function(c){kr.appendChild(pill(cat===c.k,c.label,cc[c.k],function(){cat=c.k;renderWardrobe();}));});
 var s=q.trim().toLowerCase();var shown=ITEMS.filter(function(x){return inClass(x.t,cls)&&(cat==="all"||x.k===cat)&&(s===""||(x.n+" "+x.c+" "+x.s).toLowerCase().indexOf(s)>=0);});
-document.getElementById("shown").textContent="显示 "+shown.length+" 件";var gr=document.getElementById("grid");gr.innerHTML="";
-if(shown.length){gr.className="grid";shown.forEach(function(it){gr.appendChild(card(it));});}else{gr.className="empty";gr.appendChild(im(ILL.bunny_sleep,"","睡着的小兔"));gr.appendChild(document.createTextNode("没找到这件，换个关键词试试吧"));}}
+document.getElementById("shown").textContent=" Showing "+shown.length+"  items";var gr=document.getElementById("grid");gr.innerHTML="";
+if(shown.length){gr.className="grid";shown.forEach(function(it){gr.appendChild(card(it));});}else{gr.className="empty";gr.appendChild(im(ILL.bunny_sleep,""," Sleeping bunny"));gr.appendChild(document.createTextNode(" Nothing matches. Try a different keyword."));}}
 /* ---------- events ---------- */
 var BOW='<svg viewBox="0 0 56 34"><g fill="var(--bow)" stroke="var(--deep)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 22 L19 32 L26 30 L29 23Z"/><path d="M30 22 L37 32 L30 30 L27 23Z"/><path d="M28 17C22 5 9 1 4 7C0 13 3 24 10 28C17 31 25 23 28 17Z"/><path d="M28 17C34 5 47 1 52 7C56 13 53 24 46 28C39 31 31 23 28 17Z"/><ellipse cx="28" cy="17" rx="5" ry="5.5"/></g><path d="M23 14C18 9 12 8 9 11M33 14C38 9 44 8 47 11" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg>';
 var HEART='<svg viewBox="0 0 24 22"><path d="M12 21C5 15.5 2 11.5 2 7.6 2 4.6 4.3 2.5 7 2.5c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 2.7 0 5 2.1 5 5.1 0 3.9-3 7.9-10 13.4z" fill="var(--bow)" stroke="var(--deep)" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -239,32 +239,32 @@ function adorn(box,spec){spec.forEach(function(k){if(k.indexOf("bw")===0)box.app
 function divider(){var h="",i,x;for(i=0;i<5;i++){x=14+i*20;h+=i%2?'<circle cx="'+x+'" cy="13" r="2" fill="var(--bow)"/>':'<path transform="translate('+(x-6)+' 7) scale(.5)" d="M12 21C5 15.5 2 11.5 2 7.6 2 4.6 4.3 2.5 7 2.5c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 2.7 0 5 2.1 5 5.1 0 3.9-3 7.9-10 13.4z" fill="var(--bow)" stroke="var(--deep)" stroke-width="2"/>';}
 var L=h,R="";for(i=0;i<5;i++){x=246-i*20;R+=i%2?'<circle cx="'+x+'" cy="13" r="2" fill="var(--bow)"/>':'<path transform="translate('+(x-6)+' 7) scale(.5)" d="M12 21C5 15.5 2 11.5 2 7.6 2 4.6 4.3 2.5 7 2.5c2.2 0 3.8 1.2 5 3 1.2-1.8 2.8-3 5-3 2.7 0 5 2.1 5 5.1 0 3.9-3 7.9-10 13.4z" fill="var(--bow)" stroke="var(--deep)" stroke-width="2"/>';}
 var d=document.createElement("div");d.className="dv";d.setAttribute("aria-hidden","true");d.innerHTML='<svg viewBox="0 0 260 28" width="100%">'+L+R+'<g transform="translate(112 -1) scale(.66)">'+BOW.replace(/<\/?svg[^>]*>/g,"")+'</g></svg>';return d;}
-function oitem(it){var box;if(it.miss){box=el("div","oi ms");box.appendChild(el("div","img","缺"));box.appendChild(el("div","sl","缺"));box.appendChild(el("div","nm",it.n));return box;}
+function oitem(it){var box;if(it.miss){box=el("div","oi ms");box.appendChild(el("div","img","missing"));box.appendChild(el("div","sl","missing"));box.appendChild(el("div","nm",it.n));return box;}
 if(it.u){box=el("a","oi");box.href=it.u;box.target="_blank";box.rel="noopener noreferrer";}else box=el("div","oi");
-var m=el("div","img");function ph(){m.textContent="无图";}
+var m=el("div","img");function ph(){m.textContent=" No image";}
 if(it.i){var g=document.createElement("img");g.src=it.i;g.alt=it.n;g.loading="lazy";g.onerror=function(){g.remove();ph();};m.appendChild(g);}else ph();
 box.appendChild(m);box.appendChild(el("div","sl",it.sl));box.appendChild(el("div","nm",it.n));
-var co=el("div","co");co.appendChild(document.createTextNode(it.c||"\u00a0"));if(it.w){co.appendChild(el("em",null," · 未见发货邮件"));}box.appendChild(co);return box;}
+var co=el("div","co");co.appendChild(document.createTextNode(it.c||"\u00a0"));if(it.w){co.appendChild(el("em",null,"  ·  no shipping email found"));}box.appendChild(co);return box;}
 function ogrid(items,miss){var g=el("div","og");items.forEach(function(it){g.appendChild(oitem(it));});(miss||[]).forEach(function(m){g.appendChild(oitem({miss:1,n:m}));});return g;}
-function board(o){var b=el("div","board"+(o.m?"":" nm0"));if(o.m){var m=el("div","mdl");m.appendChild(im(MDL[o.m],"","虚拟模特穿着："+o.title));b.appendChild(m);}
+function board(o){var b=el("div","board"+(o.m?"":" nm0"));if(o.m){var m=el("div","mdl");m.appendChild(im(MDL[o.m],""," the virtual model is wearing: "+o.title));b.appendChild(m);}
 var f=el("div","flat");f.appendChild(ogrid(o.items,o.miss));b.appendChild(f);return b;}
 var BOWPOS=["bw-tc","bw-tc","bw-tc"];
-function optCard(o,N){var c=el("div","opt");c.setAttribute("role","listitem");var t=el("div","evt");t.appendChild(el("span","dt","选项 "+o.n));t.appendChild(el("span","cn",o.n+" / "+N));c.appendChild(t);
-c.appendChild(el("h3",null,o.title));var ft=el("div","fit");ft.appendChild(el("b",null,"适合："));ft.appendChild(document.createTextNode(o.fit));c.appendChild(ft);
-c.appendChild(el("div","wx","天气 · "+o.wx));
-if(o.m){var m=el("div","cm");m.appendChild(im(MDL[o.m],"","虚拟模特穿着："+o.title));c.appendChild(m);}
+function optCard(o,N){var c=el("div","opt");c.setAttribute("role","listitem");var t=el("div","evt");t.appendChild(el("span","dt"," options "+o.n));t.appendChild(el("span","cn",o.n+" / "+N));c.appendChild(t);
+c.appendChild(el("h3",null,o.title));var ft=el("div","fit");ft.appendChild(el("b",null," good for: "));ft.appendChild(document.createTextNode(o.fit));c.appendChild(ft);
+c.appendChild(el("div","wx"," weather  ·  "+o.wx));
+if(o.m){var m=el("div","cm");m.appendChild(im(MDL[o.m],""," the virtual model is wearing: "+o.title));c.appendChild(m);}
 var f=el("div","cflat");f.appendChild(ogrid(o.items,o.miss));c.appendChild(f);
 if(o.note)c.appendChild(el("div","nt",o.note));
-var d=document.createElement("details");d.className="wy";var sm=document.createElement("summary");sm.textContent="为什么这样搭";d.appendChild(sm);d.appendChild(el("p",null,o.reason));c.appendChild(d);
+var d=document.createElement("details");d.className="wy";var sm=document.createElement("summary");sm.textContent=" Why this look";d.appendChild(sm);d.appendChild(el("p",null,o.reason));c.appendChild(d);
 return adorn(c,["bw-tc",o.n%2?"hp2":"hp3",o.n%2?"hp1":"hp4"]);}
 var ARW='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg>';
-function carousel(g){var car=el("div","car");var tr=el("div","track");tr.setAttribute("role","list");tr.setAttribute("aria-label",g.label+"搭配，左右滑动");
+function carousel(g){var car=el("div","car");var tr=el("div","track");tr.setAttribute("role","list");tr.setAttribute("aria-label",g.label+" pair with with , swipe left or right");
 g.opts.forEach(function(o){tr.appendChild(optCard(o,g.opts.length));});car.appendChild(tr);
-var pv=el("button","cbtn prev");pv.type="button";pv.setAttribute("aria-label","上一套");pv.innerHTML=ARW;
-var nx=el("button","cbtn next");nx.type="button";nx.setAttribute("aria-label","下一套");nx.innerHTML=ARW;nx.firstChild.style.transform="scaleX(-1)";
+var pv=el("button","cbtn prev");pv.type="button";pv.setAttribute("aria-label"," on  one  looks");pv.innerHTML=ARW;
+var nx=el("button","cbtn next");nx.type="button";nx.setAttribute("aria-label"," Next look");nx.innerHTML=ARW;nx.firstChild.style.transform="scaleX(-1)";
 car.appendChild(pv);car.appendChild(nx);
 var dots=el("div","cdots");var cur=0,raf=0;
-var ds=g.opts.map(function(o,i){var b=el("button","cdot"+(i===0?" on":""));b.type="button";b.setAttribute("aria-label","第 "+(i+1)+" 套");b.onclick=function(){go(i);};dots.appendChild(b);return b;});
+var ds=g.opts.map(function(o,i){var b=el("button","cdot"+(i===0?" on":""));b.type="button";b.setAttribute("aria-label"," No. "+(i+1)+"  looks");b.onclick=function(){go(i);};dots.appendChild(b);return b;});
 function cards(){return tr.querySelectorAll(".opt");}
 function go(i){var cs=cards();var c=cs[Math.max(0,Math.min(cs.length-1,i))];if(!c)return;tr.scrollTo({left:c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2,behavior:"smooth"});}
 function upd(){var cs=cards(),mid=tr.scrollLeft+tr.clientWidth/2,best=0,bd=1e9;for(var i=0;i<cs.length;i++){var d=Math.abs(cs[i].offsetLeft+cs[i].offsetWidth/2-mid);if(d<bd){bd=d;best=i;}}
@@ -273,33 +273,33 @@ pv.onclick=function(){go(cur-1);};nx.onclick=function(){go(cur+1);};
 tr.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;upd();});},{passive:true});
 window.addEventListener("resize",upd);setTimeout(upd,0);
 var wrap=document.createElement("div");wrap.appendChild(car);wrap.appendChild(dots);return wrap;}
-function sessChip(s){var c=el("span","sc2");c.appendChild(el("b",null,s.d+" "+s.w+" "+s.t));c.appendChild(document.createTextNode(s.p+(s.n?" · "+s.n:"")));return c;}
+function sessChip(s){var c=el("span","sc2");c.appendChild(el("b",null,s.d+" "+s.w+" "+s.t));c.appendChild(document.createTextNode(s.p+(s.n?"  ·  "+s.n:"")));return c;}
 function renderEvents(){var root=document.getElementById("events");root.innerHTML="";
 var total=0;TYPES.forEach(function(g){total+=g.opts.length;});
-var fb=el("div","fbar");var pr=el("div","pills");pr.appendChild(pill(evf==="all","全部",total,function(){evf="all";renderEvents();}));
+var fb=el("div","fbar");var pr=el("div","pills");pr.appendChild(pill(evf==="all"," All",total,function(){evf="all";renderEvents();}));
 TYPES.forEach(function(g){pr.appendChild(pill(evf===g.k,g.label,g.opts.length,function(){evf=g.k;renderEvents();window.scrollTo(0,document.getElementById("tabs").offsetTop);}));});fb.appendChild(pr);root.appendChild(fb);
-var wn=el("div","wnote");wn.appendChild(im(ILL.bunny_umbrella,"","打伞的小兔"));var wt=el("div");wt.appendChild(el("div","wl","天气 · 西雅图 / Bellevue"));
-wt.appendChild(el("div","wsum","11/3–11/12 约 4–15°C。11/4–11/8 连续小雨（11/8 最湿，约 6 mm），11/9 起转多云，11/10–11/12 基本不下雨，11/15 演唱会当天有雨。"));
-var dt=document.createElement("details");dt.className="wdt";var sm=document.createElement("summary");sm.textContent="逐日天气";dt.appendChild(sm);var wc=el("div","wchips");
-WSUM.forEach(function(d){var c=el("div","wc");c.appendChild(el("b",null,d.d+" "+d.w));c.appendChild(el("span",null,d.lo+"–"+d.hi+"°C · "+d.t));wc.appendChild(c);});
-var c2=el("div","wc");c2.appendChild(el("b",null,"11/18 以后"));c2.appendChild(el("span",null,"典型 5–11°C · 常有小雨"));wc.appendChild(c2);dt.appendChild(wc);
-dt.appendChild(el("div","wsrc","11/17 前为预报（Open-Meteo 温度 + NWS 降雨概率），11/18 以后超出预报，按典型 11 月中旬天气估计。"));wt.appendChild(dt);wn.appendChild(wt);root.appendChild(adorn(wn,["bw-tr","hp2"]));
+var wn=el("div","wnote");wn.appendChild(im(ILL.bunny_umbrella,""," Bunny with an umbrella"));var wt=el("div");wt.appendChild(el("div","wl"," Weather  ·  Seattle / Bellevue"));
+wt.appendChild(el("div","wsum","11/3–11/12  about  4–15°C. 11/4–11/8 several days of light rain(11/8 wettest,  about  6 mm), 11/9 on turning cloudy, 11/10–11/12 little to no rain, 11/15 on concert day rain. "));
+var dt=document.createElement("details");dt.className="wdt";var sm=document.createElement("summary");sm.textContent=" Daily forecast";dt.appendChild(sm);var wc=el("div","wchips");
+WSUM.forEach(function(d){var c=el("div","wc");c.appendChild(el("b",null,d.d+" "+d.w));c.appendChild(el("span",null,d.lo+"–"+d.hi+"°C  ·  "+d.t));wc.appendChild(c);});
+var c2=el("div","wc");c2.appendChild(el("b",null," After 11/18"));c2.appendChild(el("span",null," Typically 5–11°C  ·  often light rain"));wc.appendChild(c2);dt.appendChild(wc);
+dt.appendChild(el("div","wsrc"," Through 11/17: forecast (Open-Meteo temperature + NWS rain chance). After 11/18: beyond the forecast; typical mid-November weather is used."));wt.appendChild(dt);wn.appendChild(wt);root.appendChild(adorn(wn,["bw-tr","hp2"]));
 var first=true;TYPES.forEach(function(g){if(evf!=="all"&&evf!==g.k)return;
 if(!first)root.appendChild(divider());first=false;
-var gh=el("div","gh");gh.id="g-"+g.k;var gt=el("div","gtop");gt.appendChild(im(ILL[g.ill],g.flip?"fl2":"",""));var tt=el("div","gt");tt.appendChild(el("h2",null,g.label));tt.appendChild(el("span","badge",g.opts.length+" 套"));gt.appendChild(tt);gt.appendChild(el("p",null,g.desc));gh.appendChild(gt);
+var gh=el("div","gh");gh.id="g-"+g.k;var gt=el("div","gtop");gt.appendChild(im(ILL[g.ill],g.flip?"fl2":"",""));var tt=el("div","gt");tt.appendChild(el("h2",null,g.label));tt.appendChild(el("span","badge",g.opts.length+"  looks"));gt.appendChild(tt);gt.appendChild(el("p",null,g.desc));gh.appendChild(gt);
 var se=el("div","sess");if(g.sessions.length)g.sessions.forEach(function(s){se.appendChild(sessChip(s));});else se.appendChild(el("span","sc2 e",g.empty));gh.appendChild(se);
 if(g.note)gh.appendChild(el("div","nt gnote",g.note));
 root.appendChild(adorn(gh,["bw-tl","hp1","hp3"]));
 root.appendChild(carousel(g));});
 root.appendChild(divider());
-var mp=el("div","panel");mp.style.marginTop="18px";var mh=el("div","ph");mh.appendChild(el("h2",null,"缺的单品"));mp.appendChild(mh);var mb=el("div","mbox");mb.appendChild(im(ILL.bunny_sleep,"","睡着的小兔"));var ul=el("ul","mlist");
-MISSING.forEach(function(m){var li=el("li");var d=el("div");d.appendChild(el("b",null,m[0]));d.appendChild(document.createTextNode("："+m[1]));li.appendChild(d);ul.appendChild(li);});
+var mp=el("div","panel");mp.style.marginTop="18px";var mh=el("div","ph");mh.appendChild(el("h2",null," Missing items"));mp.appendChild(mh);var mb=el("div","mbox");mb.appendChild(im(ILL.bunny_sleep,""," Sleeping bunny"));var ul=el("ul","mlist");
+MISSING.forEach(function(m){var li=el("li");var d=el("div");d.appendChild(el("b",null,m[0]));d.appendChild(document.createTextNode(": "+m[1]));li.appendChild(d);ul.appendChild(li);});
 mb.appendChild(ul);mp.appendChild(mb);root.appendChild(adorn(mp,["hp2","hp3","hp1"]));
-root.appendChild(el("div","sd","只用衣橱里已有的单品搭配（已排除退货、取消和美妆）。名称旁标“未见发货邮件”的单品，订单状态是已下单但没找到发货邮件，请确认已到货。模特是根据每套单品画的插画，颜色和版型尽量贴近，细节以右边的单品图为准。点有链接的单品可打开 Musinsa 商品页。"));}
+root.appendChild(el("div","sd"," Only outfits made from items already in the wardrobe(returns, cancellations, and beauty items excluded). marked next to the name"no shipping email found" items, order status is ordered but couldn’t find shipping email, please confirm it has arrived. the model is based on each look item illustrated, color stay as close as possible to the cut, details follow the item the image is authoritative. tap a linked item to open Musinsa product page. "));}
 /* ---------- shell ---------- */
-function subText(){return view==="events"?"按类型搭配 · 只用衣橱里已有的单品":"上课前一眼找到要穿的";}
+function subText(){return view==="events"?" Outfits by class type  ·  only items already in the wardrobe":" See what to wear before class, at a glance";}
 function setView(v){view=v;try{localStorage.setItem(VKEY,v);}catch(e){}document.documentElement.setAttribute("data-view",v);drawTabs();document.getElementById("sub").textContent=subText();window.scrollTo(0,0);}
-function drawTabs(){var tb=document.getElementById("tabs");tb.innerHTML="";tb.appendChild(btn(view==="events","活动穿搭",NOPT,function(){setView("events");}));tb.appendChild(btn(view==="wardrobe","我的衣橱",ITEMS.length,function(){setView("wardrobe");}));}
+function drawTabs(){var tb=document.getElementById("tabs");tb.innerHTML="";tb.appendChild(btn(view==="events"," Event outfits",NOPT,function(){setView("events");}));tb.appendChild(btn(view==="wardrobe"," My wardrobe",ITEMS.length,function(){setView("wardrobe");}));}
 document.getElementById("q").addEventListener("input",function(e){q=e.target.value;renderWardrobe();});
 document.getElementById("reset").addEventListener("click",function(){cls="all";cat="all";q="";document.getElementById("q").value="";renderWardrobe();});
 document.getElementById("total").textContent=ITEMS.length;TYPES.forEach(function(g){NOPT+=g.opts.length;});
@@ -308,24 +308,24 @@ adorn(document.querySelector('.top'),['bw-tl','hp3']);adorn(document.querySelect
 '''
 JS=JS.replace('/*TYPES*/',json.dumps(TYPES,ensure_ascii=False,separators=(',',':'))).replace('/*WSUM*/',json.dumps(SUM,ensure_ascii=False,separators=(',',':'))).replace('/*MISSING*/',json.dumps(MISSING,ensure_ascii=False,separators=(',',':'))).replace('/*ILL*/',json.dumps(ILL)).replace('/*MDL*/',json.dumps(MDL))
 HTML='''<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFF1F6"><title>一丹的衣橱</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FFF1F6"><title> Yidan’s Wardrobe </title>
 <script>try{var t=localStorage.getItem("yidanWardrobeTheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}(function(){var v="events";try{if(localStorage.getItem("yidanWardrobeView")==="wardrobe")v="wardrobe"}catch(e){}document.documentElement.setAttribute("data-view",v)})()</script>
 <style>'''+CSS+'''</style></head><body><div class="wrap">
-<header class="top"><h1>一丹的衣橱</h1><p class="sub" id="sub"></p><div class="dots" id="dots"></div><img class="peek" id="peek" alt="" width="82" height="98"></header>
+<header class="top"><h1> Yidan’s Wardrobe </h1><p class="sub" id="sub"></p><div class="dots" id="dots"></div><img class="peek" id="peek" alt="" width="82" height="98"></header>
 <div class="tabs" id="tabs"></div>
 <section class="evv"><div id="events"></div></section>
 <section class="wdv">
-<div class="panel"><div class="wh"><img id="hang" alt="" width="62" height="64"><div style="flex:1;min-width:0"><div class="ph" style="margin-bottom:0"><h2>挑一件</h2><span class="badge" id="shown"></span><button type="button" class="reset" id="reset">重置</button></div></div></div>
-<div class="fl">按课程类型</div><div class="pills" id="cls"></div>
-<div class="fl">类别</div><div class="pills" id="cats"></div>
-<div class="fl">搜索</div><input type="text" id="q" placeholder="例如：黑色、Lewkin、短裙" enterkeyhint="search" autocomplete="off">
+<div class="panel"><div class="wh"><img id="hang" alt="" width="62" height="64"><div style="flex:1;min-width:0"><div class="ph" style="margin-bottom:0"><h2> Pick one </h2><span class="badge" id="shown"></span><button type="button" class="reset" id="reset"> Reset </button></div></div></div>
+<div class="fl"> By class type </div><div class="pills" id="cls"></div>
+<div class="fl"> Category </div><div class="pills" id="cats"></div>
+<div class="fl"> Search </div><input type="text" id="q" placeholder=" e.g. black, Lewkin, mini skirt" enterkeyhint="search" autocomplete="off">
 </div>
 <div id="grid"></div>
-<div class="ft">来自 Musinsa 和 Lewkin 的订单 · 共 <span id="total"></span> 件衣服、饰品和包包（已排除退货、取消和美妆）<br>点卡片可打开商品页（仅 Musinsa）</div>
+<div class="ft"> From Musinsa and Lewkin orders  ·  <span id="total"></span>  garments, accessories, and bags (returns, cancellations, and beauty items excluded)<br> Tap a card to open the product page (Musinsa only)</div>
 </section>
 </div><script>
 '''+data+'''</script><script>
 '''+JS+'''</script></body></html>'''
-open(W+'一丹的粉粉衣橱.html','w',encoding='utf-8').write(HTML)
+open(W+' yidans-pink-wardrobe.html','w',encoding='utf-8').write(HTML)
 open('/tmp/page_js.js','w',encoding='utf-8').write(data+JS)
 print(len(HTML)/1e6,'MB')

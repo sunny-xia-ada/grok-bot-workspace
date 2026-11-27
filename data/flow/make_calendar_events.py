@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build calendar_events.json from a raw Microsoft Graph calendarView dump.
 
-Reads the JSON returned by the Outlook calendar connector's list_calendar_events
+Reads the JSON returned by the Outlook calendar connector’s list_calendar_events
 (saved to a file) and writes /workspace/data/flow/calendar_events.json atomically.
 Merges /workspace/data/flow/manual_calendar.json (iPhone / iCloud items the
 Outlook connector cannot see), keeping only Outlook events in [today, today+13] PT (manual entries may go to today+15).
@@ -37,7 +37,7 @@ MANUAL_PATH = os.path.join(HERE, 'manual_calendar.json')
 PT = ZoneInfo('America/Los_Angeles')
 
 PLACE_SUFFIXES = (
-    ('655 156th Avenue Southeast', "(Tina's)"),
+    ('655 156th Avenue Southeast', "(Tina’s)"),
     ('12021 Northup Way', '(Coffee Dance)'),
     ('2145 6th Avenue', '([solidcore] SLU)'),
 )
@@ -63,8 +63,8 @@ HOLIDAY_RE = re.compile(
     re.I,
 )
 CN_SLUG = {
-    '示例活动': 'sample-event',
-    '示例': 'sample',
+    ' Sample event': 'sample-event',
+    ' show  example': 'sample',
 }
 
 SLUG_STOP = {
@@ -92,8 +92,8 @@ def window_dates(today=None):
 MANUAL_MAX_DAYS = 15
 # Extra optional fields a manual entry may carry through to calendar_events.json
 MANUAL_EXTRA_FIELDS = ('artist', 'trip', 'weather_point')
-# Multi-day lodging blocks in Outlook (e.g. 「拉斯维加斯 · Caesars Palace 住宿」) are
-# containers, not something to dress for; the trip's days are manual entries.
+# Multi-day lodging blocks in Outlook (e.g. "Las Vegas  ·  Caesars Palace stay") are
+# containers, not something to dress for; the trip’s days are manual entries.
 LODGING_RE = re.compile(r'住宿|酒店|\bhotel\b|lodging|airbnb|check-?in|check-?out', re.I)
 
 
@@ -168,14 +168,14 @@ def decorate_place(display_name):
 def classify_scene(subject):
     s = subject or ''
     if SOLIDCORE_RE.search(s):
-        return '健身课'
+        return ' fitness body  class'
     if DANCE_RE.search(s):
-        return '舞蹈课'
+        return ' Dance class'
     if CONCERT_RE.search(s):
-        return '演出（演唱会）'
+        return ' performance(concert)'
     if MARKET_RE.search(s):
-        return '社交/市集'
-    return '活动'
+        return ' social/market'
+    return ' events'
 
 
 def slugify(name):
@@ -193,7 +193,7 @@ def slugify(name):
     s = re.sub(r'★+', '', s)
     # keep bracketed brand words (e.g. [solidcore]) then drop brackets
     s = s.replace('[', ' ').replace(']', ' ')
-    s = re.sub(r'（[^）]*）', ' ', s)
+    s = re.sub(r'([^)]*)', ' ', s)
     s = re.sub(r'\([^)]*\)', ' ', s)
     # split off leftover CJK into mapped tokens or drop
     out_parts = []
@@ -227,7 +227,7 @@ def is_all_day_holiday(ev):
     if not ev.get('isAllDay'):
         return False
     cats = [str(c).lower() for c in (ev.get('categories') or [])]
-    if any('holiday' in c or '节' in c for c in cats):
+    if any('holiday' in c or ' festival' in c for c in cats):
         return True
     subject = ev.get('subject') or ''
     return bool(HOLIDAY_RE.search(subject))
@@ -375,7 +375,7 @@ def graph_to_event(ev, win_from, win_to, used_ids, existing):
         'scene': classify_scene(name),
     }
     notes = (prev.get('notes') if prev else None) or None
-    # don't invent notes from Graph body; only keep hand-added ones
+    # don’t invent notes from Graph body; only keep hand-added ones
     if notes:
         item['notes'] = notes
     return item
@@ -417,7 +417,7 @@ def manual_to_event(ev, win_from, win_to, used_ids, existing, seen_keys):
         'place': place,
         'indoor_outdoor': ev.get('indoor_outdoor') or (prev.get('indoor_outdoor') if prev else None) or 'indoor',
         'scene': ev.get('scene') or classify_scene(name),
-        'source': 'iPhone 日历（手动补录）',
+        'source': 'iPhone calendar(hand move fill in  record)',
     }
     notes = ev.get('notes') or (prev.get('notes') if prev else None)
     if notes:
@@ -436,7 +436,7 @@ def enrich_from_manual(item, ev, used_ids):
         used_ids.discard(item.get('id'))
         used_ids.add(mid)
         item['id'] = mid
-    if (not item.get('scene') or item.get('scene') == '活动') and ev.get('scene'):
+    if (not item.get('scene') or item.get('scene') == ' events') and ev.get('scene'):
         item['scene'] = ev['scene']
     if not item.get('notes') and ev.get('notes'):
         item['notes'] = ev['notes']
@@ -528,7 +528,7 @@ def main():
         if not item:
             continue
         if item['id'] in load_skipped():
-            continue  # she said she won't go (skipped.txt); Outlook untouched
+            continue  # she said she won’t go (skipped.txt); Outlook untouched
         events.append(item)
         k = event_key(item['date'], item['start'])
         if k:
@@ -557,12 +557,12 @@ def main():
 
     source = 'Outlook calendar (YOUR_OUTLOOK_EMAIL)'
     notes = (
-        '一丹实际要去的活动，以这个为准。时间均为 PT。'
-        '已对齐 Coffee Dance / Tina\'s 预约。'
+        ' Yidan actual need  go   events,   this is authoritative. time even for PT. '
+        ' already  for neat Coffee Dance / Tina\'s reservation. '
     )
     if n_manual:
-        source += ' + iPhone 日历（手动补录）'
-        notes += ' iPhone iCloud 日历里 Outlook 看不到的安排已从 manual_calendar.json 合并，并按同一天同一开始时间去重。'
+        source += ' + iPhone calendar(hand move fill in  record)'
+        notes += ' iPhone iCloud on the calendar Outlook see  not  to  plans already  from manual_calendar.json together and,  and  press the same day  same  one start time  go again. '
 
     doc = {
         'source': source,

@@ -8,7 +8,7 @@ JS=r'''
 '''
 PREVIEW=os.environ.get('COMBO_PREVIEW')=='1'
 @@MID@@
-# ---- 「本期 X 件单品，无重复」 + build asserts ----
+# ---- "This edition X  items, no duplicates" + build asserts ----
 _ids=[it['id'] for g in TYPES for o in g['opts'] for v in [o]+list(o.get('alts') or []) for it in v['items']]
 CNT=len(set(_ids));CDUP=len(_ids)!=CNT
 assert not CDUP, ('repeated item on page', sorted({i for i in _ids if _ids.count(i)>1}))
@@ -19,24 +19,24 @@ if PREVIEW: AUTOUPD=AUTOUPD.replace('__PV__',PAGEV)
 REL='../' if PREVIEW else ''
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter+Tight:wght@800;900&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">'
 HTML='''<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFF8FA">'''+('<meta name="robots" content="noindex, nofollow">' if PREVIEW else '')+'''<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="一丹的衣橱"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="'''+REL+'''apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="'''+REL+'''favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="'''+REL+'''favicon-48.png"><link rel="shortcut icon" href="'''+REL+'''favicon.png">'''+('' if PREVIEW else '<link rel="manifest" href="manifest.webmanifest">')+'''<title>一丹的衣橱</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFF8FA">'''+('<meta name="robots" content="noindex, nofollow">' if PREVIEW else '')+'''<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content=" Yidan’s Wardrobe"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="'''+REL+'''apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="'''+REL+'''favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="'''+REL+'''favicon-48.png"><link rel="shortcut icon" href="'''+REL+'''favicon.png">'''+('' if PREVIEW else '<link rel="manifest" href="manifest.webmanifest">')+'''<title> Yidan’s Wardrobe </title>
 <script>(function(){var v="events";try{if(localStorage.getItem("yidanWardrobeView")==="wardrobe")v="wardrobe"}catch(e){}document.documentElement.setAttribute("data-view",v)})()</script>
 '''+FONTS+'''<style>'''+CSS+'''</style></head><body><div class="wrap">
-<header class="ztop"><div class="zb"><img id="zbun0" alt="" width="30" height="36"><span>一丹的衣橱</span>'''+('<span class="zprev">试用版</span>' if PREVIEW else '')+'''</div><div class="zseg" id="tabs"></div></header>
+<header class="ztop"><div class="zb"><img id="zbun0" alt="" width="30" height="36"><span> Yidan’s Wardrobe </span>'''+('<span class="zprev"> trial </span>' if PREVIEW else '')+'''</div><div class="zseg" id="tabs"></div></header>
 <section class="evv"><div id="events"></div></section>
 <section class="wdv">
-<div class="panel"><div class="wh"><img id="hang" alt="" width="62" height="64"><div style="flex:1;min-width:0"><div class="ph" style="margin-bottom:0"><h2>挑一件</h2><span class="badge" id="shown"></span><button type="button" class="reset" id="reset">重置</button></div></div></div>
-<div class="fl">按课程类型</div><div class="pills" id="cls"></div>
-<div class="fl">类别</div><div class="pills" id="cats"></div>
-<div class="fl">搜索</div><input type="text" id="q" placeholder="例如：黑色、Lewkin、短裙" enterkeyhint="search" autocomplete="off">
+<div class="panel"><div class="wh"><img id="hang" alt="" width="62" height="64"><div style="flex:1;min-width:0"><div class="ph" style="margin-bottom:0"><h2> Pick one </h2><span class="badge" id="shown"></span><button type="button" class="reset" id="reset"> Reset </button></div></div></div>
+<div class="fl"> By class type </div><div class="pills" id="cls"></div>
+<div class="fl"> Category </div><div class="pills" id="cats"></div>
+<div class="fl"> Search </div><input type="text" id="q" placeholder=" e.g. black, Lewkin, mini skirt" enterkeyhint="search" autocomplete="off">
 </div>
 <div id="grid"></div>
-<div class="ft">来自 Musinsa 和 Lewkin 的订单 · 共 <span id="total"></span> 件衣服、饰品和包包（已排除退货、取消和美妆）<br>点卡片可打开商品页（仅 Musinsa）</div>
+<div class="ft"> From Musinsa and Lewkin orders  ·  <span id="total"></span>  garments, accessories, and bags (returns, cancellations, and beauty items excluded)<br> Tap a card to open the product page (Musinsa only)</div>
 </section>
 </div><script>
 '''+data+'''</script><script>
 '''+JS+'''</script>'''+AUTOUPD.replace('__PV__',PAGEV)
-assert 'Hip-hop：宽松上衣 + 裤子' in HTML, 'hip-hop loose-top rule text missing'
+assert ' Hip-hop: loose top + pants' in HTML, 'hip-hop loose-top rule text missing'
 assert 'https://yidan-outfit-feedback.vercel.app/api/click' in HTML and 'var PV0="'+PAGEV+'"' in HTML and 'var PV="'+PAGEV+'"' in HTML
 # PRIVACY GUARD: photo-entered items (P-*, status 'owned', thumbnails in photo_items/) must never reach the public page
 import re as _re, json as _jj
@@ -50,10 +50,10 @@ if PREVIEW:
     os.makedirs(OUTD,exist_ok=True)
     open(os.path.join(OUTD,'index.html'),'w',encoding='utf-8').write(HTML)
     open(os.path.join(OUTD,'version.json'),'w',encoding='utf-8').write(json.dumps({'v':PAGEV})+'\n')
-    print('PREVIEW',OUTD,len(HTML)/1e6,'MB','PV',PAGEV,'本期 %d 件单品，%s'%(CNT,'有重复' if CDUP else '无重复'))
+    print('PREVIEW',OUTD,len(HTML)/1e6,'MB','PV',PAGEV,' This edition %d  items, %s'%(CNT,' has duplicates' if CDUP else ' no duplicates'))
     raise SystemExit(0)
-open(W+'一丹的粉粉衣橱.html','w',encoding='utf-8').write(HTML)
+open(W+' yidans-pink-wardrobe.html','w',encoding='utf-8').write(HTML)
 # auto-update marker: page polls version.json and reloads when it differs from the baked PV
 open(W+'version.json','w',encoding='utf-8').write(json.dumps({'v':PAGEV})+'\n')
 open('/tmp/page_js.js','w',encoding='utf-8').write(data+JS)
-print(len(HTML)/1e6,'MB','本期 %d 件单品，%s'%(CNT,'有重复' if CDUP else '无重复'))
+print(len(HTML)/1e6,'MB',' This edition %d  items, %s'%(CNT,' has duplicates' if CDUP else ' no duplicates'))

@@ -15,14 +15,14 @@ u='https://api.open-meteo.com/v1/forecast?latitude=47.58&longitude=-122.334&hour
 h=json.load(urllib.request.urlopen(u))['hourly']
 idx=[i for i,t in enumerate(h['time']) if 18<=int(t[11:13])<=21]
 T=[h['temperature_2m'][i] for i in idx];P=[h['precipitation_probability'][i] for i in idx]
-wx={'temp_f_min':round(min(T)),'temp_f_max':round(max(T)),'rain_chance_pct':max(P),'hours':'6–9 PM（含排队/散场）',
-    'source':'Open-Meteo hourly forecast (Showbox SoDo 47.58,-122.334)，11 天后的预报，可信度较低，临近再看',
-    'summary':'%d–%d°F，降雨概率 %d%%'%(round(min(T)),round(max(T)),max(P))}
+wx={'temp_f_min':round(min(T)),'temp_f_max':round(max(T)),'rain_chance_pct':max(P),'hours':'6–9 PM(includes queue/after the show)',
+    'source':'Open-Meteo hourly forecast (Showbox SoDo 47.58,-122.334), 11 -day forecast,  can message degree relatively low, check again closer to the date see',
+    'summary':'%d–%d°F, chance of rain %d%%'%(round(min(T)),round(max(T)),max(P))}
 cid='cal-20261115-boynextdoor'
 ids=['M-0065','M-0012','M-0197','L-0078']
 out.append({'rec_id':'R-20261115-01','event_id':cid,'event_name':cal[cid]['name'],'date':'2026-11-15','weather':wx,
  'items':[{'id':i,'product_name':I[i]['product_name']} for i in ids],
- 'reason':'室内站票 K-pop 演唱会：白色长袖 + 深蓝点点宽松束脚裤，酷又好站一晚；棕色软靴站着舒服、防湿，白色波点蝴蝶结托包装应援物和手机。白 + 深蓝，棕色靴子点缀。场地按 radar：Showbox SoDo（1700 1st Ave S, Seattle）；日历没写地点，radar 写 7:30 开场，日历是 7:00，按 7:00 前到。',
+ 'reason':' indoor standing-room ticket K-pop concert: white long-sleeve + navy  tap  tap loose tapered pants, cool again comfortable enough to stand in all night; brown soft boots  stand  comfortable outfit, protect wet, white a polka-dot bow tote holds merch and a phone. white + navy, brown boots accent.  event  place  press radar: Showbox SoDo(1700 1st Ave S, Seattle); calendar not listed place, radar  write 7:30 opening, calendar  is  7:00,  press 7:00 until. ',
  'generated_at':now})
 # validate
 seen=set()

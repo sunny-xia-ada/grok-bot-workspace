@@ -10,12 +10,12 @@ if any(r.get('role')=='alternative' for r in cur):
 if not os.path.exists(F+'outfit_recs_pre_alts.json'): shutil.copy(F+'outfit_recs.json',F+'outfit_recs_pre_alts.json')
 draft=json.load(open(F+'outfit_recs_draft.json'))
 TITLE={
-'R-20261105-01-A1':'粉色珍珠带背心 + 灰色翅膀运动裤','R-20261105-01-A2':'白色网眼露肩短上衣 + 黑色宽松牛仔裤',
-'R-20261106-01-A1':'米色短针织 + 水洗蓝束脚裤','R-20261106-01-A2':'蓝色毛绒 V 领 + 白色宽松训练裤',
-'R-20261106-02-A1':'白色 Kitty oversize T + 灰色运动裤 + 粉色网眼外套','R-20261106-02-A2':'炭灰 oversize T + 炭灰口袋工装裤',
-'R-20261106-03-A1':'黑色星星短 T + 黑白条纹宽腿短裤','R-20261106-03-A2':'黑色波点短 T + 粉色宽松运动裤',
-'R-20261108-01-A1':'灰色露腰背心 + 白色数字宽松短裤','R-20261108-01-A2':'黑色网眼束腰 T + 浅蓝宽松牛仔裤',
-'R-20261115-01-A1':'粉色 88 网眼上衣 + 深蓝宽腿牛仔裤 + 白色开衫 + 天蓝条纹包','R-20261115-01-A2':'黑色毛领露肩上衣 + 炭灰裙裤 + 深灰皮质小包'}
+'R-20261105-01-A1':' pink pearl  bring tank + gray wings sweatpants','R-20261105-01-A2':' white mesh off-shoulder short top + black loose jeans',
+'R-20261106-01-A1':' beige short knit + washed-blue joggers','R-20261106-01-A2':' blue fleece V collar + white loose sweatpants',
+'R-20261106-02-A1':' white Kitty oversize T + gray sweatpants + pink mesh outerwear','R-20261106-02-A2':' charcoal oversize T + charcoal pockets cargo pants',
+'R-20261106-03-A1':' black star short T + black-and-white stripes wide-leg shorts','R-20261106-03-A2':' black wave tap  short T + pink loose sweatpants',
+'R-20261108-01-A1':' gray cropped tank + white digital loose shorts','R-20261108-01-A2':' black mesh cinched-waist T + light blue loose jeans',
+'R-20261115-01-A1':' pink 88 mesh top + navy wide-leg jeans + white cardigan + sky stripes bag','R-20261115-01-A2':' black fur collar off-shoulder top + charcoal skort + dark gray leather quality small  bag'}
 prim={r['rec_id'] for r in cur}
 out=[dict(r,role='primary') for r in cur]
 alts=[d for d in draft if d.get('role')=='alternative']

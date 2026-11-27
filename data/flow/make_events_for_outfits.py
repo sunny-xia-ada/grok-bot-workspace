@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build events_for_outfits.json from the radar index.html DATA block.
 Usage: python3 make_events_for_outfits.py [index.html] [--confirm id1,id2]
-Keeps ids stable (= radar DATA id). Includes 首选/推荐, non-clash items within
+Keeps ids stable (= radar DATA id). Includes Top pick/Recommended, non-clash items within
 first window date + 10 days. status=confirmed if booked or listed in confirmed.txt."""
 import json, re, sys, os, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,24 +32,24 @@ def parse_times(t):
     return out
 def iso(d, hm): return dt.datetime(d.year, d.month, d.day, *hm).isoformat() + '-08:00'
 OUTDOOR = {'sjg', 'sauna', 'lanterns'}
-SCENE = {'AI 活动': '社交/科技 meetup', 'K-pop 演唱会': '演出（演唱会）', '当季活动': '当季活动'}
-SCENE_ID = {'sam-dia': '展览/节庆', 'sjg': '户外园林', 'morgue': '鬼屋', 'diwali': '节庆/市集', 'sauna': '户外/桑拿节',
-            'lanterns': '户外灯会', 'chanoyu': '文化演示（茶道）', 'ai4life': '线上 meetup', 'devfest': '科技大会'}
-DRESS = {'sauna': '官网要求带泳衣、毛巾、浴袍、方便脱的鞋和水瓶',
-         'bnd': '站席演唱会，适合舒服能站久的鞋；21+ 才能喝酒'}
+SCENE = {' AI event': ' social/tech meetup', ' K-pop concert': ' performance(concert)', ' Seasonal event': ' Seasonal event'}
+SCENE_ID = {'sam-dia': ' exhibit  exhibition/festival  celebration', 'sjg': ' outdoor garden  forest', 'morgue': ' haunted house', 'diwali': ' festival  celebration/market', 'sauna': ' outdoor/sauna take  festival',
+            'lanterns': ' outdoor lantern festival', 'chanoyu': ' culture perform  show (tea ceremony)', 'ai4life': ' online meetup', 'devfest': ' tech large  will'}
+DRESS = {'sauna': ' official site  need request bring swim top,  fleece scarf, bathrobe, easy-off shoes and a water bottle',
+         'bnd': ' standing room concert, good for comfortable outfit  can  stand long  shoes; 21+ you have to be this age to drink'}
 def dance_type(d):
     s = (d['level'] + ' ' + d['title']).lower()
     for k, v in [('jazz funk', 'Jazz Funk'), ('jazzfunk', 'Jazz Funk'), ('heels', 'Heels'), ('hiphop', 'Hip-hop'), ('hip-hop', 'Hip-hop'),
-                 ('kpop', 'K-pop'), ('k-pop', 'K-pop'), ('vogue', 'Vogue'), ('jazz', 'Jazz'), ('choreograph', '编舞（风格未注明）')]:
-        if k in s: return v + ' 舞蹈课'
-    return '舞蹈课'
-PLACEHOLDER_PLACE = re.compile(r'地点未注明|地点待定|地点未公布|^\s*(?:未注明|待定|tbd|n/a|unknown)\s*$', re.I)
+                 ('kpop', 'K-pop'), ('k-pop', 'K-pop'), ('vogue', 'Vogue'), ('jazz', 'Jazz'), ('choreograph', ' choreography(style not listed)')]:
+        if k in s: return v + ' Dance class'
+    return ' Dance class'
+PLACEHOLDER_PLACE = re.compile(r'地点未注明|地点待定|地点未公布|^\s*(?:not listed|待定|tbd|n/a|unknown)\s*$', re.I)
 def missing_place(p):
     p = (p or '').strip()
     return (not p) or bool(PLACEHOLDER_PLACE.search(p))
 out = []
 for d in items:
-    if d['verdict'] not in ('首选', '推荐') or d.get('clash'): continue
+    if d['verdict'] not in (' Top pick', ' Recommended') or d.get('clash'): continue
     if d['days']: dates = [md(DATES[i]) for i in d['days']]
     else:
         m = re.match(r'(\d{1,2}/\d{1,2})', d.get('dateText') or '')
@@ -60,12 +60,12 @@ for d in items:
     ts = parse_times(d['time'])
     if d.get('start') and (not ts or ts[0] != tuple(map(int, d['start'].split(':')))):
         ts = [tuple(map(int, d['start'].split(':')))] + ts[1:]
-    online = d['id'] == 'ai4life' or '线上' in d['place']
+    online = d['id'] == 'ai4life' or ' online' in d['place']
     for x in dates:
         out.append({
             'id': d['id'] + ('' if len(dates) == 1 else '-' + x.strftime('%m%d')),
             'radar_id': d['id'],
-            'name': re.sub(r'（[^）]*）$', '', d['title']).strip(),
+            'name': re.sub(r'([^)]*)$', '', d['title']).strip(),
             'date': x.isoformat(),
             'start': iso(x, ts[0]) if ts else None,
             'end': iso(x, ts[1]) if len(ts) > 1 and ts[1] > ts[0] else None,
@@ -74,7 +74,7 @@ for d in items:
             'place': d['place'],
             'area': d.get('area'),
             'indoor_outdoor': 'online' if online else ('outdoor' if d['id'] in OUTDOOR else 'indoor'),
-            'scene': dance_type(d) if d['cat'] == '舞蹈课' else SCENE_ID.get(d['id'], SCENE.get(d['cat'], d['cat'])),
+            'scene': dance_type(d) if d['cat'] == ' Dance class' else SCENE_ID.get(d['id'], SCENE.get(d['cat'], d['cat'])),
             'category': d['cat'],
             'level': d.get('level'),
             'dress_code': DRESS.get(d['id']),
@@ -89,7 +89,7 @@ for d in items:
 # compatible times (overlap, or a 1.5h assumed end if one end is missing) and either a
 # distinctive name match or a distinctive venue token (street number / studio name, not
 # just the city). Each calendar event and each radar event matches at most once.
-# If the radar place is missing or a placeholder such as 「地点未注明」, copy the
+# If the radar place is missing or a placeholder such as "place not listed", copy the
 # matched calendar / manual_calendar place.
 cal_path = os.path.join(HERE, 'calendar_events.json')
 cal = json.load(open(cal_path, encoding='utf-8'))['events'] if os.path.exists(cal_path) else []
@@ -183,14 +183,14 @@ def fmt_cal_time_text(start, end):
     if start and end:
         return f'{fmt(start)}–{fmt(end)}'
     if start:
-        return f'{fmt(start)} 开始'
+        return f'{fmt(start)} start'
     return None
 
 def extract_url(notes):
     if not notes:
         return None
     m = re.search(r'https?://\S+', notes)
-    return m.group(0).rstrip(').,，。]') if m else None
+    return m.group(0).rstrip(').,, . ]') if m else None
 
 def guess_area(place):
     p = (place or '').lower()
@@ -217,7 +217,7 @@ for c in cal:
         continue
     oid = sid if sid not in existing_ids else c['id']
     existing_ids.add(oid)
-    scene = c.get('scene') or '活动'
+    scene = c.get('scene') or ' events'
     notes = c.get('notes') or ''
     out.append({
         'id': oid,
@@ -234,8 +234,8 @@ for c in cal:
         'category': scene,
         'level': None,
         'dress_code': None,
-        'vibe': notes or '日历里已确认会去的安排。',
-        'verdict': '首选',
+        'vibe': notes or ' on the calendar plans you have already confirmed. ',
+        'verdict': ' Top pick',
         'url': extract_url(notes),
         'status': 'confirmed',
         'calendar_id': c['id'],

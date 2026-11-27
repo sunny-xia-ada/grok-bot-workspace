@@ -4,7 +4,7 @@ export const CLOSET = ["A-0001","A-0002","A-0003","A-0004","A-0005","A-0006","A-
 export default {
  "R-20261127-02": {
   "event_id": "cal-20261127-lisa-viva-la-lisa",
-  "event_name": "LISA · VIVA LA LISA",
+  "event_name": "LISA  ·  VIVA LA LISA",
   "date": "2026-11-27",
   "items": "D-0005;M-0007;M-0197;L-0088",
   "role": "primary",
@@ -12,7 +12,7 @@ export default {
  },
  "R-20261127-02-A1": {
   "event_id": "cal-20261127-lisa-viva-la-lisa",
-  "event_name": "LISA · VIVA LA LISA",
+  "event_name": "LISA  ·  VIVA LA LISA",
   "date": "2026-11-27",
   "items": "C-0010",
   "role": "alternative",
@@ -20,7 +20,7 @@ export default {
  },
  "R-20261127-02-A2": {
   "event_id": "cal-20261127-lisa-viva-la-lisa",
-  "event_name": "LISA · VIVA LA LISA",
+  "event_name": "LISA  ·  VIVA LA LISA",
   "date": "2026-11-27",
   "items": "D-0012;T-0006",
   "role": "alternative",
@@ -28,7 +28,7 @@ export default {
  },
  "R-20261128-01": {
   "event_id": "cal-20261128-las-vegas-day-3",
-  "event_name": "拉斯维加斯旅行 · Day 3（Strip 白天逛街）",
+  "event_name": " Las Vegas trip  ·  Day 3(Strip daytime walking around)",
   "date": "2026-11-28",
   "items": "L-0063;L-0023",
   "role": "primary",
@@ -36,7 +36,7 @@ export default {
  },
  "R-20261128-01-A1": {
   "event_id": "cal-20261128-las-vegas-day-3",
-  "event_name": "拉斯维加斯旅行 · Day 3（Strip 白天逛街）",
+  "event_name": " Las Vegas trip  ·  Day 3(Strip daytime walking around)",
   "date": "2026-11-28",
   "items": "M-0198;L-0126",
   "role": "alternative",
@@ -44,7 +44,7 @@ export default {
  },
  "R-20261128-01-A2": {
   "event_id": "cal-20261128-las-vegas-day-3",
-  "event_name": "拉斯维加斯旅行 · Day 3（Strip 白天逛街）",
+  "event_name": " Las Vegas trip  ·  Day 3(Strip daytime walking around)",
   "date": "2026-11-28",
   "items": "M-0211;L-0065",
   "role": "alternative",

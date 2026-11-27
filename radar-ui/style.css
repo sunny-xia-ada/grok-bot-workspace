@@ -84,27 +84,27 @@ body #pushbar textarea{width:100%;height:70px;margin-top:8px;font-size:12px;bord
 .gh:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--deep);flex:none;box-shadow:0 0 0 3px var(--soft)}
 .card{scroll-margin-top:80px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:13px 15px 13px;margin-bottom:12px;cursor:pointer;box-shadow:0 10px 22px -18px var(--sh);transition:transform .15s,box-shadow .2s}
 .card:active{transform:scale(.992)}
-.card.v-首选{border-color:var(--deep);background:linear-gradient(180deg,var(--soft) 0,#fff 62px);box-shadow:0 14px 26px -16px var(--sh)}
-.card.v-低优先{background:rgba(255,255,255,.78);box-shadow:none}
-.card.v-低优先 .title{color:var(--muted);font-weight:800}
-.card.v-冲突{border-color:#F3D28B}
+.card.v-Top pick {border-color:var(--deep);background:linear-gradient(180deg,var(--soft) 0,#fff 62px);box-shadow:0 14px 26px -16px var(--sh)}
+.card.v-Low priority {background:rgba(255,255,255,.78);box-shadow:none}
+.card.v-Low priority .title{color:var(--muted);font-weight:800}
+.card.v-conflict {border-color:#F3D28B}
 .c1{display:flex;align-items:center;flex-wrap:wrap;gap:6px 7px;min-height:24px}
 .dt{font-size:12.5px;line-height:22px;font-weight:900;color:#fff;background:var(--deep);border-radius:999px;padding:0 11px}
-.v-低优先 .dt{background:#B8A9B2}
+.v-Low priority .dt{background:#B8A9B2}
 .tm{font-size:14px;line-height:22px;font-weight:800;color:var(--deep)}
-.v-低优先 .tm{color:var(--muted)}
+.v-Low priority .tm{color:var(--muted)}
 .tg2{font-size:12px;line-height:20px;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:0 9px}
 .st{font-size:12px;line-height:20px;font-weight:800;border-radius:999px;padding:0 9px}
 .st.ok{background:#DDF4E7;color:#23704A}.st.warn{background:#FFEFC7;color:#9A6400}
 .rt{margin-left:auto;display:flex;align-items:center;gap:6px}
 .rt svg{width:15px;height:14px;display:block}
 .badge{font-size:12.5px;line-height:21px;font-weight:800;padding:0 11px;border-radius:999px;flex:none;white-space:nowrap}
-.首选{background:var(--deep);color:#fff;box-shadow:0 5px 10px -6px var(--deep)}
-.推荐{background:var(--soft);color:var(--deep)}
-.低优先{background:#EEF0F2;color:#6B7280}
-.冲突{background:#FFEFC7;color:#9A6400}
+.Top pick {background:var(--deep);color:#fff;box-shadow:0 5px 10px -6px var(--deep)}
+.Recommended {background:var(--soft);color:var(--deep)}
+.Low priority {background:#EEF0F2;color:#6B7280}
+.conflict {background:#FFEFC7;color:#9A6400}
 .title{margin:8px 0 3px;font-size:16.5px;line-height:23px;font-weight:900;word-break:break-word}
-.v-首选 .title{font-size:17.5px;line-height:24px}
+.v-Top pick .title{font-size:17.5px;line-height:24px}
 .meta{font-size:13.5px;line-height:20px;color:var(--muted);font-weight:600;padding-right:22px}
 .meta i{font-style:normal;margin:0 5px;color:var(--line)}
 .chev{position:absolute;right:15px;bottom:15px;width:14px;height:14px;color:var(--deep);opacity:.7;transition:transform .2s}

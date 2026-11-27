@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Per-event candidate pools for the page's on-the-fly 「换一套」 shuffle (shared by build_types_cal.py and
+"""Per-event candidate pools for the page’s on-the-fly "Try another look" shuffle (shared by build_types_cal.py and
 /workspace/outfit-feedback/make_allowlist.py, so page and server agree).
-Pool(event) = shipped, not resale, NOT used in OTHER events' primary outfits, and passing that event type's rules.
+Pool(event) = shipped, not resale, NOT used in OTHER events' primary outfits, and passing that event type’s rules.
 Slots: t top, b bottom, o optional outer, g bag, s shoes.  Colors -> a family (see FAM) for the palette rule."""
 import json,csv,re
 W='/workspace/wardrobe/'; F='/workspace/data/flow/'
-FAM_ZH={'black':'黑','white':'白','gray':'灰','beige':'米','navy':'藏蓝','denim':'牛仔蓝','blue':'蓝','pink':'粉','green':'绿','brown':'棕','purple':'紫','red':'红'}
+FAM_ZH={'black':'black','white':'white','gray':'gray','beige':' beige','navy':' navy','denim':' denim blue','blue':'blue','pink':'pink','green':'green','brown':'brown','purple':' purple','red':' red'}
 NEUTRAL={'black','white','gray','beige','navy','denim'}
 def family(x):
     c=(x['color'] or '').strip().lower(); n=x['product_name'].lower()
@@ -27,7 +27,7 @@ def kind(x):
     if cat=='bag': return 'g'
     if cat=='shoes': return 's'
     if cat=='bottom': return 'b'
-    if party_dress(x): return 'd'   # 小礼服 / party mini dress or party set worn as ONE piece (replaces top+bottom)
+    if party_dress(x): return 'd'   # mini dress / party mini dress or party set worn as ONE piece (replaces top+bottom)
     return None
 LONG=re.compile(r'jeans|pants|\bpt\b|sweatpants|jogger|cargo|trousers|leggings|track|training')
 SHORTS=re.compile(r'shorts|short pants|jorts|skort|bloomer|bermuda')
@@ -39,8 +39,8 @@ def sub(x):
     if SHORTS.search(n): return 'shorts'
     if LONG.search(n): return 'long'
     return 'other'
-# Yidan 2026-11-16: 小礼服 (mini/party dresses, tagged 'PARTY DRESS' in notes) are concert / clubbing pieces.
-PARTY_RE=re.compile(r'party dress|小礼服')
+# Yidan 2026-11-16: mini dress (mini/party dresses, tagged 'PARTY DRESS' in notes) are concert / clubbing pieces.
+PARTY_RE=re.compile(r'party dress|mini dress')
 def party_dress(x): return x.get('category') in('dress','set') and bool(PARTY_RE.search((x.get('notes') or '').lower()))
 def fitted(x): return (x['notes'] or '').lower().startswith('fitted')
 def easy(x): return x['dance_tag']=='jazz' and x['category']=='top'
@@ -55,7 +55,7 @@ def tight_top(x):
 def loose_top(x):
     n=x['product_name'].lower(); notes=(x['notes'] or '').lower()
     if LOOSE_TOP.search(n): return True
-    # ignore classify.py's generic "Bulky/oversized" tag; only trust explicit fit notes
+    # ignore classify.py’s generic "Bulky/oversized" tag; only trust explicit fit notes
     notes=notes.replace('bulky/oversized','')
     return bool(LOOSE_TOP.search(notes))
 BADTOP_ONLINE=re.compile(r'tube|\bbra\b|bustier|corset|strapless')
@@ -66,8 +66,8 @@ ATHLETIC_NOTE=re.compile(r'\bleggings?\b|\(athletic\)|activewear|ski/snowboard')
 def athletic(x):
     n=x['product_name'].lower(); notes=(x['notes'] or '').lower()
     return bool(ATHLETIC.search(n) or re.search(r'snow\s?(pants|pullover)|track jacket',n) or ATHLETIC_NOTE.search(notes))
-# Yidan 2026-11-16: concerts by a FEMALE artist -> reference that artist's own stage styling (kpop_song_vibes.json `artist` entry);
-# concerts by a MALE artist (or boy group) -> she wears one of her 小礼服 (party dresses).  Lookup by event `artist` field or name.
+# Yidan 2026-11-16: concerts by a FEMALE artist -> reference that artist’s own stage styling (kpop_song_vibes.json `artist` entry);
+# concerts by a MALE artist (or boy group) -> she wears one of her mini dress (party dresses).  Lookup by event `artist` field or name.
 ARTIST_GENDER={'tyla':'female','lisa':'female','jisoo':'female','jennie':'female','rose':'female','rosé':'female','blackpink':'female','ive':'female',
   'aespa':'female','le sserafim':'female','newjeans':'female','twice':'female','illit':'female','babymonster':'female','kiss of life':'female','xg':'female',
   'katseye':'female','itzy':'female','nmixx':'female','rescene':'female','chaeryeong':'female','bestie':'female','say my name':'female','baby dont cry':'female',
@@ -106,8 +106,8 @@ RULES={
 'cal-20261127-lisa-viva-la-lisa':'concert',
 'cal-20261126-las-vegas-day-1':'social',
 'cal-20261128-las-vegas-day-3':'social',
-'cal-20261122-seoulful-seattle-vol-4':'social',  # SEOULFUL SEATTLE Vol.4 韩式市集, Factoria indoor mall
-# 'cal-20261204-ai4life-monthly-show-tell' removed 2026-11-24; skipped in daily_refresh.SKIP_EVENT_IDS (Yidan: 那个我先不去哈).
+'cal-20261122-seoulful-seattle-vol-4':'social',  # SEOULFUL SEATTLE Vol.4 Korean style market, Factoria indoor mall
+# 'cal-20261204-ai4life-monthly-show-tell' removed 2026-11-24; skipped in daily_refresh.SKIP_EVENT_IDS (Yidan: I’ll skip that one for now).
 }
 OPT={'powerjazz':dict(o=.2),'hiphop':dict(o=.25),'choreo':dict(o=.15),'kpop':dict(o=.15),'jazzfunk':dict(o=.15),'heels':dict(o=.15),'online':dict(),'social':dict(o=.3),'concert':dict(o=.6,g=.7,s=.85,d=.5),'club':dict(o=.6,g=.7,s=.85,d=.5)}
 def ok_top(rule,x):
@@ -131,23 +131,23 @@ def ok_bottom(rule,x):
     if rule=='online': return s in('long','legging') and tag!='heels'
     if rule=='social': return not athletic(x) and (s=='long' or (s=='skirt' and not re.search(r'see-through|sheer',n)))   # jeans / trousers / skirts; no leggings, sweats, shorts
     if rule in('concert','club'): return s in('long','shorts','skirt') and not athletic(x) and not re.search(r'micro|tutu',n)
-CZ={'black':'黑色','white':'白色','gray':'灰色','beige':'米色','navy':'藏蓝','blue':'蓝色','pink':'粉色','green':'绿色','brown':'棕色','purple':'紫色','red':'红色'}
+CZ={'black':' black','white':' white','gray':' gray','beige':' beige','navy':' navy','blue':' blue','pink':' pink','green':' green','brown':' brown','purple':' purple','red':' red'}
 def zh(x,fam):
-    n=x['product_name'].lower(); k=kind(x); crop='短款' if re.search(r'crop',n) else ''
+    n=x['product_name'].lower(); k=kind(x); crop=' short' if re.search(r'crop',n) else ''
     if k=='t':
-        t=('抹胸' if 'tube' in n else '挂脖上衣' if 'halter' in n else '背心' if re.search(r'tank|cami|sleeveless',n) else '长袖上衣' if 'long sleeve' in n else
-           '针织上衣' if re.search(r'knit|sweater',n) else 'T恤' if re.search(r'tee|t-shirt|jersey',n) else '上衣')
-        if t in('抹胸','挂脖上衣','长袖上衣'): crop=''
+        t=(' bustier' if 'tube' in n else ' halter top' if 'halter' in n else ' tank' if re.search(r'tank|cami|sleeveless',n) else ' long-sleeve top' if 'long sleeve' in n else
+           ' knit top' if re.search(r'knit|sweater',n) else 'T shirt' if re.search(r'tee|t-shirt|jersey',n) else ' top')
+        if t in(' bustier',' halter top',' long-sleeve top'): crop=''
         return CZ.get(fam,'')+crop+t
     if k=='b':
         sb=sub(x)
-        t=('牛仔裤' if 'jeans' in n else '牛仔短裤' if ('denim' in n or fam=='denim') and sb=='shorts' else '运动裤' if re.search(r'sweatpants|track|jogger|training',n) else '工装裤' if 'cargo' in n else
-           '裙裤' if 'skort' in n else '半身裙' if sb=='skirt' else 'leggings' if sb=='legging' else '短裤' if sb=='shorts' else '长裤')
-        return t if t in('牛仔裤','牛仔短裤') else CZ.get(fam,'牛仔' if fam=='denim' else '')+t
-    if k=='o': return CZ.get(fam,'')+('开衫' if re.search(r'cardigan|bolero',n) else '外套')
-    if k=='g': return CZ.get(fam,'')+('托特包' if 'tote' in n else '包')
-    if k=='s': return CZ.get(fam,'')+('靴子' if 'boot' in n else '鞋')
-    if k=='d': return CZ.get(fam,'')+('套装小礼服' if x['category']=='set' else '小礼服')
+        t=(' jeans' if 'jeans' in n else ' denim shorts' if ('denim' in n or fam=='denim') and sb=='shorts' else ' sweatpants' if re.search(r'sweatpants|track|jogger|training',n) else ' cargo pants' if 'cargo' in n else
+           ' skort' if 'skort' in n else ' skirt' if sb=='skirt' else 'leggings' if sb=='legging' else ' shorts' if sb=='shorts' else ' trousers')
+        return t if t in(' jeans',' denim shorts') else CZ.get(fam,' denim' if fam=='denim' else '')+t
+    if k=='o': return CZ.get(fam,'')+(' cardigan' if re.search(r'cardigan|bolero',n) else ' outerwear')
+    if k=='g': return CZ.get(fam,'')+(' tote' if 'tote' in n else 'bag')
+    if k=='s': return CZ.get(fam,'')+(' boots' if 'boot' in n else 'shoes')
+    if k=='d': return CZ.get(fam,'')+(' set mini dress' if x['category']=='set' else ' mini dress')
     return CZ.get(fam,'')
 def pal_ok(its):
     # its: [(kind,family)] - same rule as the page JS (shoes exempt): <=2 main colors (top+bottom), <=1 extra accent, <=3 total,
@@ -163,9 +163,9 @@ def _h(i):
     h=2166136261
     for ch in i: h^=ord(ch); h=(h*16777619)&0xffffffff
     return h
-STATEMENT=re.compile(r'sequin|glitter|sparkle|shimmer|metallic|hologram|holographic|satin|silk|patent|leather|rhinestone|crystal|velvet|mesh|lace|jewel|glossy|shine|embellish|corset|bustier|off-?shoulder|feather|chain|lamé|lame|iridescent|闪光|亮片|丝绒|缎')
+STATEMENT=re.compile(r'sequin|glitter|sparkle|shimmer|metallic|hologram|holographic|satin|silk|patent|leather|rhinestone|crystal|velvet|mesh|lace|jewel|glossy|shine|embellish|corset|bustier|off-?shoulder|feather|chain|lamé|lame|iridescent|sparkle light|sequins|silk  fleece|satin')
 def statement_score(x):
-    """Higher = flashier / more stage-ready. Used to bias concert and clubbing (蹦迪) picks."""
+    """Higher = flashier / more stage-ready. Used to bias concert and clubbing (club) picks."""
     n=(x.get('product_name') or '').lower(); notes=(x.get('notes') or '').lower()
     return len(STATEMENT.findall(n+' '+notes))
 
@@ -173,14 +173,14 @@ def infer_rule(name='', scene='', event_id=''):
     s=' '.join(x or '' for x in (name, scene, event_id)).lower()
     if re.search(r'jazz\s*funk|jazzfunk', s): return 'jazzfunk'
     if re.search(r'power\s*jazz|powerjazz', s): return 'powerjazz'
-    if re.search(r'choreo|choreography|编舞', s): return 'choreo'
+    if re.search(r'choreo|choreography|choreography', s): return 'choreo'
     if re.search(r'hip-?hop|old school hip', s): return 'hiphop'
-    if re.search(r'\bheels\b|高跟', s): return 'heels'
-    if re.search(r'蹦迪|夜店|clubbing|nightlife|\bclub\b', s): return 'club'
+    if re.search(r'\bheels\b|heels', s): return 'heels'
+    if re.search(r' club| night  shop|clubbing|nightlife|\bclub\b', s): return 'club'
     if re.search(r'concert|巡演|演唱会|showbox', s): return 'concert'
     if re.search(r'k-?pop|kpop', s): return 'kpop'
-    if re.search(r'生日|社交|birthday|party|聚会|派对|晚餐|晚饭|饭局|dinner|brunch|约会|date night|wedding|婚礼|smart casual|drinks|cocktail|gala', s): return 'social'
-    if re.search(r'其他活动', s): return 'online'
+    if re.search(r' birthday|social|birthday|party|gathering|party|dinner| evening meal|dinner|dinner|brunch| about  will|date night|wedding|wedding ceremony|smart casual|drinks|cocktail|gala', s): return 'social'
+    if re.search(r' other events', s): return 'online'
     if 'online' in s: return 'online'
     return None
 def rule_of(event_id, name='', scene=''):
@@ -222,7 +222,7 @@ def build(rec_primaries=None,inv=None,event_rules=None,event_artists=None):
                   'd':lambda:rule in('concert','club'),
                   'g':lambda:rule in('concert','club') and x['id'] in BAGS_OK,'s':lambda:rule in('concert','club') and x['id'] in SHOES_OK}[k]()
             if good: P[k].append(x['id']); items[x['id']]=(x,k,fam)
-        if mode=='male': P['t']=[]; P['b']=[]   # male artist -> 小礼服 only
+        if mode=='male': P['t']=[]; P['b']=[]   # male artist -> mini dress only
         for k in P:
             if len(P[k])>MAXSLOT: P[k]=sorted(sorted(P[k],key=_h)[:MAXSLOT])
         keep={i for k in P for i in P[k]}; items={i:v for i,v in items.items() if i in keep or i in used_elsewhere}
@@ -233,7 +233,7 @@ def build(rec_primaries=None,inv=None,event_rules=None,event_artists=None):
     return pools,items
 def export(pools,items):
     # -> (pool dict for the page, POOLS dict {event_id:{item_id:slot}} for the server allowlist)
-    SL={'t':'上衣','b':'下装','o':'外套','g':'包','s':'鞋','d':'小礼服'}
+    SL={'t':' top','b':' bottoms','o':' outerwear','g':'bag','s':'shoes','d':' mini dress'}
     db={}
     for i,(x,k,fam) in items.items():
         db[i]=dict(id=i,sl=SL[k],n=x['product_name'],c=x['color'],i=x['image_url'],u=x['product_url'] if x['store']=='Musinsa' else '',w=0,k=k,f=fam,z=zh(x,fam))

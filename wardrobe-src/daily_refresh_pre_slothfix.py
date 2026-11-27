@@ -50,7 +50,7 @@ STALE_HOURS = 24
 sys.path.insert(0, W)
 import pools as PL  # noqa: E402
 
-CONFIRMED_STATUSES = {'confirmed', 'going', '已确定', '已确定要去'}
+CONFIRMED_STATUSES = {'confirmed', 'going', ' confirmed', ' already confirmed you’re going'}
 NAME_ALIASES = (
     (re.compile(r'boynextdoor|boy next door|bnd', re.I), 'boynextdoor'),
     (re.compile(r'looks can kill|\bive\b', re.I), 'ive-looks-can-kill'),
@@ -63,14 +63,14 @@ NAME_ALIASES = (
 )
 
 GROUP_META = [
-    ('hiphop', 'Hip-hop 课', 'bunny_sleep', 0, 'Hip-hop：宽松上衣 + 裤子'),
-    ('jazzfunk', 'Jazz Funk 课', 'bunny_peek', 0, '韩系 Jazz Funk：贴身短上衣 + 宽松牛仔裤'),
-    ('kpop', 'K-pop 课', 'bunny_dance', 0, '宽松、酷、好活动'),
-    ('choreo', '编舞课', 'bunny_dance', 0, '编舞：单独一组，好活动'),
-    ('powerjazz', 'Power Jazz 课', 'bunny_peek', 0, 'Power Jazz 课'),
-    ('heels', 'Heels 课', 'bunny_peek', 0, 'Heels：贴身 / 连体衣感上衣 + 短裙或短裤'),
-    ('concert', '演唱会', 'bunny_umbrella', 1, '室内站票：好站一晚，来回路上注意防雨'),
-    ('online', '其他活动', 'bear_laptop', 0, '舒适、场合合适'),
+    ('hiphop', ' Hip-hop class', 'bunny_sleep', 0, ' Hip-hop: loose top + pants'),
+    ('jazzfunk', ' Jazz Funk class', 'bunny_peek', 0, ' Korean Jazz Funk: fitted short top + loose jeans'),
+    ('kpop', ' K-pop class', 'bunny_dance', 0, ' loose, cool, and easy to move in'),
+    ('choreo', ' Choreography class', 'bunny_dance', 0, ' choreography: its own group,  good events'),
+    ('powerjazz', ' Power Jazz class', 'bunny_peek', 0, ' Power Jazz class'),
+    ('heels', ' Heels class', 'bunny_peek', 0, 'Heels: fitted / romper  feel top + mini skirt or shorts'),
+    ('concert', ' concert', 'bunny_umbrella', 1, ' indoor standing-room ticket: comfortable enough to stand in all night, watch for rain on the way there and back'),
+    ('online', ' other events', 'bear_laptop', 0, ' comfortable, occasion suitable'),
 ]
 CLASS_RULES = {'hiphop', 'jazzfunk', 'kpop', 'choreo', 'powerjazz', 'heels', 'online'}
 
@@ -137,11 +137,11 @@ def alias(name, ev_id=''):
 def place_short(place):
     p = place or ''
     if re.search(r"Tina|156th", p, re.I):
-        return "Tina's Dance Studios · 655 156th Ave SE, Bellevue"
+        return "Tina’s Dance Studios  ·  655 156th Ave SE, Bellevue"
     if re.search(r'Coffee Dance|Northup', p, re.I):
-        return 'Coffee Dance · 12021 Northup Way suite 202, Bellevue'
+        return 'Coffee Dance  ·  12021 Northup Way suite 202, Bellevue'
     if re.search(r'Showbox|SoDo|1st Ave', p, re.I):
-        return 'Showbox SoDo · 1700 1st Ave S, Seattle'
+        return 'Showbox SoDo  ·  1700 1st Ave S, Seattle'
     return p
 
 
@@ -257,33 +257,33 @@ def fmt_hours(start, end):
     return a or b or ''
 
 
-def rain_sentence(pct, when='今晚'):
+def rain_sentence(pct, when=' Tonight'):
     if pct is None:
         return ''
     if pct >= 70:
-        return f'{when}雨很大（降雨约 {pct}%），衣橱没有防雨外套，请自带伞或雨衣。'
+        return f'{when} heavy rain(rainfall about  {pct}%), wardrobe no rain protection outerwear, please bring an umbrella or raincoat. '
     if pct >= 40:
-        return f'{when}降雨约 {pct}%，衣橱没有防雨外套，来回请自带伞或雨衣。'
+        return f'{when} rainfall about  {pct}%, wardrobe no rain protection outerwear, please bring an umbrella for the trip or raincoat. '
     if pct >= 20:
-        return f'{when}有一些降雨可能（约 {pct}%），建议带伞。'
+        return f'{when} some chance of rain( about  {pct}%), an umbrella is recommended. '
     return ''
 
 
 RAIN_BIT = re.compile(
-    r'(?:今晚|当天|散场)[^。]{0,40}(?:降雨|下雨|雨很大)[^。]*。|'
-    r'(?:来回|散场)?请自带伞或雨衣。|'
-    r'建议带伞。|'
-    r'下雨。'
+    r'(?:Tonight|that day|after the show)[^. ]{0,40}(?:rainfall|below rain|heavy rain)[^. ]*. |'
+    r'(?:round trip|after the show)?please bring an umbrella or raincoat. |'
+    r' an umbrella is recommended. |'
+    r' below rain. '
 )
 
 
-def refresh_reason_weather(reason, pct, when='今晚'):
-    base = RAIN_BIT.sub('', reason or '').rstrip('。').rstrip()
+def refresh_reason_weather(reason, pct, when=' Tonight'):
+    base = RAIN_BIT.sub('', reason or '').rstrip('. ').rstrip()
     extra = rain_sentence(pct, when)
     if not extra:
-        return (base + '。') if base and not base.endswith('。') else base
+        return (base + '. ') if base and not base.endswith('. ') else base
     if base:
-        return base + '。' + extra
+        return base + '. ' + extra
     return extra
 
 
@@ -331,8 +331,8 @@ def wx_window(hourly, start_iso, end_iso, pad_hours=0):
         return None
     tmin, tmax = round(min(temps)), round(max(temps))
     rp = int(max(rains))
-    summary = (f'{tmin}°F，降雨概率 {rp}%' if tmin == tmax
-               else f'{tmin}–{tmax}°F，降雨概率 {rp}%')
+    summary = (f'{tmin}°F, chance of rain {rp}%' if tmin == tmax
+               else f'{tmin}–{tmax}°F, chance of rain {rp}%')
     return dict(temp_f_min=tmin, temp_f_max=tmax, rain_chance_pct=rp, summary=summary)
 
 
@@ -343,20 +343,20 @@ def wmo_text(code, mm, pmax):
     if pmax is None:
         pmax = 0
     if mm >= 10 or (code and code >= 63 and mm >= 5):
-        return '中雨' + ('，较湿的一天' if mm >= 10 else '')
+        return ' moderate rain' + (', a fairly wet day' if mm >= 10 else '')
     if mm >= 2 or (pmax >= 50 and mm >= 0.5) or (code and 50 <= (code or 0) <= 62):
-        return '小雨'
+        return ' light rain'
     if pmax >= 40 or (code and 50 <= (code or 0) < 60):
-        return '可能小雨'
+        return ' light rain possible'
     if code in (0, 1):
-        return '晴，干燥'
+        return ' sunny, dry'
     if code in (2, 3):
-        return '多云，干燥' if mm < 0.2 else '多云'
-    return '多云'
+        return ' cloudy, dry' if mm < 0.2 else ' cloudy'
+    return ' cloudy'
 
 
 def build_wxsum(daily_c, today, last_date):
-    WK = '一二三四五六日'
+    WK = ' one  two  three  four  five  six  '
     out = []
     times = daily_c['time']
     for i, ds in enumerate(times):
@@ -371,33 +371,33 @@ def build_wxsum(daily_c, today, last_date):
         t = wmo_text(wc, mm, pmax)
         if mm and mm == max(daily_c['precipitation_sum'][j] for j, ds2 in enumerate(times)
                             if today <= ds2 <= last_date) and mm >= 8:
-            if '最湿' not in t:
-                t = t.replace('，较湿的一天', '') + '，最湿的一天'
-        out.append(dict(d=f'{d.month}/{d.day}', w='周' + WK[d.weekday()],
+            if ' wettest' not in t:
+                t = t.replace(', a fairly wet day', '') + ', wettest day'
+        out.append(dict(d=f'{d.month}/{d.day}', w='week' + WK[d.weekday()],
                         lo=lo, hi=hi, t=t, mm=mm))
     return out
 
 
 def wx_intro(summ, fetched):
     if not summ:
-        return '暂无新的预报。', f'Open-Meteo，{fetched} 取报。', None
+        return ' no new forecast yet. ', f'Open-Meteo, {fetched} fetch the report. ', None
     lo = min(s['lo'] for s in summ)
     hi = max(s['hi'] for s in summ)
     first, last = summ[0], summ[-1]
     wet = [s for s in summ if (s.get('mm') or 0) >= 1]
-    parts = [f"{first['d']}–{last['d']} 约 {lo}–{hi}°C。"]
+    parts = [f"{first['d']}–{last['d']}  about  {lo}–{hi}°C. "]
     if wet:
-        wet_s = '、'.join(s['d'] for s in wet)
+        wet_s = ', '.join(s['d'] for s in wet)
         worst = max(wet, key=lambda s: s.get('mm') or 0)
-        extra = f"{wet_s} 有雨"
+        extra = f"{wet_s} rain"
         if (worst.get('mm') or 0) >= 8:
-            extra += f"（{worst['d']} 最湿，约 {worst['mm']:.0f} mm）"
-        extra += '，出门请带伞。'
+            extra += f"({worst['d']} wettest,  about  {worst['mm']:.0f} mm)"
+        extra += ', please bring an umbrella when you go out. '
         parts.append(extra)
     else:
-        parts.append('基本干燥。')
+        parts.append(' mostly dry. ')
     intro = ''.join(parts)
-    src = f"{first['d']}–{last['d']} 为 {fetched} 取的 Open-Meteo 预报（Bellevue / Showbox SoDo），临近如有变化再看。"
+    src = f"{first['d']}–{last['d']}  for {fetched} taken Open-Meteo forecast(Bellevue / Showbox SoDo), check again closer to the date if anything changes see. "
     return intro, src, None
 
 
@@ -418,15 +418,15 @@ def transition_notes(events):
         a_end = parse_iso(a.get('end'))
         end_hm = a_end.strftime('%-I:%M').replace(' 0', ' ') if a_end else ''
         if same and gap <= 20:
-            notes[a['id']].append(f'下课 {end_hm} 同一间教室紧接 {b["name"]}，换上衣和裤子即可。')
-            notes[b['id']].append(f'紧接前面的 {a["name"]}，同一间教室，课间快速换上衣和裤子。')
+            notes[a['id']].append(f' below class {end_hm} the same classroom right after {b["name"]},  swap top  and  pants and you’re done. ')
+            notes[b['id']].append(f' right after the previous {a["name"]}, the same classroom, a quick change between classes top  and  pants. ')
         else:
-            notes[a['id']].append(f'结束后要赶去 {pb} 的 {b["name"]}，请预留路上时间。')
-            notes[b['id']].append(f'上一场 {a["name"]} 结束后赶来；上一套可放车上换。')
+            notes[a['id']].append(f' end then you have to rush to {pb}   {b["name"]}, please leave time for travel time. ')
+            notes[b['id']].append(f' the previous event {a["name"]} end come later; the previous look can be left in the car to change. ')
             if 'Showbox' in pb or 'concert' in (b.get('rule') or ''):
                 notes[a['id']][-1] = (
-                    f'课 {end_hm} 结束，随后要赶到 {pb} 看 {b["name"]}，'
-                    'Bellevue 到 SoDo 大约 25–40 分钟，请下课马上出发；演唱会那套可放车上换。'
+                    f' class {end_hm} end, then you have to rush to {pb} see {b["name"]}, '
+                    'Bellevue  to SoDo  large about  25–40  minutes,  please below leave right after class; concert that look can be left in the car to change. '
                 )
     return notes
 
@@ -539,7 +539,7 @@ def title_and_palette(items):
             seen.append(f)
             pal.append(PL.FAM_ZH.get(f, f))
     if len(pal) >= 3:
-        pal_s = ' + '.join(pal[:2]) + '（' + '、'.join(pal[2:]) + '）'
+        pal_s = ' + '.join(pal[:2]) + '(' + ', '.join(pal[2:]) + ')'
     else:
         pal_s = ' + '.join(pal)
     return ' + '.join(bits), pal_s
@@ -548,22 +548,22 @@ def title_and_palette(items):
 def reason_for(ev, items, title):
     rule = ev['rule']
     lead = {
-        'hiphop': 'Hip-hop：宽松上衣 + 裤子。',
-        'jazzfunk': 'Jazz Funk 规矩：贴身短上衣 + 宽松牛仔裤。',
-        'kpop': 'K-pop：宽松、酷、好活动。',
-        'choreo': '编舞：好活动，单独一组。',
-        'powerjazz': 'Power Jazz 课。',
-        'heels': 'Heels：贴身、线条感，上衣 + 短裙或短裤。',
-        'concert': '室内站票，好站一晚。',
+        'hiphop': ' Hip-hop: loose top + pants. ',
+        'jazzfunk': 'Jazz Funk polished: fitted short top + loose jeans. ',
+        'kpop': 'K-pop: loose, cool, and easy to move in. ',
+        'choreo': ' choreography:  good events, its own group. ',
+        'powerjazz': ' Power Jazz class. ',
+        'heels': 'Heels: fitted, clean lines, top + mini skirt or shorts. ',
+        'concert': ' indoor standing-room ticket, comfortable enough to stand in all night. ',
         'online': '',
     }.get(rule, '')
-    bits = [lead + title + '。' if lead else title + '。']
+    bits = [lead + title + '. ' if lead else title + '. ']
     bits.extend(ev.get('transition_notes') or [])
-    when = '当天' if rule == 'concert' or ev.get('date') else '今晚'
+    when = ' that day' if rule == 'concert' or ev.get('date') else ' Tonight'
     bits.append(rain_sentence((ev.get('weather') or {}).get('rain_chance_pct'), when))
     if rule == 'concert':
-        bits.append('衣橱里没有防雨外套，Rusk 靴子不防水，下雨请自带伞或雨衣。')
-    return re.sub(r'。+', '。', ''.join(x for x in bits if x)).strip()
+        bits.append(' in the wardrobe no rain protection outerwear, Rusk the boots are not waterproof, below please bring an umbrella if it rains or raincoat. ')
+    return re.sub(r'. +', '. ', ''.join(x for x in bits if x)).strip()
 
 
 def archive_rec(r, when):
@@ -683,15 +683,15 @@ def missing_list(events, rainiest):
     n_class = sum(1 for e in events if e.get('rule') in CLASS_RULES and e.get('rule') != 'online')
     rows = []
     if n_class:
-        rows.append(["干净的室内舞蹈鞋",
-                     f"鞋子只有靴子、玛丽珍和拖鞋，都不适合进教室；这期 {n_class} 节舞蹈课目前只能光脚或穿袜上课。"])
+        rows.append([" Clean indoor dance shoes",
+                     f" the only shoes are boots, Mary Janes, and slippers, none of which work in the studio; this issue {n_class} festival Dance class for now you can only take class barefoot or in socks. "])
     rain_ev = [e for e in events if (e.get('weather') or {}).get('rain_chance_pct', 0) >= 40]
     if rain_ev or (rainiest and rainiest.get('mm', 0) >= 2):
-        days = '、'.join(sorted({dt.date.fromisoformat(e['date']).strftime('%-m/%-d') for e in rain_ev})) or '这几日'
-        rows.append(["防雨外套 / 雨具",
-                     f"{days} 可能下雨，衣橱里没有防雨外套，也没有雨伞。去课和演出请自带雨具。Rusk 靴子不防水。"])
+        days = ', '.join(sorted({dt.date.fromisoformat(e['date']).strftime('%-m/%-d') for e in rain_ev})) or ' these few days'
+        rows.append([" Rain jacket / rain gear",
+                     f"{days} may below rain, in the wardrobe no rain protection outerwear, also no rain umbrella. please bring rain gear to class and shows. Rusk the boots are not waterproof. "])
     if any(e.get('rule') == 'concert' for e in events):
-        rows.append(["可站一整晚的运动鞋", "演唱会站席需要，目前只能用棕色软靴凑合。"])
+        rows.append([" Sneakers comfortable enough to stand in all night", " concert standing-room needs, currently can only use brown soft boots will do in a pinch. "])
     return rows
 
 
@@ -704,18 +704,18 @@ def build_group_notes(events):
         bits = []
         for e in byg['hiphop']:
             bits.extend(e.get('transition_notes') or [])
-        notes['hiphop'] = ' '.join(bits) or 'Hip-hop：宽松上衣 + 裤子，不要紧身上衣。'
+        notes['hiphop'] = ' '.join(bits) or ' Hip-hop: loose top + pants, don’t fitted top. '
     if 'jazzfunk' in byg:
-        notes['jazzfunk'] = 'Jazz Funk 规矩：贴身短上衣 + 宽松牛仔裤。'
+        notes['jazzfunk'] = 'Jazz Funk polished: fitted short top + loose jeans. '
     if 'kpop' in byg:
         bits = []
         for e in byg['kpop']:
             bits.extend(e.get('transition_notes') or [])
-        notes['kpop'] = ' '.join(bits) or '宽松、酷、好活动。'
+        notes['kpop'] = ' '.join(bits) or ' loose, cool, and easy to move in. '
     if 'concert' in byg:
-        notes['concert'] = '没有防雨外套，下雨请自带伞或雨衣。'
+        notes['concert'] = ' no rain protection outerwear, below please bring an umbrella if it rains or raincoat. '
     if 'choreo' in byg:
-        notes['choreo'] = '编舞单独一组，不和 K-pop 混在一起。'
+        notes['choreo'] = ' choreography its own group, doesn’t conflict with K-pop mix at  one on. '
     return notes
 
 
@@ -808,12 +808,12 @@ def run(argv=None):
         w = wx_window(loc['hourly'], ev.get('start'), ev.get('end'), pad_hours=pad)
         if not w:
             issues.append(f"no hourly weather for {ev.get('id')}")
-            w = dict(temp_f_min=None, temp_f_max=None, rain_chance_pct=None, summary='预报暂缺')
+            w = dict(temp_f_min=None, temp_f_max=None, rain_chance_pct=None, summary=' forecast not available yet')
         w['hours'] = fmt_hours(ev.get('start'), ev.get('end'))
         if ev['group'] == 'concert' and ev.get('start'):
-            # keep the familiar “含排队/散场” hint when we padded
-            w['hours'] = (w['hours'] + '（含排队/散场）') if '排队' not in (w['hours'] or '') else w['hours']
-        w['source'] = f'Open-Meteo hourly forecast ({src_label})，{fetched} 取报'
+            # keep the familiar "includes queue/after the show" hint when we padded
+            w['hours'] = (w['hours'] + '(includes queue/after the show)') if ' queue' not in (w['hours'] or '') else w['hours']
+        w['source'] = f'Open-Meteo hourly forecast ({src_label}), {fetched} fetch the report'
         ev['weather'] = w
 
     trans = transition_notes(upcoming)
@@ -900,7 +900,7 @@ def run(argv=None):
             for it in r['items']:
                 if it['id'] in inv:
                     it['product_name'] = inv[it['id']]['product_name']
-            when_word = '当天' if ev['group'] == 'concert' else '今晚'
+            when_word = ' that day' if ev['group'] == 'concert' else ' Tonight'
             r['reason'] = refresh_reason_weather(r.get('reason', ''), ev['weather'].get('rain_chance_pct'), when_word)
             kept.append(r)
             used_ids.update(i['id'] for i in r['items'])
@@ -936,7 +936,7 @@ def run(argv=None):
             bundle_items.append(picked)
             used_ids.update(x['id'] for x in picked)
         if len(bundle_items) < 3:
-            # don't leave a partial event on the page
+            # don’t leave a partial event on the page
             for picked in bundle_items:
                 used_ids -= {x['id'] for x in picked}
             continue

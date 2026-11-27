@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Create NEW wardrobe inventory items from Yidan's photos (things not in the order-email inventory: clothes, bottoms/skirts,
-shoes, accessories).  Items get id P-NNNN, store='自有/照片录入', status='owned'.
+"""Create NEW wardrobe inventory items from Yidan’s photos (things not in the order-email inventory: clothes, bottoms/skirts,
+shoes, accessories).  Items get id P-NNNN, store=' its own/photo intake', status='owned'.
 
 PRIVACY: photo-entered items are recorded locally ONLY.  They are never shown on the public GitHub Pages page and never used in
 shuffle pools / allowlists, because every consumer filters status=='shipped' and the page build asserts that no P- id and no
@@ -135,7 +135,7 @@ def main():
         except Exception as e: die('cannot read/crop photo: %s' % e)
         today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-8))).strftime('%Y-%m-%d')
         row = {k: '' for k in inv[0].keys()}
-        row.update(id=pid, store='自有/照片录入', order_date=today, product_name=A.name, brand=A.brand, category=cat, color=A.color, size=A.size or 'NONE', qty=1,
+        row.update(id=pid, store=' its own/photo intake', order_date=today, product_name=A.name, brand=A.brand, category=cat, color=A.color, size=A.size or 'NONE', qty=1,
                    price='', currency='', status='owned', season=A.season or 'n/a', dance_tag=A.dance_tag, image_url='', product_url='',
                    notes=(A.notes + ' | ' if A.notes else '') + 'from photo %s photo_sha1=%s' % (os.path.basename(A.photo), sha),
                    last_recommended='', last_worn=A.last_worn, source_photo='photo_items/%s.jpg' % pid, subcategory=sub)

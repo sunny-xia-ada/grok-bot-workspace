@@ -27,10 +27,10 @@ button,input,select{font-family:inherit;color:inherit}
 .col{position:relative;height:calc(13*19px);margin:0 1px;background-image:repeating-linear-gradient(180deg,var(--ln) 0 1px,transparent 1px calc(3*19px));background-color:rgba(44,58,50,.025)}
 .col.we{background-color:rgba(160,104,79,.06)}
 .blk{position:absolute;display:block;border-radius:5px;background:var(--c);cursor:pointer;transition:opacity .2s,transform .15s}
-.blk.b-首选{box-shadow:0 0 0 1.5px var(--sheet),0 0 0 3px var(--c);z-index:2}
-.blk.b-推荐{opacity:.62}
-.blk.b-低优先{background:transparent;border:1.5px solid var(--c);opacity:.7}
-.blk.b-冲突{background:repeating-linear-gradient(135deg,var(--c) 0 4px,#fff 4px 7px)}
+.blk.b-Top pick {box-shadow:0 0 0 1.5px var(--sheet),0 0 0 3px var(--c);z-index:2}
+.blk.b-Recommended {opacity:.62}
+.blk.b-Low priority {background:transparent;border:1.5px solid var(--c);opacity:.7}
+.blk.b-conflict {background:repeating-linear-gradient(135deg,var(--c) 0 4px,#fff 4px 7px)}
 .blk.off{opacity:.08!important;pointer-events:none;box-shadow:none}
 .blk:active{transform:scale(1.15)}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 4px 0;font-size:11.5px;font-weight:700;color:var(--mu)}
@@ -98,17 +98,17 @@ body #pushbar textarea{width:100%;height:70px;margin-top:8px;font-size:12px;bord
 .st{font-size:11.5px;line-height:18px;font-weight:800;border-radius:9px;padding:0 8px}
 .st.ok{background:#dfeee3;color:#2d6a45}.st.warn{background:#f6e6bf;color:#7a5612}
 .badge{font-size:11.5px;line-height:19px;font-weight:800;padding:0 9px;border-radius:10px;white-space:nowrap}
-.首选{background:var(--ink);color:var(--paper)}
-.推荐{background:var(--sage2);color:var(--ink)}
-.低优先{color:var(--mu);background:transparent;border:1.5px solid var(--ln);line-height:16px}
-.冲突{background:#f6e6bf;color:#7a5612}
+.Top pick {background:var(--ink);color:var(--paper)}
+.Recommended {background:var(--sage2);color:var(--ink)}
+.Low priority {color:var(--mu);background:transparent;border:1.5px solid var(--ln);line-height:16px}
+.conflict {background:#f6e6bf;color:#7a5612}
 .title{margin:3px 0 3px;font-size:16.5px;line-height:23px;font-weight:800;word-break:break-word}
 .meta{font-size:13.5px;line-height:20px;color:var(--mu);font-weight:600}.meta i{font-style:normal;margin:0 6px;opacity:.55}
 .chev{position:absolute;right:12px;bottom:12px;width:13px;height:13px;color:var(--mu);transition:transform .2s}
 .card.open .chev{transform:rotate(180deg)}
-.v-首选{border-color:var(--ink);border-width:2px;background:linear-gradient(90deg,var(--sage2) 0,var(--sheet) 70px);box-shadow:4px 5px 0 -1px var(--c)}
-.v-首选 .title{font-size:18px;line-height:25px}
-.v-低优先{background:transparent;box-shadow:none}.v-低优先 .title{color:var(--mu);font-weight:700}
+.v-Top pick {border-color:var(--ink);border-width:2px;background:linear-gradient(90deg,var(--sage2) 0,var(--sheet) 70px);box-shadow:4px 5px 0 -1px var(--c)}
+.v-Top pick .title{font-size:18px;line-height:25px}
+.v-Low priority {background:transparent;box-shadow:none}.v-Low priority .title{color:var(--mu);font-weight:700}
 .det{display:none;padding:2px 14px 14px 78px;cursor:auto}
 .card.open .det{display:block;animation:dn .22s ease-out}
 @keyframes dn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}

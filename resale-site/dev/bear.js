@@ -1,4 +1,4 @@
-/* ===== Yidan's own little bear (original art) ===== */
+/* ===== Yidan’s own little bear (original art) ===== */
 var Bear = (function () {
   function head(eyes, o) {
     o = o || {};

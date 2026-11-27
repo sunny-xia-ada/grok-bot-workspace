@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pull new 采纳/换一套 clicks from yidan-outfit-feedback (private Blob) into outfit_feedback.csv.
+"""Pull new Adopt/Try another look clicks from yidan-outfit-feedback (private Blob) into outfit_feedback.csv.
 Idempotent: dedupes by click_id, appends only unseen clicks, then marks them synced on the server.
 Keys are read from /workspace/outfit-feedback/.secret (never printed).
   sync_outfit_feedback.py                 pull + append + mark synced
@@ -11,7 +11,7 @@ Photo clicks (action=photo, from the 📷 button; rec_id '<primary>-P-<id>' or '
 match_status=pending, and a role=user_photo rec is appended to outfit_recs.json. Nothing is marked synced on the server unless every photo downloaded.
   sync_outfit_feedback.py --purge-server-photos   also delete the server-side copies of photos after a successful sync (default: keep as backup)
 Match them to wardrobe items with match_photo_outfits.py (pending / set).
-Shuffled outfits (rec_id '<primary>-S<n>-<hash>', made on the fly by 换一套) are also appended to outfit_recs.json
+Shuffled outfits (rec_id '<primary>-S<n>-<hash>', made on the fly by Try another look) are also appended to outfit_recs.json
 (role=shuffled, alt_of=<primary rec_id>, items, generated_at) so other bots can resolve them. Idempotent by rec_id.
 """
 import csv, fcntl, json, os, re, shutil, sys, tempfile, urllib.request, urllib.parse, urllib.error
@@ -61,7 +61,7 @@ def add_photo_recs(clicks_paths):
         recs.append({'rec_id': c['rec_id'], 'event_id': c.get('event_id', ''), 'event_name': c.get('event_name', ''), 'date': c['date'], 'role': 'user_photo',
                      'occasion': c.get('occasion', ''), 'note': c.get('note', ''), 'photo_paths': paths, 'click_id': c['click_id'], 'items': [], 'match_status': 'pending',
                      'outfit_rec_id': c.get('outfit_rec_id', ''), 'swapped_out': c.get('swapped_out', ''), 'swapped_in': c.get('swapped_in', ''),
-                     'reason': '她自己拍的当天穿搭照片（📷），待认出单品（match_photo_outfits.py）。', 'generated_at': c['timestamp_pt']}); added += 1
+                     'reason': ' she yourself shoot   that day outfit photos(📷), wait confirm  out item(match_photo_outfits.py). ', 'generated_at': c['timestamp_pt']}); added += 1
     if added: save_recs(recs)
     return added
 def read_rows():
@@ -101,7 +101,7 @@ def add_shuffled(found):
         if not p or any(i not in names for i in ids): print('WARN: cannot resolve shuffled rec', rid, '- skipped'); continue
         recs.append({'rec_id': rid, 'event_id': p['event_id'], 'event_name': p['event_name'], 'date': p['date'], 'role': 'shuffled', 'alt_of': base,
                      'weather': p.get('weather'), 'items': [{'id': i, 'product_name': names[i]} for i in ids],
-                     'reason': '页面「换一套」现场 shuffle 出的新搭配（按该活动类型规则从该活动的单品池里随机组合）。', 'generated_at': ts}); added += 1
+                     'reason': ' page  side"Try another look"in person shuffle  out   new look( press  should events type rules from  should events   item pool in random group together). ', 'generated_at': ts}); added += 1
     if added: save_recs(recs)
     return added
 def main():

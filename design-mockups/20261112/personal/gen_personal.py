@@ -1,11 +1,11 @@
 import json,os
 B='/workspace/design-mockups/20261112/'
 d=json.load(open(B+'data.json'));ill=json.load(open(B+'ill.json'))
-e=[x for x in d['events'] if x['n']=='示例活动'][0]
+e=[x for x in d['events'] if x['n']==' Sample event'][0]
 DATA=json.dumps({'n':e['n'],'d':e['d'],'w':e['w'],'t':e['t'],'wx':e.get('wx',''),'vs':[{'rec':v['rec'],'label':v['label'],'title':v['title'],'items':[{'sl':i['sl'],'n':i['n'],'i':i.get('i','')} for i in v['items']]} for v in e['vs']]},ensure_ascii=False)
 BUN=ill['bunny_peek'];BUND=ill['bunny_dance']
 FONTS='<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Caveat:wght@700&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">'
-HEAD='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>一丹的衣橱</title>'+FONTS
+HEAD='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title> Yidan’s Wardrobe </title>'+FONTS
 BASE='''*{box-sizing:border-box;margin:0;padding:0}html,body{background:#FFF8F0;color:#1A1418;font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}.hand{font-family:"ZCOOL KuaiLe","Caveat",cursive}
 .top{display:flex;align-items:center;gap:8px;padding:14px 18px 6px}.top img{width:30px}.top b{font:400 19px "ZCOOL KuaiLe";}.top small{margin-left:auto;font:700 12px "Noto Sans SC";color:#6B4A58}
@@ -45,13 +45,13 @@ body{background:#FFF8F0 repeating-linear-gradient(transparent 0 31px,#F6D9E4 31p
 .s-ok{width:92px;height:62px}.s-ok svg{position:absolute;inset:-6px -10px;width:calc(100% + 20px);height:calc(100% + 12px)}
 .s-ok.done{color:#B0125F}
 .s-cam{width:74px;height:74px;border-radius:18px;background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 5.5px #1A1418,0 8px 14px -6px rgba(26,20,24,.3);transform:rotate(7deg);font-size:24px}.s-cam span{font-size:13px}
-''','''<div class="page"><div class="top"><img src="'''+BUN+'''" alt=""><b>一丹的小日记</b><small>我的衣橱 ›</small></div>
-<div class="date">11/12 周四 · 晴转多云 54°F ✎</div><div class="ev"><span>示例活动</span><small>今晚 19:00 出发 ♡</small></div>
+''','''<div class="page"><div class="top"><img src="'''+BUN+'''" alt=""><b> Yidan’s Daily Note </b><small> My wardrobe ›</small></div>
+<div class="date">11/12 Thu  ·  sunny, then cloudy 54°F ✎</div><div class="ev"><span> Sample event </span><small> Leave at 7:00 PM tonight ♡</small></div>
 <div class="board" id="board"></div>
-<div class="acts"><button class="stk s-cam" id="cam">📷<span>拍一张</span></button><button class="stk s-swap" id="swap">换一套<small>↻</small></button><button class="stk s-ok" id="ok"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M12 30c2-18 70-26 80-8s-20 32-55 30S3 40 14 22" fill="none" stroke="#1A1418" stroke-width="2.4" stroke-linecap="round"/></svg>就它了 ✓</button></div></div>''',
+<div class="acts"><button class="stk s-cam" id="cam">📷<span> Take a photo </span></button><button class="stk s-swap" id="swap"> Try another look <small>↻</small></button><button class="stk s-ok" id="ok"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M12 30c2-18 70-26 80-8s-20 32-55 30S3 40 14 22" fill="none" stroke="#1A1418" stroke-width="2.4" stroke-linecap="round"/></svg> Choose this ✓</button></div></div>''',
 '''function draw(a){var v=V(),b=document.getElementById("board");var h="";v.items.slice(0,3).forEach(function(x,k){h+='<div class="pol p'+k+(a?' in':'')+'"><div class="ph"><img src="'+esc(x.i)+'" alt="'+esc(x.n)+'"></div><i>'+esc(x.sl)+(k===0?' ♡':k===1?' ☆':' ~')+'</i></div>';});
-h+='<div class="cap">今晚穿这套<br>去<b>示例活动</b> ♡</div>'+'''+json.dumps(DOODLE)+'''+'<div class="num">'+(vi+1)+'/'+D.vs.length+'</div>';b.innerHTML=h;if(a)requestAnimationFrame(function(){requestAnimationFrame(function(){b.querySelectorAll(".pol").forEach(function(p){p.classList.remove("in")})})});}
-draw();document.getElementById("swap").onclick=function(){vi=(vi+1)%D.vs.length;draw(1);};document.getElementById("ok").onclick=function(){this.classList.add("done");toast("记下啦：今晚就穿这套 ♡");};document.getElementById("cam").onclick=function(){toast("拍好发给兔兔看 📷");};''')
+h+='<div class="cap"> Wear this tonight <br> go <b> Sample event </b> ♡</div>'+'''+json.dumps(DOODLE)+'''+'<div class="num">'+(vi+1)+'/'+D.vs.length+'</div>';b.innerHTML=h;if(a)requestAnimationFrame(function(){requestAnimationFrame(function(){b.querySelectorAll(".pol").forEach(function(p){p.classList.remove("in")})})});}
+draw();document.getElementById("swap").onclick=function(){vi=(vi+1)%D.vs.length;draw(1);};document.getElementById("ok").onclick=function(){this.classList.add("done");toast(" note below !: Tonight Wear this ♡");};document.getElementById("cam").onclick=function(){toast(" shoot  good  send give bunny  bunny see 📷");};''')
 
 # ---------- 2 closet ----------
 HANGER='<svg class="hg" viewBox="0 0 80 40" width="80" height="40"><path d="M40 14c0-7 9-7 9-1 0 4-9 5-9 10L4 36h72L40 23" fill="none" stroke="#1A1418" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -82,14 +82,14 @@ page('closet','''
 .acts{display:flex;gap:10px;padding:18px 16px 0}
 .btn{height:56px;border-radius:18px;font:400 18px "ZCOOL KuaiLe";display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid #1A1418;background:#fff;transition:transform .12s}.btn:active{transform:translateY(2px)}
 .b-cam{width:62px;font-size:22px}.b-ok{flex:1}.b-ok.done{background:#FFD3E6}.b-swap{flex:1.4;background:#FF5BA8;color:#fff;box-shadow:0 4px 0 #1A1418;text-shadow:0 1px 0 #B0125F}
-''','''<div class="top"><img src="'''+BUN+'''" alt=""><b>一丹的小衣柜</b><small>全部衣服 ›</small></div>
-<div class="closet"><div class="crown">今天穿什么呢</div><div class="rail"></div><div class="rack" id="rack"></div>
-<div class="tag"><div><small>11/12 周四 · 19:00</small><b>示例活动</b><small>54°F 不太冷</small></div></div>
-<div class="shelf"><img class="bun" src="'''+BUND+'''" alt=""><div class="say">这一排给你挑好啦 ♡</div><div class="num" id="num"></div></div></div>
-<div class="acts"><button class="btn b-cam" id="cam">📷</button><button class="btn b-ok" id="ok">♡ 就穿这套</button><button class="btn b-swap" id="swap">换一套 ↻</button></div>''',
-'''var HG='''+json.dumps(HANGER)+''';function draw(){var v=V(),r=document.getElementById("rack");r.innerHTML=v.items.slice(0,3).map(function(x){return'<div class="hang">'+HG+'<div class="ph"><img src="'+esc(x.i)+'" alt="'+esc(x.n)+'"></div><em>'+esc(x.sl)+'</em></div>'}).join("");document.getElementById("num").textContent=v.label+" · "+(vi+1)+"/"+D.vs.length;}
+''','''<div class="top"><img src="'''+BUN+'''" alt=""><b> Yidan’s Closet </b><small> All clothes ›</small></div>
+<div class="closet"><div class="crown"> What to wear today </div><div class="rail"></div><div class="rack" id="rack"></div>
+<div class="tag"><div><small>11/12 Thu  ·  19:00</small><b> Sample event </b><small>54°F not too cold </small></div></div>
+<div class="shelf"><img class="bun" src="'''+BUND+'''" alt=""><div class="say"> This row is picked out for you ♡</div><div class="num" id="num"></div></div></div>
+<div class="acts"><button class="btn b-cam" id="cam">📷</button><button class="btn b-ok" id="ok">♡ Wear this </button><button class="btn b-swap" id="swap"> Try another look ↻</button></div>''',
+'''var HG='''+json.dumps(HANGER)+''';function draw(){var v=V(),r=document.getElementById("rack");r.innerHTML=v.items.slice(0,3).map(function(x){return'<div class="hang">'+HG+'<div class="ph"><img src="'+esc(x.i)+'" alt="'+esc(x.n)+'"></div><em>'+esc(x.sl)+'</em></div>'}).join("");document.getElementById("num").textContent=v.label+"  ·  "+(vi+1)+"/"+D.vs.length;}
 draw();document.getElementById("swap").onclick=function(){var r=document.getElementById("rack");r.classList.add("out");setTimeout(function(){vi=(vi+1)%D.vs.length;draw();r.classList.remove("out");r.classList.add("in");r.offsetWidth;r.classList.remove("in");},420);};
-document.getElementById("ok").onclick=function(){this.classList.add("done");this.textContent="🎀 就穿这套啦";};document.getElementById("cam").onclick=function(){toast("拍一张镜子照 📷");};''')
+document.getElementById("ok").onclick=function(){this.classList.add("done");this.textContent="🎀 Wear this !";};document.getElementById("cam").onclick=function(){toast(" Take a photo mirror photo 📷");};''')
 
 # ---------- 3 chat ----------
 page('chat','''
@@ -113,15 +113,15 @@ body{background:#FFF8F0 radial-gradient(#F9D3E3 1.3px,transparent 1.4px) 0 0/22p
 .chip{height:48px;padding:0 16px;border-radius:999px;border:2px solid #1A1418;background:#fff;font:400 17px "ZCOOL KuaiLe";box-shadow:0 3px 0 #1A1418;transition:transform .1s}.chip:active{transform:translateY(3px);box-shadow:none}
 .chip.pri{background:#FF5BA8;color:#fff;text-shadow:0 1px 0 #B0125F}
 .hint{text-align:center;font:700 11.5px "Noto Sans SC";color:#6B4A58;padding-top:8px}
-''','''<div class="hd"><div class="av"><img src="'''+BUN+'''" alt=""></div><div><b>兔兔闺蜜</b><small>在帮你挑衣服 ♡</small></div><span class="me">我的衣橱 ›</span></div>
-<div class="log" id="log"><div class="day">11/12 周四 · 示例活动 19:00</div></div>
-<div class="chips"><button class="chip pri" id="swap">换一套 ↻</button><button class="chip" id="ok">就它了 ♡</button><button class="chip" id="cam">📷 拍给你看</button></div>''',
+''','''<div class="hd"><div class="av"><img src="'''+BUN+'''" alt=""></div><div><b> Bunny bestie </b><small> Helping you pick an outfit ♡</small></div><span class="me"> My wardrobe ›</span></div>
+<div class="log" id="log"><div class="day">11/12 Thu  ·  Sample event 19:00</div></div>
+<div class="chips"><button class="chip pri" id="swap"> Try another look ↻</button><button class="chip" id="ok"> Choose this ♡</button><button class="chip" id="cam">📷  shoot give you see </button></div>''',
 '''var BUN='''+json.dumps(BUN)+''',BD='''+json.dumps(BUND)+''',log=document.getElementById("log");
 function add(h,me){var r=document.createElement("div");r.className="row"+(me?" me":"");r.innerHTML=(me?"":'<span class="mini"><img src="'+BUN+'" alt=""></span>')+h;log.appendChild(r);while(log.children.length>6)log.removeChild(log.children[1]);}
 function pics(){var v=V();return'<div class="pics">'+v.items.slice(0,3).map(function(x){return'<div><img src="'+esc(x.i)+'" alt="'+esc(x.n)+'"><em>'+esc(x.sl)+'</em></div>'}).join("")+'</div>';}
-add('<div class="bub">今晚示例活动！穿这套好不好～</div>');add(pics());add('<div class="bub">19:00 出门，54°F 不太冷，带上开衫就刚好 ♡</div>');
-var LINES=["再看看这套！","那这套呢？更酷一点 ✨","这套甜甜的，拍照超好看～"];
-document.getElementById("swap").onclick=function(){add('<div class="bub">换一套～</div>',1);vi=(vi+1)%D.vs.length;setTimeout(function(){add('<div class="bub">'+LINES[vi%3]+'</div>');add(pics());},350);};
-document.getElementById("ok").onclick=function(){add('<div class="bub">就它了！</div>',1);setTimeout(function(){add('<div class="bub">好耶 🎀 记下来啦，玩得开心！</div><img class="stk" src="'+BD+'" alt="">');},350);};
-document.getElementById("cam").onclick=function(){add('<div class="bub">📷 等下拍给你看</div>',1);setTimeout(function(){add('<div class="bub">等你的镜子照 ♡</div>');},350);};''')
+add('<div class="bub"> Tonight Sample event! how about this look~</div>');add(pics());add('<div class="bub">19:00  out  door, 54°F not too cold, a cardigan should be just enough ♡</div>');
+var LINES=[" then see  see  this  looks! "," that  this  looks  ?  more cool one  tap ✨"," this  looks sweet , photos  super  good see~"];
+document.getElementById("swap").onclick=function(){add('<div class="bub"> Try another look~</div>',1);vi=(vi+1)%D.vs.length;setTimeout(function(){add('<div class="bub">'+LINES[vi%3]+'</div>');add(pics());},350);};
+document.getElementById("ok").onclick=function(){add('<div class="bub"> Choose this! </div>',1);setTimeout(function(){add('<div class="bub"> good  🎀  note below  come !,  play  get  open heart! </div><img class="stk" src="'+BD+'" alt="">');},350);};
+document.getElementById("cam").onclick=function(){add('<div class="bub">📷  wait below  shoot give you see </div>',1);setTimeout(function(){add('<div class="bub"> wait your mirror photo ♡</div>');},350);};''')
 print('ok')

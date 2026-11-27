@@ -1,19 +1,19 @@
 import json,os
 D=json.load(open('data.json'));ILL=json.load(open('ill.json'))
-HEAD='''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>
+HEAD='''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>%s</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Inter+Tight:wght@500;800;900&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}html,body{background:#FFF1F6}body{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#4A1730;overflow-x:hidden}button{font-family:inherit;cursor:pointer;border:0}img{display:block}
 %s</style></head><body><div id="app"></div>
-<script>/* MOCKUP ONLY: static data snapshot of the live page (v20261112-d6). In production this markup is emitted by build_page.py from TYPES, the real 换一套 keeps calling genOutfit()/newShuffle(), and the version.json checker + feedback API calls stay as-is. */
+<script>/* MOCKUP ONLY: static data snapshot of the live page (v20261112-d6). In production this markup is emitted by build_page.py from TYPES, the real Try another look keeps calling genOutfit()/newShuffle(), and the version.json checker + feedback API calls stay as-is. */
 var D=%s,ILL=%s,E=D.events[0],vi=0;
 function V(){return E.vs[vi]}function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function cnt(){return "本期 "+D.count+" 件单品，"+(D.dup?"有重复":"无重复")}
+function cnt(){return " This edition "+D.count+"  items, "+(D.dup?" has duplicates":" no duplicates")}
 function swap(){vi=(vi+1)%%E.vs.length;render(true)}
 %s
 render(false);</script></body></html>'''
 OPTS={}
 # ---------------- 1 COVER ----------------
-OPTS['opt1']=('兔兔时装杂志',r'''
+OPTS['opt1']=(' bunny  bunny  time  pack magazine',r'''
 body{background:#FFD6E6}
 .cv{position:relative;height:100svh;min-height:844px;overflow:hidden}
 .mast{position:absolute;top:14px;left:14px;right:14px;z-index:4}
@@ -52,18 +52,18 @@ body{background:#FFD6E6}
 ''',r'''
 function render(a){var v=V(),it=v.items,app=document.getElementById("app");
 var bar='<svg width="120" height="16">'+Array.from({length:38},function(_,i){return '<rect x="'+(i*3.1)+'" width="'+(i%3?1:2)+'" height="16" fill="#4A1730"/>'}).join("")+'</svg>';
-app.innerHTML='<div class="cv'+(a?' flip':'')+'"><header class="mast"><small><span>一丹的粉粉衣橱</span><span>VOL.26 · NO.'+E.d.replace("/","")+'</span></small><h1>'+"BUNNY".split("").map(function(c,i){return '<span style="animation-delay:'+i*70+'ms">'+c+'</span>'}).join("")+'</h1></header>'+
+app.innerHTML='<div class="cv'+(a?' flip':'')+'"><header class="mast"><small><span> Yidan’s Pink Wardrobe </span><span>VOL.26  ·  NO.'+E.d.replace("/","")+'</span></small><h1>'+"BUNNY".split("").map(function(c,i){return '<span style="animation-delay:'+i*70+'ms">'+c+'</span>'}).join("")+'</h1></header>'+
 '<img class="peek" src="'+ILL.bunny_peek+'">'+
 '<div class="ph"><img src="'+it[0].i+'"></div>'+
 '<div class="lines">'+it.map(function(x,i){return '<div class="ln"><i>'+esc(x.sl)+'</i><b style="animation-delay:'+(500+i*220)+'ms">'+esc(x.n)+'</b></div>'}).join("")+'</div>'+
 '<div class="badge"><span>TONIGHT</span><big>'+esc(E.t)+'</big><span>'+esc(E.d)+' '+esc(E.w)+'</span></div>'+
 (it[1]?'<div class="inset"><img src="'+it[1].i+'"><b>'+esc(it[1].sl)+' ♡</b></div>':'')+
-'<div class="issue">'+esc(v.label)+' · '+(vi+1)+'/'+E.vs.length+'</div>'+
-'<div class="head"><div class="kick">'+esc(E.d)+' '+esc(E.w)+' · '+esc(E.t)+' · '+esc(E.grp)+'</div><h2>'+esc(E.n)+'</h2><div class="pal">配色 · '+esc(v.pal)+' ｜ 天气 '+esc(E.wx)+'</div></div>'+
-'<div class="alts">ALSO INSIDE '+E.vs.map(function(w,i){return '<img class="'+(i==vi?'on':'')+'" src="'+w.items[0].i+'">'}).join("")+'</div>'+'<div class="bar"><button class="sw" onclick="this.classList.add(\'spin\');setTimeout(swap,250)"><span>↻</span>换一套</button><div class="cnt">'+cnt()+bar+'</div></div></div>';}
+'<div class="issue">'+esc(v.label)+'  ·  '+(vi+1)+'/'+E.vs.length+'</div>'+
+'<div class="head"><div class="kick">'+esc(E.d)+' '+esc(E.w)+'  ·  '+esc(E.t)+'  ·  '+esc(E.grp)+'</div><h2>'+esc(E.n)+'</h2><div class="pal"> color story  ·  '+esc(v.pal)+' ｜ weather '+esc(E.wx)+'</div></div>'+
+'<div class="alts">ALSO INSIDE '+E.vs.map(function(w,i){return '<img class="'+(i==vi?'on':'')+'" src="'+w.items[0].i+'">'}).join("")+'</div>'+'<div class="bar"><button class="sw" onclick="this.classList.add(\'spin\');setTimeout(swap,250)"><span>↻</span> Try another look </button><div class="cnt">'+cnt()+bar+'</div></div></div>';}
 ''')
 # ---------------- 2 TIMELINE ----------------
-OPTS['opt2']=('兔兔的一天',r'''
+OPTS['opt2']=(' bunny  bunny day',r'''
 body{background:#fff}
 .top{padding:14px 18px 0;display:flex;align-items:flex-end;justify-content:space-between}
 .top h1{font:900 48px/.9 "Inter Tight";letter-spacing:-.04em;color:#4A1730}.top h1 em{font-style:normal;color:#F27BAA}
@@ -99,15 +99,15 @@ body{background:#fff}
 .cnt{font:800 11px/1.3 "PingFang SC","Noto Sans CJK SC";color:#D6457F;width:96px}
 ''',r'''
 function render(a){var v=V(),it=v.items,days=[];D.events.forEach(function(e){if(days.indexOf(e.d)<0)days.push(e.d)});
-var wk={"11/12":"四","11/13":"五","11/14":"六","11/15":"日","11/16":"一","11/17":"二","11/18":"三","11/19":"四","11/20":"五","11/21":"六"};
+var wk={"11/12":" four","11/13":" five","11/14":" six","11/15":" ","11/16":" one","11/17":" two","11/18":" three","11/19":" four","11/20":" five","11/21":" six"};
 document.getElementById("app").innerHTML='<div class="top"><div><small>'+cnt()+'</small><h1>Thu<em>.</em>12<br><em>Nov</em></h1></div><img src="'+ILL.bunny_umbrella+'"></div>'+
-'<div class="rail"><img class="hop" src="'+ILL.bunny_dance+'">'+days.slice(0,6).map(function(d,i){return '<div class="dy'+(i?'':' on')+'"><b>'+d.split("/")[1]+'</b>周'+(wk[d]||"")+'</div>'}).join("")+'</div>'+
-'<div class="slot"><div class="tl">'+esc(E.t)+'<span>'+esc(E.wx.split("·")[0])+'</span></div><div><div class="phone" '+(a?'style="animation:none;animation:slide .6s both"':'')+'><div class="ph2"><img src="'+it[0].i+'"><span class="lab">'+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+'</span><div class="ev"><b>🎂 '+esc(E.n)+'</b><span>'+esc(E.d)+' 周'+esc(E.w.slice(-1))+' '+esc(E.t)+' · '+esc(E.grp)+' · '+esc(E.wx)+'</span></div></div></div>'+
-'<div class="chk">'+it.map(function(x,i){return '<div class="row'+(i==0?' done':'')+'" style="animation-delay:'+(150+i*90)+'ms" onclick="this.classList.toggle(\'done\')"><img src="'+x.i+'"><div><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+' · '+esc(x.c)+'</span></div><i>✓</i></div>'}).join("")+'</div></div></div>'+
-'<div class="foot"><button class="sw" onclick="swap()">↻ 换一套</button><div class="cnt">配色<br>'+esc(v.pal)+'</div></div>';}
+'<div class="rail"><img class="hop" src="'+ILL.bunny_dance+'">'+days.slice(0,6).map(function(d,i){return '<div class="dy'+(i?'':' on')+'"><b>'+d.split("/")[1]+'</b> week'+(wk[d]||"")+'</div>'}).join("")+'</div>'+
+'<div class="slot"><div class="tl">'+esc(E.t)+'<span>'+esc(E.wx.split(" · ")[0])+'</span></div><div><div class="phone" '+(a?'style="animation:none;animation:slide .6s both"':'')+'><div class="ph2"><img src="'+it[0].i+'"><span class="lab">'+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+'</span><div class="ev"><b>🎂 '+esc(E.n)+'</b><span>'+esc(E.d)+'  week'+esc(E.w.slice(-1))+' '+esc(E.t)+'  ·  '+esc(E.grp)+'  ·  '+esc(E.wx)+'</span></div></div></div>'+
+'<div class="chk">'+it.map(function(x,i){return '<div class="row'+(i==0?' done':'')+'" style="animation-delay:'+(150+i*90)+'ms" onclick="this.classList.toggle(\'done\')"><img src="'+x.i+'"><div><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+'  ·  '+esc(x.c)+'</span></div><i>✓</i></div>'}).join("")+'</div></div></div>'+
+'<div class="foot"><button class="sw" onclick="swap()">↻ Try another look </button><div class="cnt"> color story <br>'+esc(v.pal)+'</div></div>';}
 ''')
 # ---------------- 3 SCRAPBOOK ----------------
-OPTS['opt3']=('贴纸手账',r'''
+OPTS['opt3']=(' stick paper hand account',r'''
 body{background:#FFF7FA;background-image:linear-gradient(#F9DCE7 1px,transparent 1px),linear-gradient(90deg,#F9DCE7 1px,transparent 1px);background-size:22px 22px}
 .pg{position:relative;height:100svh;min-height:844px;overflow:hidden;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif}
 .pg:before{content:"";position:absolute;left:12px;top:0;bottom:0;width:14px;background:radial-gradient(circle,#F3C2D6 4px,transparent 5px) 0 0/14px 40px}
@@ -138,21 +138,21 @@ svg.ar{position:absolute;z-index:5}
 var POS=[[212,340,148,168,7],[44,494,138,160,-6]];
 var LB=[[230,500],[60,628],[42,388]];
 function render(a){var v=V(),it=v.items;
-var h='<div class="pg"><h1>一丹の穿搭手账<small>~ tonight\'s look ♡</small></h1><div class="stamp"><span>'+esc(E.d)+' 周'+esc(E.w.slice(-1))+'</span><big>'+esc(E.t)+'</big></div>'+
+var h='<div class="pg"><h1> Yidan の outfit hand account <small>~ tonight\'s look ♡</small></h1><div class="stamp"><span>'+esc(E.d)+'  week'+esc(E.w.slice(-1))+'</span><big>'+esc(E.t)+'</big></div>'+
 '<div class="pol"><img src="'+it[0].i+'"><b>🎂 '+esc(E.n)+'</b></div><div class="tape t1" style="left:90px;top:108px;transform:rotate(-8deg)"></div>'+
-'<div class="note">'+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+'<br><i>'+esc(v.pal)+'</i><br>天气 '+esc(E.wx.replace("约 ",""))+'</div><div class="tape t3" style="right:44px;top:116px;width:70px;transform:rotate(14deg)"></div>';
+'<div class="note">'+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+'<br><i>'+esc(v.pal)+'</i><br> weather '+esc(E.wx.replace(" about  ",""))+'</div><div class="tape t3" style="right:44px;top:116px;width:70px;transform:rotate(14deg)"></div>';
 it.slice(1).concat(it.length<3?[]:[]).forEach(function(x,k){var p=POS[k];h+='<div class="st" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+p[2]+'px;height:'+p[3]+'px;transform:rotate('+p[4]+'deg);animation-delay:'+(150+k*160)+'ms"><img src="'+x.i+'"></div><div class="tape '+(k?'t2':'t3')+'" style="left:'+(p[0]+p[2]/2-44)+'px;top:'+(p[1]-10)+'px;transform:rotate('+(-p[4]*1.5)+'deg)"></div>'});
-var labs=it.map(function(x){return '<em>'+esc(x.sl)+' ·</em>'+esc(x.n)});
+var labs=it.map(function(x){return '<em>'+esc(x.sl)+'  · </em>'+esc(x.n)});
 h+='<div class="lb" style="left:36px;top:410px;max-width:170px">'+labs[0]+' ↑</div>';
 if(labs[1])h+='<div class="lb" style="left:214px;top:524px;max-width:150px">↑ '+labs[1]+'</div>';
 if(labs[2])h+='<div class="lb" style="left:196px;top:600px;max-width:160px">← '+labs[2]+'</div>';
 h+='<img class="bun" src="'+ILL.bunny_dance+'" style="left:8px;top:'+(it.length>2?672:500)+'px;width:84px"><img class="bun" src="'+ILL.sticker_strip+'" style="left:118px;top:690px;width:100px;transform:rotate(-6deg)">'+
-'<div class="cnt">'+cnt().replace(/(\d+)/,'<b>$1</b>')+' ✓</div><button class="sw" onclick="swap()">换一套<br>↻</button></div>';
+'<div class="cnt">'+cnt().replace(/(\d+)/,'<b>$1</b>')+' ✓</div><button class="sw" onclick="swap()"> Try another look <br>↻</button></div>';
 document.getElementById("app").innerHTML=h;
 document.querySelectorAll(".st").forEach(function(s){var sx,sy,ox,oy,id=null;s.onpointerdown=function(e){id=e.pointerId;s.setPointerCapture(id);sx=e.clientX;sy=e.clientY;ox=s.offsetLeft;oy=s.offsetTop;s.classList.add("up")};s.onpointermove=function(e){if(e.pointerId!==id)return;s.style.left=ox+e.clientX-sx+"px";s.style.top=oy+e.clientY-sy+"px"};s.onpointerup=function(){id=null;s.classList.remove("up")}});}
 ''')
 # ---------------- 4 FOLDER ----------------
-OPTS['opt4']=('蝴蝶结文件夹',r'''
+OPTS['opt4']=(' butterfly butterfly tie file clip',r'''
 body{background:#F6EEF2}
 .wr{padding:22px 20px 0;height:100svh;min-height:844px;position:relative;overflow:hidden}
 .k{font:800 12px "Inter Tight";letter-spacing:.2em;color:#C25A85}
@@ -182,19 +182,19 @@ h1 span{font-family:"PingFang SC","Noto Sans CJK SC";font-weight:900}
 .sw:active{transform:scale(.95)}
 .cnt{position:absolute;left:0;right:0;bottom:24px;text-align:center;font:800 12px "PingFang SC","Noto Sans CJK SC";color:#B07A93}
 ''',r'''
-var COL={"蓝":"#7FA7E0","牛仔蓝":"#4F6E9C","白":"#fff","黑":"#2B2228","粉":"#F7A1C4","灰":"#8A8590"};
+var COL={"blue":"#7FA7E0"," denim blue":"#4F6E9C","white":"#fff","black":"#2B2228","pink":"#F7A1C4","gray":"#8A8590"};
 function sw3(p){var m=(p.match(/[\u4e00-\u9fa5]+/g)||[]);var c=m.map(function(x){return COL[x]||"#F6C4D8"});return c}
 function render(a){var v=V(),it=v.items;var n=it.length;
-var cards=it.map(function(x,i){var r=(i-(n-1)/2)*16,dx=(i-(n-1)/2)*66+50;return '<div class="cd'+(a?' in':'')+'" style="transform:translate('+dx+'px,'+(18+Math.abs(i-(n-1)/2)*14)+'px) rotate('+r+'deg);z-index:'+(i+1)+'"><img src="'+x.i+'"><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+' · '+esc(x.c)+'</span></div>'}).join("");
+var cards=it.map(function(x,i){var r=(i-(n-1)/2)*16,dx=(i-(n-1)/2)*66+50;return '<div class="cd'+(a?' in':'')+'" style="transform:translate('+dx+'px,'+(18+Math.abs(i-(n-1)/2)*14)+'px) rotate('+r+'deg);z-index:'+(i+1)+'"><img src="'+x.i+'"><b>'+esc(x.n)+'</b><span>'+esc(x.sl)+'  ·  '+esc(x.c)+'</span></div>'}).join("");
 var dots=E.vs.map(function(w,i){var c=sw3(w.pal);var bg=c.length>1?'linear-gradient(135deg,'+c[0]+' 0 50%,'+c[1]+' 50%)':c[0];return '<button class="dt'+(i==vi?' on':'')+'" onclick="vi='+i+';render(true)" aria-label="'+esc(w.label)+'"><i style="background:'+bg+'"></i></button>'}).join("");
-document.getElementById("app").innerHTML='<div class="wr"><div class="k">TONIGHT · 一丹的粉粉衣橱</div><h1><span>'+esc(E.n)+'</span> 🎂</h1><div class="when"><b>'+esc(E.d)+' 周'+esc(E.w.slice(-1))+' '+esc(E.t)+'</b>· '+esc(E.wx)+'</div>'+
-'<div class="stage"><div class="cards">'+cards+'</div><div class="fd"><img class="ears" src="'+ILL.bunny_peek+'" style="transform:scaleX(-1);width:84px;right:30px"><div class="back"></div><div class="front" id="fr"><h2>'+esc(v.label)+'<br>'+esc(v.title)+'</h2><p>配色 · '+esc(v.pal)+'</p><p>'+n+' 件单品 · 轻点颜色换文件夹</p></div></div></div>'+
-'<div class="dots">'+dots+'</div><div class="dl">主推荐 · 备选 1 · 备选 2</div><button class="sw" onclick="swap()">↻ 换一套</button><div class="cnt">'+cnt()+'</div></div>';
+document.getElementById("app").innerHTML='<div class="wr"><div class="k">TONIGHT  ·  Yidan’s Pink Wardrobe </div><h1><span>'+esc(E.n)+'</span> 🎂</h1><div class="when"><b>'+esc(E.d)+'  week'+esc(E.w.slice(-1))+' '+esc(E.t)+'</b> ·  '+esc(E.wx)+'</div>'+
+'<div class="stage"><div class="cards">'+cards+'</div><div class="fd"><img class="ears" src="'+ILL.bunny_peek+'" style="transform:scaleX(-1);width:84px;right:30px"><div class="back"></div><div class="front" id="fr"><h2>'+esc(v.label)+'<br>'+esc(v.title)+'</h2><p> color story  ·  '+esc(v.pal)+'</p><p>'+n+'  items  ·  light  tap color  swap file clip </p></div></div></div>'+
+'<div class="dots">'+dots+'</div><div class="dl"> Main pick  ·  alternate 1  ·  alternate 2</div><button class="sw" onclick="swap()">↻ Try another look </button><div class="cnt">'+cnt()+'</div></div>';
 if(a)setTimeout(function(){document.querySelectorAll(".cd.in").forEach(function(c){c.classList.remove("in")})},60);
 var f=document.getElementById("fr");f.onclick=function(){f.classList.toggle("open")};}
 ''')
 # ---------------- 5 BENTO ----------------
-OPTS['opt5']=('兔兔便当格',r'''
+OPTS['opt5']=(' bunny  bunny bento cell',r'''
 body{background:#FBEAF1}
 .g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:68px;gap:10px;padding:14px 14px}
 .t{position:relative;border-radius:24px;background:linear-gradient(180deg,#FFFFFF,#FFF5F9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(214,69,127,.16),0 1px 1px rgba(74,23,48,.06),0 8px 16px -8px rgba(74,23,48,.25),0 22px 30px -24px rgba(214,69,127,.45);overflow:hidden;padding:12px;transition:transform .15s,box-shadow .15s;animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
@@ -222,15 +222,15 @@ body{background:#FBEAF1}
 ''',r'''
 var turn=0;
 function render(a){var v=V(),it=v.items;var tiles=[];
-tiles.push('<div class="t ev"><div><h2>🎂 '+esc(E.n)+'</h2><span>'+esc(E.grp)+' · '+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+' · '+esc(v.pal)+'</span></div></div>');
+tiles.push('<div class="t ev"><div><h2>🎂 '+esc(E.n)+'</h2><span>'+esc(E.grp)+'  ·  '+esc(v.label)+' '+(vi+1)+'/'+E.vs.length+'  ·  '+esc(v.pal)+'</span></div></div>');
 tiles.push('<div class="t hero"><img src="'+it[0].i+'"><span class="lb">TONIGHT LOOK</span></div>');
-tiles.push('<div class="t time"><span class="lb">'+esc(E.d)+' 周'+esc(E.w.slice(-1))+'</span><big>'+esc(E.t)+'</big><span>出门前 30 分钟提醒</span></div>');
-tiles.push('<div class="t wx"><span class="lb">天气</span><img src="'+ILL.bunny_umbrella+'"><b>'+esc((E.wx.match(/\d+°F/)||[""])[0])+'</b></div>');
+tiles.push('<div class="t time"><span class="lb">'+esc(E.d)+'  week'+esc(E.w.slice(-1))+'</span><big>'+esc(E.t)+'</big><span> out  door  before 30  minutes reminder </span></div>');
+tiles.push('<div class="t wx"><span class="lb"> weather </span><img src="'+ILL.bunny_umbrella+'"><b>'+esc((E.wx.match(/\d+°F/)||[""])[0])+'</b></div>');
 it.slice(1).forEach(function(x){tiles.push('<div class="t it"><span class="lb">'+esc(x.sl)+'</span><b>'+esc(x.n)+'</b><img src="'+x.i+'"></div>')});
 tiles.push('<div class="t it"><span class="lb">'+esc(it[0].sl)+'</span><b>'+esc(it[0].n)+'</b><img src="'+it[0].i+'" style="object-position:center 30%"></div>');
-tiles.push('<div class="t dial" onclick="turn+=120;this.querySelector(\'.knob\').style.transform=\'rotate(\'+turn+\'deg)\';setTimeout(swap,380)"><div class="knob" style="transform:rotate('+turn+'deg)"><i style="transform:rotate(-'+turn+'deg)">换一套</i></div><span>拧一下 ↻</span></div>');
-tiles.push('<div class="t cnt"><big>'+D.count+'</big><span>'+cnt().replace("，","<br>")+'</span></div>');
-tiles.push('<div class="t bun"><b>今晚也要<br>可可爱爱 ♡</b><img src="'+ILL.bunny_peek+'"></div>');
+tiles.push('<div class="t dial" onclick="turn+=120;this.querySelector(\'.knob\').style.transform=\'rotate(\'+turn+\'deg)\';setTimeout(swap,380)"><div class="knob" style="transform:rotate('+turn+'deg)"><i style="transform:rotate(-'+turn+'deg)"> Try another look </i></div><span> twist one below ↻</span></div>');
+tiles.push('<div class="t cnt"><big>'+D.count+'</big><span>'+cnt().replace(", ","<br>")+'</span></div>');
+tiles.push('<div class="t bun"><b> Tonight  also  need <br> can  can  love  love ♡</b><img src="'+ILL.bunny_peek+'"></div>');
 document.getElementById("app").innerHTML='<div class="g">'+tiles.map(function(t,i){return t.replace('class="t','style="animation-delay:'+(i*55)+'ms" class="t')}).join("")+'</div>';}
 ''')
 for k,(title,css,js) in OPTS.items():

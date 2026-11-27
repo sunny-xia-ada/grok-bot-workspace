@@ -4,6 +4,6 @@ for d in ['sat','sun','mon','tue','wed','thu','fri']:
     t=re.sub(r'<script.*?</script>','',h,flags=re.S)
     t=re.sub(r'<[^>]+>','|',t).replace('&#x27;',"'").replace('&amp;','&')
     t=re.sub(r'\|[\s|]*\|','|',t)
-    i=t.find('Sun|')+4; j=t.find("Tina's Dance Studios|")
+    i=t.find('Sun|')+4; j=t.find("Tina’s Dance Studios|")
     body=t[i:j].replace('|View|','\n').replace('| – |',' – ')
     print('##',d); print(body)

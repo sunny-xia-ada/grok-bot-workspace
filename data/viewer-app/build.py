@@ -12,7 +12,7 @@ EXTRACT='/workspace/data/misc/build_viewer_data.py'; ITER=310000
 def password():
     if len(sys.argv)>1: pw=open(sys.argv[1],encoding='utf-8').read().strip()
     else: pw=os.environ.get('VIEWER_PASSWORD','')
-    if len(pw)<8: sys.exit('需要密码：设置 VIEWER_PASSWORD 或传入密码文件路径（至少 8 位）')
+    if len(pw)<8: sys.exit(' need Password: design place VIEWER_PASSWORD or  send  enter Password file road path (to few 8  spots)')
     return pw
 
 def payload():
@@ -20,8 +20,8 @@ def payload():
         p=os.path.join(td,'d.json'); subprocess.run([sys.executable,EXTRACT,p],check=True)
         d=json.load(open(p,encoding='utf-8'))
     T=d['tables']
-    spec=[('recs_view','穿搭推荐','是否采纳'),('calendar','日历活动','室内外'),('wardrobe','衣橱库存','品类','子类'),
-          ('events','活动雷达候选','推荐'),('resale','Resale','状态'),('wear','穿着记录','场合'),('interv','人工干预','涉及bot')]
+    spec=[('recs_view',' Outfit recs',' Adopted?'),('calendar',' Calendar events',' Indoor/outdoor'),('wardrobe',' Wardrobe inventory',' category',' subcategory'),
+          ('events',' Events-radar candidates',' Recommended'),('resale','Resale',' status'),('wear',' Wear log',' occasion'),('interv',' Interventions',' Bot involved')]
     tabs=[];empty=[]
     for k,name,fc,*f2 in spec:
         t=T.get(k,{'h':[],'r':[]})
@@ -29,15 +29,15 @@ def payload():
         tabs.append(dict(key=k,name=name,h=t['h'],r=t['r'],filter=fc if fc in t['h'] else t['h'][0],**({'filter2':f2[0]} if f2 and f2[0] in t['h'] else {})))
     recs=T['recs']['r']; acc=[x for x in recs if x[6]]
     wear=T['wear']['r']; inv=len(T['wardrobe']['r'])
-    sold=[float(x[16]) for x in T['resale']['r'] if x[9]=='已售' and x[16]]
+    sold=[float(x[16]) for x in T['resale']['r'] if x[9]==' Sold' and x[16]]
     iv=T['interv']['r']
     def m(label,val,note): return dict(label=label,value=val,note=note)
-    M=[m('推荐采纳率', f"{sum(1 if x[6]=='是' else .5 if x[6]=='部分' else 0 for x in acc)/len(acc)*100:.0f}%" if acc else None,
-         f"推荐 {len(recs)} 条，"+(f"已记录 {len(acc)} 条" if acc else '采纳未记录')),
-       m('衣橱利用率', f"{len({x[2] for x in wear if x[2]})/inv*100:.1f}%" if wear and inv else None,
-         f"衣橱 {inv} 件，"+(f"穿着 {len(wear)} 次" if wear else '穿着未记录')),
-       m('Resale净收益(累计)', f"${sum(sold):,.2f}" if sold else None, f"已售 {len(sold)} 件" if sold else f"Resale {len(T['resale']['r'])} 条，成交未记录"),
-       m('人工干预次数', str(len(iv)) if iv else None, f"共 {len(iv)} 条记录" if iv else '干预未记录')]
+    M=[m(' Adoption rate', f"{sum(1 if x[6]=='yes' else .5 if x[6]==' part' else 0 for x in acc)/len(acc)*100:.0f}%" if acc else None,
+         f" Recommended {len(recs)}  items, "+(f" Saved {len(acc)}  items" if acc else ' Adopt  not record')),
+       m(' Wardrobe utilization', f"{len({x[2] for x in wear if x[2]})/inv*100:.1f}%" if wear and inv else None,
+         f" wardrobe {inv}  items, "+(f" wear   {len(wear)}  times" if wear else ' wear   not record')),
+       m(' Resale net proceeds (cumulative)', f"${sum(sold):,.2f}" if sold else None, f" Sold {len(sold)}  items" if sold else f"Resale {len(T['resale']['r'])}  items, sales not recorded"),
+       m(' Interventions', str(len(iv)) if iv else None, f" total {len(iv)}  items record" if iv else ' dry pre not record')]
     return dict(snapshot=d['snapshot'],metrics=M,tabs=tabs,empty=empty)
 
 def main():
@@ -49,5 +49,5 @@ def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     shutil.copytree(SRC,DIST)
     json.dump(dict(v=1,kdf='PBKDF2-SHA256',salt=b(salt),iv=b(iv),iter=ITER,ct=b(ct)),open(os.path.join(DIST,'data.enc.json'),'w'))
-    print(f'OK → {DIST}  ({len(ct)} bytes 密文, {ITER} 次迭代)')
+    print(f'OK → {DIST}  ({len(ct)} bytes secret text, {ITER}  times iterate)')
 if __name__=='__main__': main()

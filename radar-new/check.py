@@ -14,7 +14,7 @@ with sync_playwright() as p:
     print('ids ok',pg.evaluate("[...document.querySelectorAll('.card')].every(c=>c.id==='ev-'+c.dataset.id)"),'scrollW',pg.evaluate("document.documentElement.scrollWidth"))
     if n=='d': pg.screenshot(path=f'/workspace/radar-{des}-top.png',clip={'x':0,'y':0,'width':430,'height':1400})
     res=[]
-    for c in ['舞蹈课','AI 活动','当季活动','K-pop 演唱会','']:
+    for c in [' Dance class',' AI event',' Seasonal event',' K-pop concert','']:
         pg.click(f'[data-cat="{c}"]'); res.append(pg.inner_text('#cnt'))
     for i in [1,8,None]:
         pg.click(f'[data-day="{i if i is not None else ""}"]'); res.append(pg.inner_text('#cnt'))
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     pg2.goto(base+'#ev-cd-tue10-canada'); pg2.wait_for_timeout(3000)
     print('deeplink',pg2.evaluate("(()=>{const c=document.getElementById('ev-cd-tue10-canada');const r=c.getBoundingClientRect();return {hl:c.classList.contains('hl'),open:c.classList.contains('open'),top:Math.round(r.top),bot:Math.round(r.bottom)}})()"))
     pg2.screenshot(path=f'/tmp/shots/{des}-{n}-deeplink.png')
-    pg2.goto(base+'#cat=舞蹈课&day=1'); pg2.wait_for_timeout(500); print('hash filter',pg2.inner_text('#cnt'))
+    pg2.goto(base+'#cat=Dance class&day=1'); pg2.wait_for_timeout(500); print('hash filter',pg2.inner_text('#cnt'))
     print('pushbar',pg.evaluate("!!document.getElementById('pushbar')"),'ERRORS',errs)
     # reduced motion
     c2=b.new_context(viewport={'width':430,'height':900},reduced_motion='reduce'); p3=c2.new_page(); p3.goto(base); p3.wait_for_timeout(500)
